@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIPM 150 If–Then Decoder v4 (With Examples)</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-hover: #17243d;
+      --border: #233352;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 20px 0 12px;
+    }
+
+    input[type="search"] {
+      flex: 1 1 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="search"]:focus { border-color: var(--accent); }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-hover); border-color: #364e7a; }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .round-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    .round-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .round-btn:hover { color: var(--text); border-color: #364e7a; }
+    .round-btn.active { background: var(--purple-soft); border-color: var(--purple); color: #ddd6fe; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover { color: var(--text); border-color: #364e7a; }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #06101f; font-weight: 600; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap { display: flex; align-items: center; gap: 10px; }
+
+    .progress-bar {
+      width: 150px;
+      height: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.2s ease; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover { border-color: #364e7a; }
+
+    .card.mastered {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), var(--surface));
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .num {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .r2-badge {
+      font-weight: 700;
+      font-size: 0.7rem;
+      color: #ddd6fe;
+      background: var(--purple-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .r3-badge {
+      font-weight: 700;
+      font-size: 0.7rem;
+      color: #fecdd3;
+      background: var(--rose-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .check-label input { accent-color: var(--green); cursor: pointer; }
+
+    .if-block { font-size: 0.94rem; color: var(--text); }
+
+    .if-tag {
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .then-block {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-size: 0.93rem;
+      color: #d6e4f8;
+      cursor: pointer;
+    }
+
+    .then-tag {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .ex-block {
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .ex-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    body.hide-examples .ex-block { display: none; }
+
+    body.quiz-mode .card:not(.revealed) .then-text,
+    body.quiz-mode .card:not(.revealed) .ex-text {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.65;
+    }
+
+    body.quiz-mode .card:not(.revealed) .then-block::after {
+      content: " (tap to reveal)";
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 520px) { .progress-bar { width: 96px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CIPM 150 If–Then Decoder</h1>
+      <p class="subtitle">Round 1 (#1–50) + Round 2 (#51–100) + Round 3 (#101–150) — now with real-world examples on every card. Strip the fake names and corporate drama, spot the trigger phrase, and lock it in.</p>
+    </header>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search triggers, answers, or examples (e.g. APEC, tort, HIPAA, server, Mailchimp)..." aria-label="Search rules" />
+      <button id="exToggle" class="btn active" type="button">Examples: On</button>
+      <button id="quizToggle" class="btn" type="button">Quiz Mode: Off</button>
+      <button id="hideMastered" class="btn" type="button">Hide Mastered: Off</button>
+      <button id="resetProgress" class="btn" type="button">Reset Checks</button>
+    </div>
+
+    <div id="roundRow" class="round-row" role="group" aria-label="Filter by round"></div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Rule categories"></div>
+
+    <div class="status-bar">
+      <span id="countText">Showing 150 of 150 rules</span>
+      <div class="progress-wrap">
+        <span id="progressText">0 / 150 mastered</span>
+        <div class="progress-bar" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script>
+    const ROUNDS = [
+      { id: "all", label: "All Rounds (150)" },
+      { id: "1", label: "Round 1 (#1–50)" },
+      { id: "2", label: "Round 2 (#51–100)" },
+      { id: "3", label: "Round 3 (#101–150)" }
+    ];
+
+    const RULES = [
+  {
+    "id": 1,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "an entity decides the “why and how” (purposes and means) of processing data",
+    "ans": "it is the Data Controller.",
+    "ex": "A retail chain decides to collect customer emails for a loyalty scheme and chooses Mailchimp to send them — the retail chain is the Controller."
+  },
+  {
+    "id": 2,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "an entity only processes data on someone else's documented instructions",
+    "ans": "it is the Data Processor.",
+    "ex": "A payroll firm stores and runs monthly payslips strictly according to the employer's written instructions — the payroll firm is the Processor."
+  },
+  {
+    "id": 3,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "an IT person configures firewalls, encryption, storage, or access permissions",
+    "ans": "they are the Data Custodian.",
+    "ex": "A sysadmin sets up AES-256 disk encryption, updates firewall rules, and manages Active Directory group permissions."
+  },
+  {
+    "id": 4,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "a business person sets data rules, classification, and quality standards",
+    "ans": "they are the Data Steward (or Data Owner for executive accountability).",
+    "ex": "A VP of Sales defines which customer fields count as 'Confidential' and sets rules for keeping CRM records accurate."
+  },
+  {
+    "id": 5,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "a question asks who holds ultimate authority/accountability for the whole privacy program",
+    "ans": "look for the Chief Privacy Officer (CPO) or executive sponsor.",
+    "ex": "The executive who signs off on the privacy budget, answers to the board, and owns program-wide risk."
+  },
+  {
+    "id": 6,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "it describes a senior leader advising independently and acting as point of contact for the regulator",
+    "ans": "it is the Data Protection Officer (DPO).",
+    "ex": "A specialist advising a hospital on GDPR compliance who cannot be fired for disagreeing with management and liaises with the ICO."
+  },
+  {
+    "id": 7,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "it asks for the single organizing document defining scope, authority, roles, and accountability",
+    "ans": "it is the Privacy Program Charter.",
+    "ex": "A signed 4-page mandate establishing why the privacy program exists, who leads it, and which business units it covers."
+  },
+  {
+    "id": 8,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "a company is deciding what activities are in (and out of) the privacy program",
+    "ans": "it is defining the Privacy Program Scope.",
+    "ex": "Deciding whether the new privacy program covers only EU retail operations or also HR data across the US subsidiary."
+  },
+  {
+    "id": 9,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "HR is handling privacy for applicants, current staff, or departing employees",
+    "ans": "it is employee lifecycle / transition management (watch for onboarding/offboarding).",
+    "ex": "Requiring IT to revoke VPN access and wipe a departing employee's laptop on their final day, while retaining payroll records per tax law."
+  },
+  {
+    "id": 10,
+    "round": 1,
+    "cat": "Roles & Governance",
+    "cond": "a US healthcare provider shares medical records with a third-party billing vendor",
+    "ans": "the provider is a Covered Entity, the vendor is a Business Associate, and they sign a BAA.",
+    "ex": "A clinic sends patient X-rays to an outside cloud billing service — clinic = Covered Entity, billing firm = Business Associate, contract = BAA."
+  },
+  {
+    "id": 11,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "it mentions mission, vision, strategy, budget, charter, or program structure",
+    "ans": "you are in the Govern phase.",
+    "ex": "Drafting the privacy strategy, appointing a CPO, setting up a privacy committee, and securing next year's budget."
+  },
+  {
+    "id": 12,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "it mentions evaluating a specific project, new system, vendor, or data flow",
+    "ans": "you are in the Assess phase.",
+    "ex": "Running a DPIA on a proposed facial-recognition entry gate before purchasing the hardware."
+  },
+  {
+    "id": 13,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "it mentions encryption, access controls, firewalls, physical locks, or training",
+    "ans": "you are in the Protect phase.",
+    "ex": "Deploying TLS 1.3, enforcing MFA, locking server racks, and rolling out annual phishing/privacy training."
+  },
+  {
+    "id": 14,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "it mentions audits, ongoing monitoring, metrics, or keeping compliance alive over time",
+    "ans": "you are in the Sustain phase.",
+    "ex": "Running quarterly access reviews, tracking DSAR turnaround times, and auditing vendor security reports."
+  },
+  {
+    "id": 15,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "it mentions data breaches, DSARs, complaints, or incident playbooks",
+    "ans": "you are in the Respond phase.",
+    "ex": "Activating the 72-hour breach notification playbook after a laptop containing unencrypted client lists is stolen."
+  },
+  {
+    "id": 16,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "a privacy manager keeps hearing about planned IT changes too late",
+    "ans": "the fix is Monitoring the Environment (horizon-scanning internal changes).",
+    "ex": "Asking product teams to invite privacy to the weekly architecture sync so you hear about new apps before launch day."
+  },
+  {
+    "id": 17,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "a team checks whether staff are currently following existing rules and laws",
+    "ans": "it is Compliance Monitoring.",
+    "ex": "Checking whether call-center agents are actually reading the privacy script to callers as required by current policy."
+  },
+  {
+    "id": 18,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "a company watches for new laws, court rulings, or amended statutes",
+    "ans": "it is Monitoring Regulatory Changes.",
+    "ex": "Subscribing to regulator newsletters and legal feeds to spot new state privacy bills or EU court rulings early."
+  },
+  {
+    "id": 19,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "an org builds a map showing where personal data enters, moves, is stored, and is deleted",
+    "ans": "it is Data Flow Mapping / Diagram (the table listing it all is a Data Inventory).",
+    "ex": "Drawing a flowchart showing customer data moving from the web form → CRM → payment gateway → backup vault → deletion."
+  },
+  {
+    "id": 20,
+    "round": 1,
+    "cat": "Operational Lifecycle",
+    "cond": "it mentions first screening a new project before spending time on a deep review",
+    "ans": "it is a Privacy Threshold Analysis (PTA).",
+    "ex": "A 5-question intake form asking 'Does this project touch personal data?' before deciding if a full DPIA is needed."
+  },
+  {
+    "id": 21,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "the scenario is in the EU/UK (Paris, Berlin, Dublin, London) asking for a pre-processing risk assessment",
+    "ans": "pick DPIA over generic PIA.",
+    "ex": "A Berlin hospital planning to deploy AI triage software on patient scans runs a DPIA before going live."
+  },
+  {
+    "id": 22,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "the scenario is in the US or general/non-GDPR context asking for a change-risk assessment",
+    "ans": "pick PIA (Privacy Impact Assessment).",
+    "ex": "A Chicago HR team switching to a new benefits portal completes a PIA to document data risks."
+  },
+  {
+    "id": 23,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "a company moves EU data to an external vendor outside the EU",
+    "ans": "look for SCCs (Standard Contractual Clauses).",
+    "ex": "A Dublin SaaS startup hires a US-based customer-support outsourcer and signs the EU Standard Contractual Clauses."
+  },
+  {
+    "id": 24,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "a multinational moves EU data internally between its own subsidiaries in different countries",
+    "ans": "look for BCRs (Binding Corporate Rules).",
+    "ex": "A global bank transfers employee records between its Paris, Tokyo, and New York offices under regulator-approved BCRs."
+  },
+  {
+    "id": 25,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "the EU formally declares another country's privacy laws “good enough”",
+    "ans": "it is an Adequacy Decision.",
+    "ex": "Sending EU personal data to Japan or the UK without extra contracts because the EU Commission deemed their protections adequate."
+  },
+  {
+    "id": 26,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "you rely on SCCs or BCRs and must check if the destination country's surveillance laws undermine them",
+    "ans": "run a TIA (Transfer Impact Assessment).",
+    "ex": "Before sending EU customer data to a US vendor under SCCs, you evaluate whether US surveillance laws allow forced access and add encryption."
+  },
+  {
+    "id": 27,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "it asks for an isolated, one-off transfer exemption (e.g., explicit consent for a single trip)",
+    "ans": "it is a Derogation.",
+    "ex": "A tourist agency books a one-off hotel stay in a non-adequate country after getting the traveler's explicit informed consent."
+  },
+  {
+    "id": 28,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "a controller wants to rely on Legitimate Interest",
+    "ans": "document the 3-part LIA (Purpose, Necessity, Balancing).",
+    "ex": "Before sending fraud-prevention alerts, you write down (1) why you need it, (2) why less-intrusive options fail, and (3) why it doesn't override user rights."
+  },
+  {
+    "id": 29,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "you check a vendor's security/privacy posture before signing a contract",
+    "ans": "it is Vendor Due Diligence / Vetting (often followed by a second-party audit).",
+    "ex": "Reviewing a cloud vendor's SOC 2 Type II report and breach history before Procurement signs the contract."
+  },
+  {
+    "id": 30,
+    "round": 1,
+    "cat": "Assessments & Transfers",
+    "cond": "a company compares its current controls against a target standard (like GDPR or NIST)",
+    "ans": "it is a Gap Analysis.",
+    "ex": "Mapping your current controls against the NIST Privacy Framework to list every missing safeguard that needs funding."
+  },
+  {
+    "id": 31,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "you see “over time,” “graph,” “increase,” or “decrease”",
+    "ans": "it is Trend Analysis.",
+    "ex": "A line chart showing average DSAR response time dropping from 24 days in Q1 to 14 days in Q4."
+  },
+  {
+    "id": 32,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "you see a single snapshot number (e.g., “96% completed training”)",
+    "ans": "it is a Compliance / Performance Metric.",
+    "ex": "A dashboard badge showing '96% of staff completed annual privacy training' as of Friday."
+  },
+  {
+    "id": 33,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "a metric compares the cost of a control against the potential cost of a breach",
+    "ans": "it is an ROI Metric.",
+    "ex": "Showing the CFO that a £40k DLP tool prevents an estimated £2M breach exposure."
+  },
+  {
+    "id": 34,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "an audit is done by independent staff inside the company",
+    "ans": "it is an Internal Audit.",
+    "ex": "Your company's own internal audit team (reporting to the Audit Committee) checks whether HR follows the retention schedule."
+  },
+  {
+    "id": 35,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "an audit is done by your company checking a vendor",
+    "ans": "it is a Second-Party Audit.",
+    "ex": "Your privacy team sends a questionnaire and inspects your cloud payroll provider's security controls."
+  },
+  {
+    "id": 36,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "an audit is done by an independent outside firm with no vested interest",
+    "ans": "it is an External / Third-Party Audit.",
+    "ex": "Hiring Deloitte or an independent CPA firm to issue a formal SOC 2 or ISO 27701 certification report."
+  },
+  {
+    "id": 37,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "a rule describes high-level management intent",
+    "ans": "it is a Policy.",
+    "ex": "'All customer personal data must be protected against unauthorized disclosure' — high-level direction, no technical specs."
+  },
+  {
+    "id": 38,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "a rule is mandatory & specific (e.g., AES-256) vs. optional vs. step-by-step",
+    "ans": "Standard = mandatory; Guideline = optional; Procedure = step-by-step.",
+    "ex": "Standard: 'Use AES-256.' Guideline: 'Consider rotating keys annually.' Procedure: 'Step 1: Open KMS console...'"
+  },
+  {
+    "id": 39,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "the question names PCI DSS",
+    "ans": "it is an Industry Self-Regulatory Framework (private card brands).",
+    "ex": "Visa, Mastercard, and Amex requiring merchants to follow card-handling security rules."
+  },
+  {
+    "id": 40,
+    "round": 1,
+    "cat": "Metrics & Frameworks",
+    "cond": "the question names NIST",
+    "ans": "it is a Privacy / Security Program Framework (non-regulatory US agency).",
+    "ex": "A US retailer voluntarily adopting the NIST Cybersecurity Framework (Identify, Protect, Detect, Respond, Recover)."
+  },
+  {
+    "id": 41,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "a confirmed personal data breach poses a risk to individuals (supervisory authority deadline)",
+    "ans": "notify within 72 hours of becoming aware (GDPR).",
+    "ex": "You confirm on Monday at 10:00 that a ransomware leak exposed emails and addresses — notify the ICO/DPA by Thursday 10:00."
+  },
+  {
+    "id": 42,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "the breach is high risk to individuals' rights and freedoms",
+    "ans": "notify the affected data subjects “without undue delay.”",
+    "ex": "Medical records and bank details were posted publicly — email affected patients immediately so they can freeze accounts."
+  },
+  {
+    "id": 43,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "someone submits a DSAR (access, erasure, rectification, etc.) under GDPR",
+    "ans": "standard clock is 1 month (extendable by 2 more months if complex).",
+    "ex": "A customer emails asking for a copy of all data held on them on March 1 — respond by April 1 (or up to June 1 with notice if complex)."
+  },
+  {
+    "id": 44,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "a user asks to delete their data, but there is an active lawsuit or tax retention law",
+    "ans": "Legal Hold / statutory obligation overrides the Right to Erasure.",
+    "ex": "An ex-employee asks you to delete all records, but tax law requires keeping payroll files for 6 years — refuse erasure of tax records."
+  },
+  {
+    "id": 45,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "a user wants their data in a machine-readable format to move to a competitor",
+    "ans": "it is Right to Data Portability.",
+    "ex": "A user leaving Spotify asks for a downloadable JSON/CSV of their playlists to upload to another music app."
+  },
+  {
+    "id": 46,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "a user wants you to stop using their data without deleting it",
+    "ans": "it is Right to Restriction of Processing.",
+    "ex": "A customer disputes the accuracy of a credit note and asks you to freeze its use until resolved rather than delete it."
+  },
+  {
+    "id": 47,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "privacy is baked into architecture vs. strictest settings pre-switched on",
+    "ans": "while building = Privacy by Design; strictest out of the box = Privacy by Default.",
+    "ex": "Design: encrypting a new chat app end-to-end from day one. Default: new accounts starting with 'Private' profile switched on."
+  },
+  {
+    "id": 48,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "an option says “call the DPA / regulator first” before running your own assessment",
+    "ans": "usually a trap — do the DPIA first; consult the DPA only if high risk remains unmitigated.",
+    "ex": "If an exam option says 'Immediately notify the regulator before assessing risk,' skip it — do the DPIA/assessment first."
+  },
+  {
+    "id": 49,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "it asks how to prove evidence of compliance to an auditor later",
+    "ans": "look for Audit Trail or time-stamped documentation.",
+    "ex": "Keeping signed DPIA PDFs, versioned policy logs, and timestamped training completion exports for the auditor."
+  },
+  {
+    "id": 50,
+    "round": 1,
+    "cat": "Rights, Clocks & Traps",
+    "cond": "two options look right and you are stuck on “DPA”",
+    "ans": "report/fine = Authority; sign/clause = Agreement; year badge (e.g., 2018) = Act.",
+    "ex": "Notice 'DPA' could mean ICO (Authority), the controller–processor contract (Agreement), or UK Data Protection Act 2018 (Act)."
+  },
+  {
+    "id": 51,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "personal data is altered so it is impossible to re-identify the individual",
+    "ans": "it is Anonymization (outside GDPR once truly irreversible).",
+    "ex": "Aggregating website visits into total counts per country with all IDs/IPs permanently stripped so no individual can ever be singled out."
+  },
+  {
+    "id": 52,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "you strip a website form down to ask only for fields strictly needed for the task",
+    "ans": "it is Data Minimization (or Collection Limitation).",
+    "ex": "Removing 'Date of Birth' and 'Phone Number' from a newsletter signup form because only an email address is needed."
+  },
+  {
+    "id": 53,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "data collected for shipping is later reused for unrelated marketing without asking",
+    "ans": "that violates Purpose Limitation.",
+    "ex": "Collecting a customer's mobile number strictly for delivery SMS alerts, then selling it to a telemarketer."
+  },
+  {
+    "id": 54,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "a consumer directly fills out an online form vs. server logs captured automatically",
+    "ans": "form = Active Data Collection; automatic logs = Passive Data Collection.",
+    "ex": "Active: typing your address at checkout. Passive: the site automatically logging your browser user-agent and session timestamp."
+  },
+  {
+    "id": 55,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "a question distinguishes “stored on disk,” “moving across a network,” or “in RAM/CPU”",
+    "ans": "Data at Rest, Data in Motion/Transit, or Data in Processing.",
+    "ex": "At rest: encrypted on an S3 bucket. In transit: over HTTPS/TLS. In processing: decrypted temporarily inside server RAM."
+  },
+  {
+    "id": 56,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "a company groups files into Public, Internal, Confidential, and Restricted buckets",
+    "ans": "it is Data Classification.",
+    "ex": "Tagging press releases as 'Public,' org charts as 'Internal,' contracts as 'Confidential,' and payroll SSNs as 'Restricted.'"
+  },
+  {
+    "id": 57,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "a policy specifies how long to keep records and how to destroy them when time is up",
+    "ans": "it is a Data Retention (Records Retention) policy.",
+    "ex": "A schedule stating: 'Keep CCTV footage for 30 days, then automatically overwrite; keep signed contracts for 7 years, then shred.'"
+  },
+  {
+    "id": 58,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "you combine innocent records from multiple tables to infer sensitive facts about someone",
+    "ans": "it is an Aggregation attack.",
+    "ex": "Combining an anonymized hospital ZIP code list with a public voter roll to figure out which neighbor had a procedure."
+  },
+  {
+    "id": 59,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "an external-facing page shows a short plain-English summary linked to full legal wording",
+    "ans": "it is a Layered Privacy Notice.",
+    "ex": "A pop-up showing 3 bullet points ('What we collect, why, your rights') with a 'Read Full Notice' link underneath."
+  },
+  {
+    "id": 60,
+    "round": 2,
+    "cat": "Data Lifecycle & Principles",
+    "cond": "it asks the difference between a Privacy Notice and a Privacy Policy",
+    "ans": "Notice = external (for customers/public); Policy = internal (for staff/rules).",
+    "ex": "Notice: the link at the bottom of your website for customers. Policy: the internal handbook telling staff how to handle data."
+  },
+  {
+    "id": 61,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "an umbrella contract governs an ongoing vendor relationship over several years",
+    "ans": "it is a Master Service Agreement (MSA).",
+    "ex": "A 5-year overarching legal contract between your company and a cloud vendor covering payment terms, liability, and renewals."
+  },
+  {
+    "id": 62,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "a contract promises 99.999% uptime and sets penalties/remedies if missed",
+    "ans": "it is a Service Level Agreement (SLA).",
+    "ex": "A clause guaranteeing 99.999% uptime and granting a 10% monthly fee credit if the platform goes down longer than 5 minutes/year."
+  },
+  {
+    "id": 63,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "two entities write a letter documenting how they plan to work together (often non-binding)",
+    "ans": "it is a Memorandum of Understanding (MOU).",
+    "ex": "Two university research teams signing a non-binding 2-page letter agreeing to share anonymized study results."
+  },
+  {
+    "id": 64,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "an org cannot implement the primary required control and puts an alternative safeguard in place",
+    "ans": "it is a Compensating Control.",
+    "ex": "A legacy medical device cannot run antivirus, so the hospital isolates it on its own locked-down VLAN with strict firewall rules."
+  },
+  {
+    "id": 65,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "a scenario compares doors/locks/cameras vs. firewalls/ACLs vs. policies/procedures",
+    "ans": "Physical vs. Technical vs. Managerial/Administrative controls.",
+    "ex": "Physical: badge doors & CCTV. Technical: MFA & SIEM alerts. Administrative: background checks & acceptable-use policies."
+  },
+  {
+    "id": 66,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "a company buys coverage to offset the financial hit of a breach or privacy lawsuit",
+    "ans": "it is Risk Transfer (Cyber-Insurance).",
+    "ex": "Purchasing a £5M cyber-liability insurance policy to cover legal fees and notification costs if a breach happens."
+  },
+  {
+    "id": 67,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "an EU company sends data abroad (Exporter) and a non-EU company receives it (Importer)",
+    "ans": "Exporter (EU sender) and Importer (non-EU receiver) — anchor both in SCCs.",
+    "ex": "A German manufacturer (Exporter) sending HR records to a US payroll vendor (Importer) under Module 2 SCCs."
+  },
+  {
+    "id": 68,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "the question mentions “self-certification” or an APEC safe harbor for moving data across Asia-Pacific",
+    "ans": "it is Cross-Border Privacy Rules (CBPR).",
+    "ex": "A Singapore company self-certifying under APEC CBPR to streamline cross-border transfers with Japan, Canada, and the US."
+  },
+  {
+    "id": 69,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "the question mentions a global network of privacy regulators sharing enforcement help (OECD)",
+    "ans": "it is GPEN (Global Privacy Enforcement Network).",
+    "ex": "The UK ICO and US FTC coordinating an investigation into the same cross-border spam app through GPEN."
+  },
+  {
+    "id": 70,
+    "round": 2,
+    "cat": "Vendors, Contracts & Controls",
+    "cond": "the question mentions a 10-principle global privacy framework created by AICPA and CICA",
+    "ans": "it is GAPP (Generally Accepted Privacy Principles).",
+    "ex": "An accounting firm structuring its privacy audit around the 10 AICPA/CICA principles like Management, Notice, and Choice."
+  },
+  {
+    "id": 71,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "all employees take the same broad course on basic privacy principles",
+    "ans": "it is Privacy Awareness Education.",
+    "ex": "A 20-minute annual e-learning module taken by everyone from receptionists to executives covering phishing and clean-desk rules."
+  },
+  {
+    "id": 72,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "engineers get Privacy by Design training while call-center staff get ID-verification training",
+    "ans": "it is Role-Based Training.",
+    "ex": "Sending software developers to a secure-coding workshop while giving HR recruiters a session on applicant data handling."
+  },
+  {
+    "id": 73,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "a metrics stakeholder is directly responsible for achieving the measured outcome (e.g., privacy ops)",
+    "ans": "they are the Primary Audience.",
+    "ex": "The Privacy Ops team that runs the DSAR queue and directly drives the 'average days to close' metric."
+  },
+  {
+    "id": 74,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "a metrics stakeholder oversees strategy/business units impacted by the metric (e.g., VPs)",
+    "ans": "they are the Secondary Audience.",
+    "ex": "Department VPs who manage business units whose speed or budget is affected by privacy metric targets."
+  },
+  {
+    "id": 75,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "a stakeholder simply receives metrics for awareness or regulatory reporting (e.g., board/external)",
+    "ans": "they are the Tertiary Audience.",
+    "ex": "The Board of Directors or external regulator who receives quarterly summary slides for high-level oversight."
+  },
+  {
+    "id": 76,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "a software platform tracks compliance approvals, workflows, and automated reports in one place",
+    "ans": "it is a GRC (Governance, Risk, and Compliance) system.",
+    "ex": "Using OneTrust or ServiceNow to centralize data inventories, DPIA approvals, vendor assessments, and audit logs."
+  },
+  {
+    "id": 77,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "a question asks for day-to-day running costs vs. buying/building long-term assets",
+    "ans": "day-to-day = OpEx; major assets = CapEx.",
+    "ex": "OpEx: monthly SaaS subscriptions and staff salaries. CapEx: buying £150k of on-prem backup servers or building a data center."
+  },
+  {
+    "id": 78,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "an organized process evaluates whether the privacy program itself is effective and suggests fixes",
+    "ans": "it is Program Assurance.",
+    "ex": "An annual health check reviewing whether the privacy program's goals, staffing, and audits are actually reducing risk."
+  },
+  {
+    "id": 79,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "an analyst identifies which business functions are critical to survival and what threatens them",
+    "ans": "it is a Business Impact Analysis (BIA).",
+    "ex": "Mapping out that if the billing database goes down for 48 hours, the company loses £200k/day and misses payroll."
+  },
+  {
+    "id": 80,
+    "round": 2,
+    "cat": "Training, Metrics & Program Ops",
+    "cond": "a plan keeps the business running during an emergency vs. restores IT servers/backups afterward",
+    "ans": "keep running = BCP; restore systems/data = DRP.",
+    "ex": "BCP: switching call-center staff to remote work during a power outage. DRP: restoring crashed SQL servers from immutable backups."
+  },
+  {
+    "id": 81,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "an organization fails to meet a privacy obligation under law, regulation, or its own policy",
+    "ans": "it is a Privacy Incident.",
+    "ex": "An employee accidentally emails a spreadsheet to the wrong internal team — a policy breach/incident, even if not yet a reportable breach."
+  },
+  {
+    "id": 82,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "responders isolate an active breach right away to stop it from spreading further",
+    "ans": "those are Containment Activities.",
+    "ex": "Immediately disabling the compromised account, isolating the infected laptop from Wi-Fi, and rotating leaked API keys."
+  },
+  {
+    "id": 83,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "responders restore normal systems, patch root causes, and return to business-as-usual",
+    "ans": "those are Remediation activities.",
+    "ex": "Patching the unauthenticated API bug, rebuilding affected servers from clean images, and retraining the team."
+  },
+  {
+    "id": 84,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "a written recipe tells responders exactly how to handle a ransomware or power-loss event",
+    "ans": "it is a Playbook.",
+    "ex": "A step-by-step checklist titled 'Ransomware Response Playbook' listing who calls Legal, when to pull the plug, and how to log evidence."
+  },
+  {
+    "id": 85,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "an internal team manages the end-to-end response specifically for privacy incidents",
+    "ans": "it is the Privacy Incident Oversight Team (technical side = CSIRT).",
+    "ex": "Privacy, Legal, PR, and HR meeting during a leak (Oversight Team), while SOC engineers hunt malware hashes (CSIRT)."
+  },
+  {
+    "id": 86,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "a company logs every exception disclosure of personal data outside its normal privacy notice",
+    "ans": "it is Disclosure Accounting.",
+    "ex": "Logging that you shared a customer's records with police in response to a subpoena on June 12, even though it's outside normal marketing use."
+  },
+  {
+    "id": 87,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "a threat actor is state-sponsored and seeks persistent quiet access rather than quick ransom",
+    "ans": "it is an APT (Advanced Persistent Threat).",
+    "ex": "A foreign intelligence unit hiding inside a defense contractor's network for 9 months silently copying blueprints."
+  },
+  {
+    "id": 88,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "a current employee, contractor, or vendor misuses authorized access to steal or leak data",
+    "ans": "it is an Insider Attack.",
+    "ex": "A disgruntled sales rep downloading the entire customer list onto a personal USB stick the day before joining a competitor."
+  },
+  {
+    "id": 89,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "a court orders a company to turn over digital records for an upcoming lawsuit",
+    "ans": "it is eDiscovery (and a Subpoena compels production/testimony).",
+    "ex": "Before trial, IT must freeze, search, and hand over all emails mentioning 'Project Apollo' from 2023–2025."
+  },
+  {
+    "id": 90,
+    "round": 2,
+    "cat": "Incidents, Breach & Response",
+    "cond": "a government agency sends a National Security Letter (NSL) banning the company from telling anyone",
+    "ans": "that confidentiality restriction is a Gag Order.",
+    "ex": "The FBI issues an NSL for subscriber records along with a court-backed order barring the ISP from telling the customer."
+  },
+  {
+    "id": 91,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a US law lets private citizens sue a company directly (not just waiting for the government)",
+    "ans": "it grants a Private Right of Action.",
+    "ex": "Under BIPA in Illinois, residents don't have to wait for the Attorney General — they can file their own lawsuit for unlicensed fingerprint scans."
+  },
+  {
+    "id": 92,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a higher-level federal law overrides a conflicting lower-level state law",
+    "ans": "it is Preemption.",
+    "ex": "Federal HIPAA rules set a floor, and federal aviation law overrides conflicting state-level airline privacy rules."
+  },
+  {
+    "id": 93,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a company signs a formal deal with a US regulator promising how it will behave going forward",
+    "ans": "it is a Consent Decree (very common with the FTC).",
+    "ex": "After misleading users about location tracking, a tech firm agrees with the FTC to 20 years of independent privacy audits."
+  },
+  {
+    "id": 94,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a question cites negligence liability (failure to use reasonable care)",
+    "ans": "check the elements: Duty of Care, breach, Causation, and Damages.",
+    "ex": "A clinic leaves medical charts unlocked in a hallway (breach of duty of care), someone steals them (causation), causing identity theft (damages)."
+  },
+  {
+    "id": 95,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a question mentions the US agency policing unfair/deceptive trade practices (UDTPs)",
+    "ans": "it is the FTC (Federal Trade Commission).",
+    "ex": "The FTC fining a social media app for promising 'we never share your phone number' while quietly selling it to advertisers."
+  },
+  {
+    "id": 96,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a US financial institution must protect customer data under the Safeguards Rule (18-month customer rule)",
+    "ans": "it falls under GLBA (Gramm-Leach-Bliley Act).",
+    "ex": "A mortgage lender must secure loan applications and send annual privacy notices explaining affiliate sharing under GLBA."
+  },
+  {
+    "id": 97,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a website knowingly collects personal info from children in the US",
+    "ans": "it falls under COPPA.",
+    "ex": "A kids' gaming app aimed at 9-year-olds in the US must get verifiable parental consent before collecting names or emails."
+  },
+  {
+    "id": 98,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a third-party agency sells background or credit reports for lending, insurance, or hiring",
+    "ans": "it falls under FCRA (Consumer Reporting Agency / Investigative Report).",
+    "ex": "A landlord runs a tenant screening report via a credit bureau — the bureau must follow accuracy and adverse-action rules under FCRA."
+  },
+  {
+    "id": 99,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "an AI system makes a legal or significant decision about a person with zero human review",
+    "ans": "it is Automated Individual Decision-Making (restricted under GDPR Art. 22).",
+    "ex": "A bank's AI rejects a mortgage application instantly with no human loan officer available to review or explain the decision."
+  },
+  {
+    "id": 100,
+    "round": 2,
+    "cat": "US Laws, Courts & Rights",
+    "cond": "a data subject withdraws consent and asks you to erase data, or objects to direct marketing",
+    "ans": "Right to Erasure (without undue delay) / Right to Object (controller bears the burden).",
+    "ex": "A shopper clicks 'Unsubscribe' and emails 'Delete my account' — stop marketing immediately and erase non-mandated data without delay."
+  },
+  {
+    "id": 101,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "it mentions eight foundational principles first created in the US Privacy Act of 1974",
+    "ans": "those are FIPPs (Fair Information Practice Principles).",
+    "ex": "A government agency designs a new citizen database using Transparency, Individual Participation, Purpose Specification, and Security."
+  },
+  {
+    "id": 102,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "an APEC principle says protections should prevent harm from mishandled personal data",
+    "ans": "that is Preventing Harm.",
+    "ex": "Encrypting SSNs and limiting who can see them so a leak won't lead to financial fraud or stalking."
+  },
+  {
+    "id": 103,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "an APEC principle says individuals should expect their data to be accurate, complete, and current",
+    "ans": "that is Integrity of Personal Information (GAPP equivalent: Quality).",
+    "ex": "Running an automated check to flag bounced emails and letting customers update old home addresses before shipping parcels."
+  },
+  {
+    "id": 104,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "an APEC principle says controllers remain responsible even after passing data to a third party",
+    "ans": "that is Accountability.",
+    "ex": "A retailer remains on the hook under APEC rules even after its outsourced courier loses a batch of customer address labels."
+  },
+  {
+    "id": 105,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "an APEC principle says users can request copies of collected data and fix inaccuracies",
+    "ans": "that is Access and Correction.",
+    "ex": "Letting a user log into their account settings, download their profile, and fix a misspelled surname."
+  },
+  {
+    "id": 106,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "an entity chooses whether and how their info is collected, used, and shared (“where appropriate”)",
+    "ans": "that is the Choice principle (APEC) / Choice and Consent (GAPP).",
+    "ex": "Showing an unticked checkbox asking 'Would you like partner offers?' before collecting marketing preferences."
+  },
+  {
+    "id": 107,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "data is kept only as long as needed for the stated purpose or law, then securely destroyed",
+    "ans": "that is Use, Retention, and Disposal Limitation.",
+    "ex": "Automatically deleting candidate CVs 6 months after a job closes unless the applicant opts in to stay on file."
+  },
+  {
+    "id": 108,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "a company embeds privacy into systems from day one instead of “bolting it on” afterward",
+    "ans": "that is Privacy by Design (PbD).",
+    "ex": "Building tokenization directly into a payment app's architecture during Sprint 1 instead of bolting on a patch after launch."
+  },
+  {
+    "id": 109,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "a principle focuses on protecting personal data against both physical and logical unauthorized access",
+    "ans": "that is Security for Privacy.",
+    "ex": "Combining badge-locked server rooms (physical) with role-based access control and encryption (logical)."
+  },
+  {
+    "id": 110,
+    "round": 3,
+    "cat": "Principles & APEC/GAPP",
+    "cond": "an org tracks compliance and has a formal channel for privacy inquiries, complaints, and disputes",
+    "ans": "that is Monitoring and Enforcement.",
+    "ex": "Publishing a privacy@company.com inbox for complaints and running quarterly compliance reviews to verify issues get fixed."
+  },
+  {
+    "id": 111,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "someone intentionally intrudes physically or electronically into your private affairs in an offensive way",
+    "ans": "that is Invasion of Solitude (a privacy tort).",
+    "ex": "A landlord secretly hides a camera inside a tenant's bedroom smoke detector."
+  },
+  {
+    "id": 112,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "someone discloses info that makes another person falsely perceived by the public",
+    "ans": "that is False Light.",
+    "ex": "A newspaper puts an innocent commuter's photo next to a headline about a local gang arrest, implying they're involved."
+  },
+  {
+    "id": 113,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "a brand uses someone's name, photo, or likeness without permission to promote a product",
+    "ans": "that is Appropriation.",
+    "ex": "A supplement brand puts a famous athlete's photo on a billboard without permission to imply they endorse the pills."
+  },
+  {
+    "id": 114,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "a civil dispute involves broken promises inside a contract vs. civil harm outside a contract",
+    "ans": "broken contract = Breach of Contract; civil harm/duty failure = Tort.",
+    "ex": "Contract breach: vendor misses an agreed encryption clause. Tort: a stranger hacks your phone and leaks private texts."
+  },
+  {
+    "id": 115,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "a defendant is held legally responsible even without intent or foreseeing the bad outcome",
+    "ans": "that is Strict Liability.",
+    "ex": "In a strict-liability product or statutory claim, the company pays damages even if it had no intention to harm anyone."
+  },
+  {
+    "id": 116,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "a prosecutor must prove a “guilty mind” (criminal intent)",
+    "ans": "that is Mens Rea.",
+    "ex": "To convict someone of intentional computer fraud, the prosecution must show they knowingly accessed the system, not by accident."
+  },
+  {
+    "id": 117,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "courts follow earlier judicial rulings as binding precedents for similar cases",
+    "ans": "that is Stare Decisis (Case Law / Common Law).",
+    "ex": "A lower court follows a prior Supreme Court ruling on cell-site location privacy when deciding a similar new case."
+  },
+  {
+    "id": 118,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "a court's authority over a specific person vs. its authority over a specific type of law",
+    "ans": "person = Personal Jurisdiction; area of law = Subject Matter Jurisdiction.",
+    "ex": "Personal: can a Texas court pull in a defendant who never visited Texas? Subject Matter: can a family court hear a patent lawsuit?"
+  },
+  {
+    "id": 119,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "the US Supreme Court decides which appeals it will agree to hear",
+    "ans": "that process is Certiorari.",
+    "ex": "Out of thousands of petitions each year, the US Supreme Court grants a writ of certiorari to hear roughly 70 cases."
+  },
+  {
+    "id": 120,
+    "round": 3,
+    "cat": "Torts & Legal Mechanics",
+    "cond": "executive-branch agencies publish detailed rules on how they will enforce a statute (in the CFR)",
+    "ans": "that is Administrative Law.",
+    "ex": "Congress passes a broad statute, and the FTC or HHS writes detailed implementing regulations published in the CFR."
+  },
+  {
+    "id": 121,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "HIPAA guidelines for handling/disclosing PHI vs. required tech safeguards for ePHI",
+    "ans": "handling/disclosing = Privacy Rule; safeguards = Security Rule (enforced by HHS).",
+    "ex": "Privacy Rule: who a hospital can share your diagnosis with. Security Rule: requiring encryption and access logs for electronic records."
+  },
+  {
+    "id": 122,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "a parent accesses medical records on behalf of their minor child under HIPAA",
+    "ans": "the parent is treated as a Personal Representative.",
+    "ex": "A mother requests her 10-year-old son's immunization records from the pediatrician under HIPAA."
+  },
+  {
+    "id": 123,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "a question involves student education records in the US",
+    "ans": "that is FERPA, enforced by the US Department of Education.",
+    "ex": "A university cannot post students' final grades with their names on a public hallway bulletin board."
+  },
+  {
+    "id": 124,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "a practice “materially interferes” with a consumer understanding a financial product term",
+    "ans": "that is an Abusive Practice under Dodd-Frank (policed by the CFPB).",
+    "ex": "A lender hides crucial balloon-payment fees inside confusing screens so borrowers can't understand the real cost."
+  },
+  {
+    "id": 125,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "a US regulator supervises national banks / credit unions / financial soundness",
+    "ans": "OCC (national banks), FDIC (insured banks), Federal Reserve, or NCUA (credit unions).",
+    "ex": "A national bank is audited by the OCC, a state-chartered bank by the FDIC/Fed, and a credit union by the NCUA."
+  },
+  {
+    "id": 126,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "an employer tries to force job seekers or staff to take a lie-detector test",
+    "ans": "restricted by EPPA (Employee Polygraph Protection Act).",
+    "ex": "A retail store asks every cashier applicant to take a polygraph test about past theft — generally banned under EPPA."
+  },
+  {
+    "id": 127,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "police try to use a warrant to search a newsroom, journalist's home, or reporter's notes",
+    "ans": "barred by the Privacy Protection Act of 1980 (PPA).",
+    "ex": "Police try to seize a reporter's unpublished interview notes from a newsroom instead of issuing a subpoena."
+  },
+  {
+    "id": 128,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "a job applicant is screened out based on race, color, religion, sex, or national origin",
+    "ans": "violates Title VII of the Civil Rights Act.",
+    "ex": "An automated hiring tool systematically filters out female applicants or candidates based on religion or national origin."
+  },
+  {
+    "id": 129,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "law enforcement in California wants to search electronic data generated by residents",
+    "ans": "they generally need a warrant under CalECPA.",
+    "ex": "San Francisco police must obtain a search warrant before demanding a suspect's cloud emails or smartphone location history."
+  },
+  {
+    "id": 130,
+    "round": 3,
+    "cat": "US Sectoral Laws",
+    "cond": "a state financial privacy law adds stricter rules on top of GLBA in California",
+    "ans": "that is the California Financial Information Privacy Act.",
+    "ex": "California requiring opt-in consent before a bank shares customer financial info with unrelated third-party marketers."
+  },
+  {
+    "id": 131,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "a law bans spying on real-time phone/electronic communications without consent",
+    "ans": "that is the Wiretap Act (ECPA Title I).",
+    "ex": "A company secretly records real-time customer phone calls or chats without any party knowing or consenting."
+  },
+  {
+    "id": 132,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "a surveillance order follows a specific person across any device or phone line they use",
+    "ans": "that is a Roving Wiretap.",
+    "ex": "A court approves a wiretap targeting a suspect personally so investigators can track whichever burner phone they switch to next."
+  },
+  {
+    "id": 133,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "police record outbound numbers dialed from a line vs. capture incoming/originating data from a device",
+    "ans": "outbound = Pen Register; incoming/originating = Trap and Trace device.",
+    "ex": "Pen Register logs that Alice dialed 555-0199 (outbound); Trap and Trace logs that 555-0144 called Alice (incoming)."
+  },
+  {
+    "id": 134,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "a court says you lose your expectation of privacy in info voluntarily handed over to a business",
+    "ans": "that is the Third-Party Doctrine.",
+    "ex": "Under the Third-Party Doctrine, bank deposit records and dialed phone numbers voluntarily shared with a bank/carrier historically lacked full 4th Amendment protection."
+  },
+  {
+    "id": 135,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "a system uses fingerprints, retinal scans, facial geometry, or voiceprints to identify someone",
+    "ans": "that is a Biometric Identifier (using them to log in = Biometrics).",
+    "ex": "Scanning an employee's iris or mapping facial geometry points at a data-center turnstile."
+  },
+  {
+    "id": 136,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "an app tracks where a user or employee physically travels using GPS or cell towers",
+    "ans": "that is Location-Based Monitoring.",
+    "ex": "A delivery-driver app logging GPS coordinates every 30 seconds to verify route stops and idle time."
+  },
+  {
+    "id": 137,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "proving who you are vs. deciding what files/actions you are allowed to touch",
+    "ans": "who you are = Authentication; what you can access = Authorization.",
+    "ex": "Authentication: typing your password + MFA code to prove you're Michal. Authorization: checking if your role can open the HR folder."
+  },
+  {
+    "id": 138,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "users receive only the minimum permissions needed to perform their specific job duties",
+    "ans": "that is the Principle of Least Privilege.",
+    "ex": "A helpdesk intern can reset passwords and view tickets, but cannot delete production databases or read executive email."
+  },
+  {
+    "id": 139,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "automated tools look for flaws vs. a full program that finds, prioritizes, and fixes them",
+    "ans": "tools = Vulnerability Scanning; end-to-end = Vulnerability Management Program.",
+    "ex": "Scanning: running Nessus every Friday to dump a PDF list of CVEs. Management Program: triaging, patching, and verifying fixes end-to-end."
+  },
+  {
+    "id": 140,
+    "round": 3,
+    "cat": "Surveillance & Security",
+    "cond": "an attacker exploits a software flaw unknown to the vendor (no patch exists yet)",
+    "ans": "that is a Zero-Day Attack.",
+    "ex": "Attackers exploit a brand-new vulnerability in a VPN appliance before the vendor has even discovered it or shipped a patch."
+  },
+  {
+    "id": 141,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "a data subject wants to know what data you hold, why, who gets it, plus a copy",
+    "ans": "that is Right of Access (GDPR Art. 15).",
+    "ex": "A user asks for confirmation you process their data, the purpose, recipient categories, and a copy of the records."
+  },
+  {
+    "id": 142,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "a data subject asks you to correct inaccurate personal details on file",
+    "ans": "that is Right to Rectification (GDPR Art. 16).",
+    "ex": "A customer notices their surname is spelled wrong in your billing database and asks you to correct it."
+  },
+  {
+    "id": 143,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "after completing an erasure, correction, or restriction, you must alert downstream recipients/subjects",
+    "ans": "those are GDPR Notification Obligations.",
+    "ex": "After fixing a user's misspelled email or deleting their profile, you must notify every marketing/CRM partner who received it."
+  },
+  {
+    "id": 144,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "a question cites “Articles 15–22” of GDPR",
+    "ans": "those are Data Subject Rights (access, rectification, erasure, restriction, portability, object, automated decisions).",
+    "ex": "When a privacy notice lists 'Your Rights under Articles 15–22,' it's bundling access, rectification, erasure, portability, objection, etc."
+  },
+  {
+    "id": 145,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "a question mentions the old EU–US Safe Harbor replacement that was struck down in 2020",
+    "ans": "that is US–EU Privacy Shield (invalidated in Schrems II — never pick it as a valid mechanism today).",
+    "ex": "An older exam question asks if Privacy Shield is valid for EU→US transfers — post-Schrems II (2020), the answer is NO."
+  },
+  {
+    "id": 146,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "quantitative risk formula asks for expected dollar loss per single incident",
+    "ans": "SLE (Single-Loss Expectancy) = Asset Value × Exposure Factor (EF).",
+    "ex": "A server worth £100,000 has a 25% Exposure Factor during a flood → SLE = £100,000 × 0.25 = £25,000 per incident."
+  },
+  {
+    "id": 147,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "quantitative risk formula asks for expected dollar loss per year",
+    "ans": "ALE (Annualized Loss Expectancy) = SLE × ARO (Annualized Rate of Occurrence).",
+    "ex": "If that £25,000 flood happens once every 5 years (ARO = 0.20) → ALE = £25,000 × 0.20 = £5,000/year."
+  },
+  {
+    "id": 148,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "a query narrows down database records using specific phone numbers, emails, or account IDs",
+    "ans": "those are Selection Terms.",
+    "ex": "Filtering a 10-million-row email archive during eDiscovery using specific account IDs, phone numbers, and domains."
+  },
+  {
+    "id": 149,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "an employer offers smoking-cessation, fitness, or nutrition incentives tied to health info",
+    "ans": "that is a Wellness Program (triggers extra privacy/HIPAA/ADA scrutiny).",
+    "ex": "A company offering £200 insurance discounts if staff complete a health risk assessment and join a step-tracking app."
+  },
+  {
+    "id": 150,
+    "round": 3,
+    "cat": "GDPR Nuances & Risk Math",
+    "cond": "you see “control objectives” vs. “controls” in a governance question",
+    "ans": "Control Objectives = the desired goal state; Controls = the actual tools/procedures that achieve it.",
+    "ex": "Objective: 'Ensure only authorized staff enter the server room.' Control: badge reader + biometric lock + visitor escort log."
+  }
+];
+
+    const STORAGE_KEY = "cipm_50_decoder_mastered_v1";
+    let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeRound = "all";
+    let activeCat = "All";
+    let searchTerm = "";
+    let showExamples = true;
+    let quizMode = false;
+    let hideMastered = false;
+
+    const roundRowEl = document.getElementById("roundRow");
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const exToggleEl = document.getElementById("exToggle");
+    const quizToggleEl = document.getElementById("quizToggle");
+    const hideMasteredEl = document.getElementById("hideMastered");
+    const resetEl = document.getElementById("resetProgress");
+    const countTextEl = document.getElementById("countText");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+
+    function saveMastered() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered]));
+    }
+
+    function updateProgress() {
+      const done = RULES.filter((r) => mastered.has(r.id)).length;
+      progressTextEl.textContent = `${done} / ${RULES.length} mastered`;
+      progressFillEl.style.width = `${(done / RULES.length) * 100}%`;
+    }
+
+    function renderRounds() {
+      roundRowEl.innerHTML = "";
+      ROUNDS.forEach((rd) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "round-btn" + (rd.id === activeRound ? " active" : "");
+        btn.textContent = rd.label;
+        btn.addEventListener("click", () => {
+          activeRound = rd.id;
+          activeCat = "All";
+          renderRounds();
+          renderTabs();
+          renderCards();
+        });
+        roundRowEl.appendChild(btn);
+      });
+    }
+
+    function renderTabs() {
+      const visibleRules = activeRound === "all" ? RULES : RULES.filter((r) => String(r.round) === activeRound);
+      const cats = ["All", ...new Set(visibleRules.map((r) => r.cat))];
+      if (!cats.includes(activeCat)) activeCat = "All";
+
+      tabsEl.innerHTML = "";
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", cat === activeCat);
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          renderTabs();
+          renderCards();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = RULES.filter((r) => {
+        const matchRound = activeRound === "all" || String(r.round) === activeRound;
+        const matchCat = activeCat === "All" || r.cat === activeCat;
+        const matchHide = !hideMastered || !mastered.has(r.id);
+        const matchQuery =
+          !q ||
+          r.cond.toLowerCase().includes(q) ||
+          r.ans.toLowerCase().includes(q) ||
+          r.ex.toLowerCase().includes(q) ||
+          r.cat.toLowerCase().includes(q) ||
+          String(r.id) === q;
+        return matchRound && matchCat && matchHide && matchQuery;
+      });
+
+      countTextEl.textContent = `Showing ${filtered.length} of ${RULES.length} rules`;
+      gridEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No rules match those filters. Try clearing the search, switching rounds, or showing mastered cards.";
+        gridEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((r) => {
+        const card = document.createElement("article");
+        card.className = "card" + (mastered.has(r.id) ? " mastered" : "");
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = `#${r.id}`;
+        meta.appendChild(num);
+
+        if (r.round === 2) {
+          const badge = document.createElement("span");
+          badge.className = "r2-badge";
+          badge.textContent = "R2";
+          meta.appendChild(badge);
+        } else if (r.round === 3) {
+          const badge = document.createElement("span");
+          badge.className = "r3-badge";
+          badge.textContent = "R3";
+          meta.appendChild(badge);
+        }
+
+        const catSpan = document.createElement("span");
+        catSpan.textContent = r.cat;
+        meta.appendChild(catSpan);
+
+        const label = document.createElement("label");
+        label.className = "check-label";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = mastered.has(r.id);
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            mastered.add(r.id);
+            card.classList.add("mastered");
+          } else {
+            mastered.delete(r.id);
+            card.classList.remove("mastered");
+          }
+          saveMastered();
+          updateProgress();
+          if (hideMastered && cb.checked) renderCards();
+        });
+        label.append(cb, document.createTextNode("Got it"));
+        top.append(meta, label);
+
+        const ifBlock = document.createElement("div");
+        ifBlock.className = "if-block";
+        const ifTag = document.createElement("span");
+        ifTag.className = "if-tag";
+        ifTag.textContent = "IF";
+        ifBlock.append(ifTag, document.createTextNode(` ${r.cond}`));
+
+        const thenBlock = document.createElement("div");
+        thenBlock.className = "then-block";
+        const thenTag = document.createElement("span");
+        thenTag.className = "then-tag";
+        thenTag.textContent = "THEN →";
+        const thenText = document.createElement("span");
+        thenText.className = "then-text";
+        thenText.textContent = ` ${r.ans}`;
+        thenBlock.append(thenTag, thenText);
+        thenBlock.addEventListener("click", () => {
+          if (quizMode) card.classList.toggle("revealed");
+        });
+
+        const exBlock = document.createElement("div");
+        exBlock.className = "ex-block";
+        const exTag = document.createElement("span");
+        exTag.className = "ex-tag";
+        exTag.textContent = "EX";
+        const exText = document.createElement("span");
+        exText.className = "ex-text";
+        exText.textContent = ` ${r.ex}`;
+        exBlock.append(exTag, exText);
+        exBlock.addEventListener("click", () => {
+          if (quizMode) card.classList.toggle("revealed");
+        });
+
+        card.append(top, ifBlock, thenBlock, exBlock);
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderCards();
+    });
+
+    exToggleEl.addEventListener("click", () => {
+      showExamples = !showExamples;
+      document.body.classList.toggle("hide-examples", !showExamples);
+      exToggleEl.classList.toggle("active", showExamples);
+      exToggleEl.textContent = `Examples: ${showExamples ? "On" : "Off"}`;
+    });
+
+    quizToggleEl.addEventListener("click", () => {
+      quizMode = !quizMode;
+      document.body.classList.toggle("quiz-mode", quizMode);
+      quizToggleEl.classList.toggle("active", quizMode);
+      quizToggleEl.textContent = `Quiz Mode: ${quizMode ? "On" : "Off"}`;
+      if (!quizMode) {
+        document.querySelectorAll(".card.revealed").forEach((c) => c.classList.remove("revealed"));
+      }
+    });
+
+    hideMasteredEl.addEventListener("click", () => {
+      hideMastered = !hideMastered;
+      hideMasteredEl.classList.toggle("active", hideMastered);
+      hideMasteredEl.textContent = `Hide Mastered: ${hideMastered ? "On" : "Off"}`;
+      renderCards();
+    });
+
+    resetEl.addEventListener("click", () => {
+      if (mastered.size === 0) return;
+      mastered.clear();
+      saveMastered();
+      updateProgress();
+      renderCards();
+    });
+
+    renderRounds();
+    renderTabs();
+    updateProgress();
+    renderCards();
+  </script>
+</body>
+</html>
