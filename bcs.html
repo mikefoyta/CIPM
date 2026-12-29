@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS Practitioner Certificate in Data Protection v9.9 — Study Guide</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #162238;
+      --surface-hover: #1b2a46;
+      --border: #233352;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.13);
+      --radius: 12px;
+      --sidebar-w: 280px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: #0d1627;
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--accent); }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover { background: var(--surface); color: var(--text); }
+    .nav-link.done { color: var(--green); }
+
+    .nav-w {
+      font-size: 0.7rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      flex: 1 1 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover { background: var(--surface-hover); border-color: #364e7a; }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 30px 80px;
+      max-width: 960px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0d1627;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(167, 139, 250, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header.hero p { color: var(--muted); font-size: 0.94rem; }
+
+    .exam-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+    /* Modules */
+    .module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .module.hidden { display: none; }
+    .module.completed { border-color: rgba(52, 211, 153, 0.45); }
+
+    .module-header {
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: var(--surface-2);
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+
+    .module.open .module-header { border-bottom-color: var(--border); }
+    .module-header:hover { background: var(--surface-hover); }
+
+    .module-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .lo-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .weight-badge {
+      background: var(--purple-soft);
+      color: #ddd6fe;
+      font-weight: 700;
+      font-size: 0.73rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .module-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+
+    .module-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .check-pill input { accent-color: var(--green); cursor: pointer; }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+    }
+
+    .module.open .chevron { transform: rotate(90deg); }
+
+    .module-body {
+      display: none;
+      padding: 18px 20px 22px;
+      font-size: 0.93rem;
+    }
+
+    .module.open .module-body { display: block; }
+
+    .module-body h3 {
+      font-size: 0.97rem;
+      color: var(--accent);
+      margin: 16px 0 6px;
+      font-weight: 700;
+    }
+
+    .module-body h3:first-child { margin-top: 0; }
+    .module-body p { margin-bottom: 9px; color: #dbe6f6; }
+
+    .module-body ul, .module-body ol {
+      margin: 6px 0 12px 20px;
+      color: #dbe6f6;
+    }
+
+    .module-body li { margin-bottom: 5px; }
+    .module-body strong { color: #f8fafc; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      border-left: 3px solid;
+    }
+
+    .callout-duaa {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #ede9fe;
+    }
+
+    .callout-trap {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: #ffe4e6;
+    }
+
+    .callout-tip {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #d1fae5;
+    }
+
+    .callout-label {
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #0e1728;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #142038;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Quick Check Mini-Quiz */
+    .quiz-box {
+      margin-top: 16px;
+      background: #0e1728;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .quiz-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .quiz-q { font-weight: 600; margin-bottom: 9px; font-size: 0.9rem; }
+
+    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { background: var(--surface-hover); border-color: #364e7a; }
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); color: #d1fae5; }
+    .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #ffe4e6; }
+
+    .quiz-fb {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .quiz-fb.show { display: block; }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        z-index: 50;
+        left: 0;
+        top: 0;
+        width: 85vw;
+        max-width: 310px;
+        box-shadow: 0 0 40px rgba(0,0,0,0.65);
+      }
+      .sidebar.mobile-open { display: flex; }
+      .mobile-bar { display: flex; }
+      .main { padding: 14px 14px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">BCS Data Protection</div>
+      <div class="brand-sub">Practitioner v9.9 • Study Guide</div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>Progress</span>
+        <span id="progText">0 / 14 done</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    </div>
+
+    <input type="search" id="searchInput" class="search-box" placeholder="Search all 14 modules..." aria-label="Search study guide" />
+
+    <ul class="nav-list" id="navList">
+      <li><a class="nav-link" href="#lo1"><span>1. Context & History</span><span class="nav-w">7.5%</span></a></li>
+      <li><a class="nav-link" href="#lo2"><span>2. Principles & Terms</span><span class="nav-w">5%</span></a></li>
+      <li><a class="nav-link" href="#lo3"><span>3. Lawful Bases (7)</span><span class="nav-w">5%</span></a></li>
+      <li><a class="nav-link" href="#lo4"><span>4. Accountability</span><span class="nav-w">15%</span></a></li>
+      <li><a class="nav-link" href="#lo5"><span>5. Controllers & Processors</span><span class="nav-w">10%</span></a></li>
+      <li><a class="nav-link" href="#lo6"><span>6. Int'l Data Transfers</span><span class="nav-w">2.5%</span></a></li>
+      <li><a class="nav-link" href="#lo7"><span>7. Data Subject Rights</span><span class="nav-w">5%</span></a></li>
+      <li><a class="nav-link" href="#lo8"><span>8. ISAs & The ICO</span><span class="nav-w">7.5%</span></a></li>
+      <li><a class="nav-link" href="#lo9"><span>9. Breaches & Fines</span><span class="nav-w">12.5%</span></a></li>
+      <li><a class="nav-link" href="#lo10"><span>10. Children's Data</span><span class="nav-w">2.5%</span></a></li>
+      <li><a class="nav-link" href="#lo11"><span>11. Public Authorities</span><span class="nav-w">7.5%</span></a></li>
+      <li><a class="nav-link" href="#lo12"><span>12. PECR & Marketing</span><span class="nav-w">5%</span></a></li>
+      <li><a class="nav-link" href="#lo13"><span>13. Industry (CCTV/HR)</span><span class="nav-w">10%</span></a></li>
+      <li><a class="nav-link" href="#lo14"><span>14. AI & Personal Data</span><span class="nav-w">5%</span></a></li>
+    </ul>
+
+    <div class="sidebar-actions">
+      <button class="btn-sm" id="expandAll" type="button">Expand All</button>
+      <button class="btn-sm" id="collapseAll" type="button">Collapse All</button>
+      <button class="btn-sm" id="resetDone" type="button">Reset</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-bar">
+      <strong>BCS DP v9.9 Study Guide</strong>
+      <button class="btn-sm" id="menuToggle" type="button" style="flex:0 0 auto;">☰ Modules</button>
+    </div>
+
+    <header class="hero">
+      <h1>BCS Practitioner Certificate in Data Protection (v9.9)</h1>
+      <p>Complete self-study handbook covering all 14 Learning Outcomes, UK GDPR, DPA 2018, the 2025/2026 Data (Use and Access) Act (DUAA) updates, and every Specimen Paper trap. Designed for dark-mode reading on desktop or phone.</p>
+      <div class="exam-strip">
+        <div class="stat"><div class="stat-label">Format</div><div class="stat-val">40 MCQs</div></div>
+        <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">90 Mins</div></div>
+        <div class="stat"><div class="stat-label">Pass Mark</div><div class="stat-val">26 / 40 (65%)</div></div>
+        <div class="stat"><div class="stat-label">Open Book?</div><div class="stat-val">No (Closed)</div></div>
+        <div class="stat"><div class="stat-label">Rec. Study</div><div class="stat-val">~34 Hrs TQT</div></div>
+      </div>
+    </header>
+
+    <div class="no-results" id="noResults">No modules match your search. Clear the filter in the sidebar to show all 14 Learning Outcomes.</div>
+
+    <!-- LO1 -->
+    <section class="module open" id="lo1" data-lo="1">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO1</span>
+          <span class="module-title">Context of Data Protection Legislation</span>
+          <span class="weight-badge">7.5% (~3 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="1" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>1.1 Privacy vs. Data Protection</h3>
+        <p><strong>Privacy</strong> is the broader fundamental human right to respect for private and family life, home, and correspondence (keeping your personal space and affairs free from unwarranted intrusion). <strong>Data protection</strong> is the narrower legal and operational framework governing how organisations collect, store, use, share, and delete personal data fairly and lawfully.</p>
+        <h3>1.2 History &amp; Evolution of UK Data Protection Law</h3>
+        <ul>
+          <li><strong>UN Universal Declaration of Human Rights (1948)</strong> &amp; <strong>ECHR (1950):</strong> Article 8 protects private/family life; Article 10 protects freedom of expression. Both are <em>qualified rights</em>, meaning the state can restrict them in prescribed, lawful, and proportionate circumstances.</li>
+          <li><strong>Council of Europe Convention 108 (1981):</strong> First binding international DP treaty; implemented in the UK by the <strong>Data Protection Act 1984</strong> (later updated as Convention 108+).</li>
+          <li><strong>OECD Guidelines (1980, updated 2013):</strong> Influential global principles on privacy and transborder flows.</li>
+          <li><strong>EU Data Protection Directive 95/46/EC:</strong> Replaced by the <strong>Data Protection Act 1998</strong> in the UK and harmonised across the EU; also preceded by the <strong>Human Rights Act 1998</strong> incorporating ECHR rights into UK law.</li>
+          <li><strong>PECR 2003:</strong> Electronic marketing, telecoms, and cookie rules (updated post-2021 and by DUAA 2025).</li>
+          <li><strong>EU GDPR (2016/679) &amp; UK DPA 2018:</strong> Replaced the 1995 Directive / 1998 Act. After Brexit, the <strong>EU Exit Regulations 2019</strong> created the retained <strong>UK GDPR</strong>.</li>
+        </ul>
+        <div class="callout callout-duaa">
+          <span class="callout-label">DUAA 2025/2026 Syllabus Update</span>
+          The <strong>Data (Use and Access) Act 2025 (DUAA)</strong> is the substantive UK overhaul commenced in staged phases from <strong>20 August 2025</strong>. Regulations dated 29 January 2026 enacted 42 provisions: <strong>41 took effect on 5 February 2026</strong>, and the provision concerning <strong>data subject complaints</strong> took effect on <strong>19 June 2026</strong>.
+        </div>
+        <h3>1.3 &amp; 1.4 Territorial Scope &amp; Representatives</h3>
+        <p>Both <strong>UK GDPR</strong> and <strong>EU GDPR</strong> apply extra-territorially. UK GDPR covers (1) controllers/processors established in the UK, and (2) non-UK organisations offering goods or services to, or monitoring the behaviour of, individuals in the UK. Non-UK controllers caught by UK GDPR generally must appoint a <strong>UK Representative</strong> (and UK organisations targeting EU individuals must appoint an <strong>EU Representative</strong>), unless an exemption applies (e.g., occasional, low-risk processing or public authorities).</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q20)</span>
+          Neither ECHR Article 8 (private/family life) nor Article 10 (freedom of expression) is an <strong>absolute</strong> right. Both can be restricted by the state in certain prescribed circumstances (e.g., national security, crime prevention).
+        </div>
+        <div class="quiz-box" data-answer="2">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Under the Human Rights Act 1998 / ECHR, which statement is correct?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Private and family life (Art. 8) is an absolute right that can never be restricted.</button>
+            <button class="quiz-opt" data-idx="1">B. Freedom of expression (Art. 10) overrides all data protection law.</button>
+            <button class="quiz-opt" data-idx="2">C. The state can infringe on qualified rights in certain prescribed, lawful circumstances.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (C):</strong> Both Art. 8 and Art. 10 are qualified rights, not absolute.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO2 -->
+    <section class="module" id="lo2" data-lo="2">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO2</span>
+          <span class="module-title">Principles &amp; Applicable Terminology</span>
+          <span class="weight-badge">5% (~2 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="2" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>2.1 Key UK GDPR Definitions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Term</th><th>Plain-English Definition</th><th>Exam Distinction</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Personal Data</strong></td><td>Any info relating to an identified or identifiable living person.</td><td>Includes online identifiers (IPs, cookie IDs) if they can single someone out.</td></tr>
+              <tr><td><strong>Special Category Data</strong></td><td>Racial/ethnic origin, political opinions, religion, trade union, genetics, biometrics (for ID), health, sex life/orientation.</td><td>Needs both an Art. 6 basis AND an Art. 9 condition.</td></tr>
+              <tr><td><strong>Biometric vs. Genetic</strong></td><td><strong>Biometric (Art. 4(14)):</strong> physical, physiological, or behavioural traits (e.g., fingerprints / dactyloscopic data). <strong>Genetic:</strong> inherited DNA traits.</td><td>Fingerprint door reader = <em>biometric</em> physical data, not genetic.</td></tr>
+              <tr><td><strong>Criminal Offence Data</strong></td><td>Convictions, offences, allegations, investigations (Art. 10 / DPA 2018 s.10–11).</td><td>Stricter controls; cannot maintain private registers of convictions.</td></tr>
+              <tr><td><strong>Pseudonymisation</strong></td><td>Replacing identifiers with a code/token where re-identification is still possible with additional info kept separately.</td><td><strong>Still personal data</strong> — UK GDPR applies in full!</td></tr>
+              <tr><td><strong>Anonymisation</strong></td><td>Irreversibly stripping identifiers so the person can no longer be identified.</td><td><strong>Outside UK GDPR</strong> once truly irreversible.</td></tr>
+              <tr><td><strong>Household Exemption</strong></td><td>Purely personal or household activity (e.g., personal phone contacts).</td><td>Not covered by UK GDPR.</td></tr>
+              <tr><td><strong>RAS</strong></td><td>Research, Archiving (in the public interest), and Statistics.</td><td>Gets specific purpose-compatibility and retention flexibilities.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>2.2 The Six Processing Principles (Article 5(1))</h3>
+        <ol>
+          <li><strong>Lawfulness, fairness, and transparency (5(1)(a)):</strong> Have a valid legal basis, don't mislead people, and be clear about processing.</li>
+          <li><strong>Purpose limitation (5(1)(b)):</strong> Collect for specified, explicit, legitimate purposes; don't reuse incompatibly (consider compatibility test for new purposes).</li>
+          <li><strong>Data minimisation (5(1)(c)):</strong> Adequate, relevant, and limited to what is necessary.</li>
+          <li><strong>Accuracy (5(1)(d)):</strong> Accurate and kept up to date; erase or rectify inaccuracies without delay.</li>
+          <li><strong>Storage limitation (5(1)(e)):</strong> Keep in identifiable form no longer than necessary.</li>
+          <li><strong>Integrity and confidentiality (5(1)(f)):</strong> Appropriate security against unauthorised processing, loss, destruction, or damage.</li>
+        </ol>
+        <p><em>Note:</em> Article 5(2) adds the overarching <strong>Accountability Principle</strong> (covered heavily in LO4).</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q10)</span>
+          Fingerprint scanning software processes <strong>biometric data</strong> based on <strong>physical characteristics</strong> (dactyloscopic data under Art. 4(14)), not genetic data and not behavioural characteristics.
+        </div>
+        <div class="quiz-box" data-answer="1">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">A bank replaces customer names with 'CUST_9912' and keeps the lookup table on a locked server. What is this?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Anonymisation — outside UK GDPR.</button>
+            <button class="quiz-opt" data-idx="1">B. Pseudonymisation — still personal data under UK GDPR.</button>
+            <button class="quiz-opt" data-idx="2">C. Household exemption — no notice required.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (B):</strong> Because the data can still be linked back using additional information, it remains personal data.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO3 -->
+    <section class="module" id="lo3" data-lo="3">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO3</span>
+          <span class="module-title">Lawful Bases for Processing Personal Data</span>
+          <span class="weight-badge">5% (~2 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="3" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>3.1 The SEVEN Article 6 Lawful Bases (Updated for DUAA)</h3>
+        <div class="callout callout-duaa">
+          <span class="callout-label">Big v9.9 Change — 7 Lawful Bases, Not 6</span>
+          DUAA added <strong>Recognised Legitimate Interests (Art. 6(1)(ea) &amp; Annex 1)</strong> for pre-approved public-interest purposes (e.g., crime prevention, safeguarding, national security, democratic engagement). Unlike standard Legitimate Interests, <strong>NO balancing test is required</strong> — you only need to check that processing is <em>necessary</em>!
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lawful Basis</th><th>When It Applies</th><th>Key Exam Rule</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Consent</strong></td><td>Freely given, specific, informed, unambiguous opt-in.</td><td>Easy to withdraw; avoid in employer–employee imbalance.</td></tr>
+              <tr><td><strong>Contract</strong></td><td>Necessary to perform a contract with the individual (or pre-contract steps).</td><td>Must be genuinely necessary, not just convenient.</td></tr>
+              <tr><td><strong>Legal Obligation</strong></td><td>Required by UK law (statutory/common law duty).</td><td>Right to Erasure &amp; Portability do not apply.</td></tr>
+              <tr><td><strong>Vital Interests</strong></td><td>Life-or-death emergencies where person cannot consent.</td><td>Very narrow (e.g., unconscious patient in A&amp;E).</td></tr>
+              <tr><td><strong>Public Task</strong></td><td>Official authority or task in the public interest.</td><td>Must have clear basis in law, but not always an explicit statutory duty.</td></tr>
+              <tr><td><strong>Recognised Legitimate Interests (RLI)</strong></td><td>DUAA Annex 1 list (crime, safeguarding, etc.).</td><td><strong>No balancing test</strong> required — necessity check only.</td></tr>
+              <tr><td><strong>Legitimate Interests</strong></td><td>Commercial/organisational interest (e.g., direct marketing, internal admin, network security).</td><td>Requires full 3-part <strong>LIA</strong> (Purpose, Necessity, Balancing).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>3.2 Special Category Data (Article 9 &amp; DPA 2018 Schedule 1)</h3>
+        <p>You need <strong>both</strong> an Article 6 lawful basis and one of the <strong>10 Article 9 conditions</strong>. Crucially, <strong>five</strong> of those conditions require additional conditions and safeguards under <strong>DPA 2018 Schedule 1</strong> (and often an <strong>Appropriate Policy Document</strong> explaining retention and compliance). Part 2 of Schedule 1 covers <strong>Substantial Public Interest</strong> conditions (awareness only needed).</p>
+        <h3>3.3 Criminal Offence Data (Article 10)</h3>
+        <p>Covers criminal activity, allegations, investigations, and convictions. Rules mirror Special Category strictness and link to DPA 2018 s.10–11; DUAA also updated the Part 3 Law Enforcement framework.</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q8)</span>
+          When a <strong>public authority</strong> records staff attendance at mandatory infoSec training, the best lawful basis is <strong>Legitimate Interests</strong> — NOT Public Task — because keeping records of employee competence is an employer interest rather than a core public-authority task.
+        </div>
+        <div class="quiz-box" data-answer="0">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">How does Recognised Legitimate Interests (DUAA) differ from standard Legitimate Interests?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. No balancing test is required — only a necessity check.</button>
+            <button class="quiz-opt" data-idx="1">B. It only applies to private marketing companies.</button>
+            <button class="quiz-opt" data-idx="2">C. It removes the need for transparency or security.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (A):</strong> RLI (Art. 6(1)(ea), Annex 1) skips the balancing test but still requires necessity and other UK GDPR duties.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO4 -->
+    <section class="module" id="lo4" data-lo="4">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO4</span>
+          <span class="module-title">Accountability Principle</span>
+          <span class="weight-badge">15% (~6 Qs • TOP WEIGHT)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="4" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <p><strong>Highest-weighted section in the entire exam!</strong> Article 5(2) and Article 24 require the controller to be responsible for <em>and be able to demonstrate</em> compliance through a privacy management framework (policies, training, audits, DPIAs, RoPA, and reporting structures).</p>
+        <h3>4.2 &amp; 4.3 DPIAs (Article 35) &amp; Prior Consultation (Article 36)</h3>
+        <ul>
+          <li><strong>When required:</strong> Prior to processing likely to result in a <strong>high risk</strong> to individuals' rights and freedoms (e.g., systematic profiling, large-scale special category data, innovative tech/AI, public-area monitoring).</li>
+          <li><strong>What to document:</strong> Nature, scope, context, and purposes of processing; necessity and proportionality; risk assessment; and proposed mitigations. Consult the <strong>DPO</strong> (if appointed), stakeholders, and processors where relevant.</li>
+          <li><strong>Article 36 Prior Consultation:</strong> Mandatory consultation with the <strong>ICO</strong> <em>only</em> if a DPIA shows high risk that the controller <strong>cannot mitigate</strong>.</li>
+        </ul>
+        <h3>4.4 Record of Processing Activities — RoPA (Article 30)</h3>
+        <p>Controllers record: name/contact details, purposes, categories of data subjects &amp; personal data, recipients, international transfers + safeguards, envisaged erasure time limits, and general description of technical/organisational security measures. <strong>NOT required in RoPA:</strong> details of staff training or named individual staff members accessing files.</p>
+        <h3>4.5 Privacy Notices (Articles 13 &amp; 14)</h3>
+        <ul>
+          <li><strong>Article 13:</strong> Data collected <em>directly</em> from the data subject (give notice at the time of collection).</li>
+          <li><strong>Article 14:</strong> Data obtained from <em>other sources</em> (give notice within a reasonable period, max 1 month, or at first communication).</li>
+        </ul>
+        <h3>4.6 Data Protection by Design &amp; Default (Article 25)</h3>
+        <p>Embed protections from project start (minimisation, pseudonymisation, DPIAs, approved certifications) and set the strictest privacy-friendly defaults automatically. <strong>New Art. 25(1A)–(1B):</strong> specific duties for Information Society Services likely to be accessed by children.</p>
+        <h3>4.7 Security Measures (Article 32)</h3>
+        <p>Both controllers and processors must apply proportionate <strong>technical</strong> (encryption, MFA, backups, pseudonymisation) and <strong>organisational</strong> (policies, vetting, training, access control) measures.</p>
+        <h3>4.8 &amp; 4.9 Data Protection Officer — DPO (Articles 37–39)</h3>
+        <ul>
+          <li><strong>Mandatory if:</strong> (a) public authority/body, (b) core activities require regular/systematic large-scale monitoring, or (c) large-scale Special Category / criminal offence data.</li>
+          <li><strong>Position:</strong> Reports to highest management, acts independently, cannot be dismissed/penalised for performing duties, and is <strong>NOT personally accountable</strong> for compliance (the controller is).</li>
+          <li><strong>Tasks:</strong> Inform/advise, monitor compliance &amp; risk, advise on DPIAs, cooperate with and act as contact point for the ICO.</li>
+        </ul>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Traps (Q4, Q5, Q6, Q7)</span>
+          (Q4) Planning to quietly switch from consent to another lawful basis if consent is withdrawn <strong>violates</strong> privacy by design &amp; default. (Q5) <strong>Staff training details</strong> are NOT required in a RoPA. (Q6) Running a DPIA when adding AI evaluates necessity, proportionality, and AI risks. (Q7) Demonstrating compliance = <strong>Accountability principle (Art. 5(2))</strong>.
+        </div>
+        <div class="quiz-box" data-answer="0">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Which item is NOT required to be listed in a Record of Processing Activities (Art. 30)?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Details of staff training completion.</button>
+            <button class="quiz-opt" data-idx="1">B. Categories of data subjects.</button>
+            <button class="quiz-opt" data-idx="2">C. Purposes of the processing.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (A):</strong> Keep staff training logs separately for Accountability — Art. 30 doesn't require them in the RoPA.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO5 -->
+    <section class="module" id="lo5" data-lo="5">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO5</span>
+          <span class="module-title">Controllers, Joint Controllers &amp; Processors</span>
+          <span class="weight-badge">10% (~4 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="5" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Article</th><th>Core Responsibilities</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Controller</strong></td><td>Art. 24</td><td>Decides the <em>purposes and means</em> ("why and how"). Accountable for overall compliance, lawful bases, notices, DPIAs, and vetting processors.</td></tr>
+              <tr><td><strong>Joint Controllers</strong></td><td>Art. 26</td><td>Two or more controllers jointly decide purposes &amp; means. Must put a transparent arrangement in place clarifying who handles DSARs and notices.</td></tr>
+              <tr><td><strong>Processor</strong></td><td>Art. 28</td><td>Processes strictly on controller's documented instructions. Must keep a processor RoPA, secure data, assist with DPIAs/DSARs/breaches, and return/delete data at end of contract.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>5.3 Processing Under Authority (Article 29)</h3>
+        <p>Anyone acting under the authority of the controller or processor who accesses personal data may only process it on <strong>instructions from the controller</strong> (unless required by law).</p>
+        <h3>5.4 Mandatory Article 28 Contract Clauses</h3>
+        <p>Every controller–processor relationship needs a binding written contract setting out: <strong>subject-matter and duration</strong>, <strong>nature and purpose</strong>, <strong>type of personal data and categories of data subjects</strong>, and the <strong>obligations and rights of the controller</strong> (plus confidentiality, security, sub-processor rules, audit rights, and breach assistance). <strong>Sub-processors</strong> require prior specific or general written authorisation from the controller and equivalent flow-down terms.</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Traps (Q2 &amp; Q3)</span>
+          (Q2) Article 28 does <strong>NOT</strong> require listing the details of individual processor staff who will access the data. (Q3) Determining the purpose of processing is strictly the <strong>Controller's</strong> job, never the Processor's.
+        </div>
+        <div class="quiz-box" data-answer="2">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Which item does NOT have to be included in a controller–processor contract under Article 28?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Subject-matter and duration of processing.</button>
+            <button class="quiz-opt" data-idx="1">B. Types of personal data and categories of data subjects.</button>
+            <button class="quiz-opt" data-idx="2">C. Names/details of every processor staff member with access.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (C):</strong> Art. 28 requires confidentiality assurances, not a roster of individual employee names.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO6 -->
+    <section class="module" id="lo6" data-lo="6">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO6</span>
+          <span class="module-title">International Data Transfers</span>
+          <span class="weight-badge">2.5% (~1 Q)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="6" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <p>A <strong>restricted transfer</strong> occurs when you send personal data to (or make it accessible to) a separate entity located outside the UK/EEA without an adequacy decision. Transfer tools follow a hierarchy:</p>
+        <ol>
+          <li><strong>Adequacy Decisions (UK/EU):</strong> Free flow where the destination is formally recognised as offering essentially equivalent protection.</li>
+          <li><strong>Appropriate Safeguards:</strong> UK International Data Transfer Agreement (<strong>IDTA</strong>), UK Addendum to EU <strong>SCCs</strong>, or <strong>Binding Corporate Rules (BCRs)</strong> for intra-group transfers — backed by a transfer risk assessment (modernised under DUAA's staged divergence).</li>
+          <li><strong>Derogations:</strong> Narrow one-off exceptions (e.g., explicit consent, performance of a contract with the data subject).</li>
+        </ol>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q19)</span>
+          <strong>Data purely "in transit":</strong> A UK charity emailing data to a UK insurer where the network merely routes packets through India — with <em>no intention</em> to access or manipulate it there — is <strong>NOT</strong> a restricted transfer.
+        </div>
+        <div class="quiz-box" data-answer="0">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">A UK firm sends data to another UK firm; packets pass through servers in India with no intent to access them. Is this a restricted transfer?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. No — data purely in transit is not a restricted transfer.</button>
+            <button class="quiz-opt" data-idx="1">B. Yes — any byte leaving UK borders triggers an IDTA.</button>
+            <button class="quiz-opt" data-idx="2">C. No — India holds a blanket UK adequacy decision.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (A):</strong> Per ICO guidance on international transfers, routing in transit without access/manipulation is not a restricted transfer.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO7 -->
+    <section class="module" id="lo7" data-lo="7">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO7</span>
+          <span class="module-title">Data Subject Rights &amp; Info Requests</span>
+          <span class="weight-badge">5% (~2 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="7" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>7.1 &amp; 7.2 Individual Rights (Articles 12–22D)</h3>
+        <ul>
+          <li><strong>General rules (Art. 12 &amp; 12A):</strong> Respond without undue delay and within <strong>1 month</strong> (extendable by up to 2 extra months for complex requests). Usually free unless manifestly unfounded/excessive.</li>
+          <li><strong>Key rights:</strong> Be informed (Art. 13/14), Access / SAR (Art. 15 — updated ICO 2026 guidance), Rectification (Art. 16), Erasure (Art. 17 — not absolute!), Objection (Art. 21 — absolute for direct marketing), and <strong>Automated Decision-Making &amp; Profiling (updated Art. 22A–D under DUAA)</strong>.</li>
+          <li><strong>Awareness rights:</strong> Restriction (Art. 18), Notification to recipients (Art. 19), Data Portability (Art. 20).</li>
+          <li><strong>DPA 2018 Offences:</strong> <strong>s.184</strong> prohibits <em>enforced subject access requests</em> (e.g., employers forcing candidates to get their own criminal record via SAR instead of DBS). <strong>s.185</strong> voids contract terms requiring health records via SAR.</li>
+        </ul>
+        <h3>7.3 Restrictions &amp; Exemptions</h3>
+        <p>Article 23 and <strong>DPA 2018 Schedule 2 (Parts 1–4)</strong> allow targeted exemptions (e.g., crime &amp; taxation, legal privilege, journalism, confidential references).</p>
+        <h3>7.4 FoIA &amp; EIR (Public Sector Requests)</h3>
+        <p>The <strong>Freedom of Information Act 2000 (FoIA)</strong> gives access to non-personal recorded info held by public authorities; the <strong>Environmental Information Regulations 2004 (EIR)</strong> cover environmental info. Standard response clock: <strong>20 working days</strong>. Know <em>absolute vs. qualified exemptions</em>, the <em>public interest test</em>, the <em>prejudice test</em>, and internal review rights.</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q18)</span>
+          If a citizen notes their date of birth is wrong on a record held under <strong>Legal Obligation</strong> and demands erasure: <strong>correct the record</strong> (Rectification applies) and inform them that <strong>Right to Erasure does not apply</strong>.
+        </div>
+        <div class="quiz-box" data-answer="1">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">An employer tells a job applicant to submit a SAR to the police for their criminal record before offering a contract. Under DPA 2018 s.184, this is:</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Standard due diligence permitted under Legitimate Interests.</button>
+            <button class="quiz-opt" data-idx="1">B. A prohibited Enforced Subject Access Request (criminal offence).</button>
+            <button class="quiz-opt" data-idx="2">C. Allowed only if the applicant signs a consent form.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (B):</strong> Section 184 bans enforced SARs; employers must use authorised routes like DBS checks.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO8 -->
+    <section class="module" id="lo8" data-lo="8">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO8</span>
+          <span class="module-title">Independent Supervisory Authorities &amp; The ICO</span>
+          <span class="weight-badge">7.5% (~3 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="8" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>8.1 ISAs (Overview)</h3>
+        <p>Independent Supervisory Authorities enforce data protection law free from political interference. v9.9 requires awareness of EU ISAs and focuses heavily on UK divergence under DUAA.</p>
+        <h3>8.2 The Information Commissioner's Office (ICO)</h3>
+        <ul>
+          <li><strong>Constitutional status:</strong> A <strong>non-departmental public body</strong> reporting <strong>directly to UK Parliament</strong> as an independent regulatory office (NOT answerable to ministers, the PM, or the European Commission).</li>
+          <li><strong>Powers &amp; duties (Art. 58):</strong> Investigate, audit, enforce laws, issue monetary penalties, publish guidance/codes of practice, promote public awareness &amp; certification schemes, and advise Parliament/Government.</li>
+          <li><strong>What the ICO does NOT do:</strong> It does <strong>not</strong> conduct DPIAs for controllers, and it does <strong>not</strong> award compensation to data subjects (only courts do).</li>
+        </ul>
+        <div class="callout callout-duaa">
+          <span class="callout-label">DUAA Transition — Information Commission</span>
+          The syllabus flags the ICO's transition into the <strong>Information Commission</strong> (a corporate board structure) with updated statutory duties around innovation, crime, and children's data protection.
+        </div>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Traps (Q16 &amp; Q17)</span>
+          (Q16) Undertaking DPIAs is the controller's duty — never the ICO's. (Q17) The ICO reports directly to <strong>UK Parliament</strong>.
+        </div>
+        <div class="quiz-box" data-answer="0">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Which statement accurately describes the Information Commissioner's Office (ICO)?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. A non-departmental public body reporting directly to UK Parliament.</button>
+            <button class="quiz-opt" data-idx="1">B. A government department reporting to the Prime Minister.</button>
+            <button class="quiz-opt" data-idx="2">C. An EU agency established by the European Commission.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (A):</strong> Independence from ministers and reporting straight to Parliament is core to its mandate.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO9 -->
+    <section class="module" id="lo9" data-lo="9">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO9</span>
+          <span class="module-title">Breaches, Enforcement &amp; Liability</span>
+          <span class="weight-badge">12.5% (~5 Qs • #2 WEIGHT)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="9" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>9.1 &amp; 9.2 Personal Data Breaches (Articles 33 &amp; 34)</h3>
+        <p>A personal data breach is a security breach leading to accidental or unlawful <strong>destruction, loss, alteration, unauthorised disclosure of, or access to personal data</strong>. If no personal data is involved (e.g., losing a draft public leaflet on a train), it is <strong>not</strong> a personal data breach.</p>
+        <ul>
+          <li><strong>Notify ICO (Art. 33):</strong> Within <strong>72 hours</strong> of becoming aware, unless unlikely to result in a risk to individuals' rights and freedoms. Document <em>all</em> breaches internally, reportable or not.</li>
+          <li><strong>Notify Data Subjects (Art. 34):</strong> <strong>Without undue delay</strong> if likely to result in a <em>high risk</em> to individuals.</li>
+          <li><strong>Processors:</strong> Must notify the controller without undue delay after becoming aware.</li>
+        </ul>
+        <h3>9.3 Data Protection Complaints (DUAA Framework)</h3>
+        <p>Effective <strong>19 June 2026</strong>, controllers must provide a mechanism allowing data subjects to complain directly to the controller first (and respond without undue delay) before escalating to the ICO.</p>
+        <h3>9.4 ICO Notices &amp; UK GDPR Fine Tiers (Article 83)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Notice / Sanction</th><th>Provision</th><th>What It Does</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Information Notice</strong></td><td>DPA 2018 s.142</td><td>Requires controller/processor to supply info needed for ICO duties.</td></tr>
+              <tr><td><strong>Information Order</strong></td><td>DPA 2018 s.145</td><td>Court order enforcing compliance with an Information Notice.</td></tr>
+              <tr><td><strong>Assessment Notice</strong></td><td>DPA 2018 s.146</td><td>Allows ICO to inspect premises, systems, and documents (audit).</td></tr>
+              <tr><td><strong>Interview Notice</strong></td><td>DPA 2018 <strong>s.148A</strong></td><td><strong>DUAA addition!</strong> Compels individuals to attend an ICO interview.</td></tr>
+              <tr><td><strong>Enforcement Notice</strong></td><td>DPA 2018 s.149</td><td>Orders controller to take or stop specified steps.</td></tr>
+              <tr><td><strong>Tier 1 Fine</strong></td><td>Art. 83(4)</td><td>Up to <strong>£8.7m or 2%</strong> of total worldwide annual turnover.</td></tr>
+              <tr><td><strong>Tier 2 Fine</strong></td><td>Art. 83(5)–(6)</td><td>Up to <strong>£17.5m or 4%</strong> of total worldwide annual turnover.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>9.5 &amp; 9.6 Liability &amp; Courts</h3>
+        <p>Data subjects claim <strong>compensation</strong> through domestic <strong>courts</strong> (never awarded by the ICO). Controllers and processors can both face liability. Appeals against ICO decisions go to the tribunal/judicial courts.</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Traps (Q14 &amp; Q15)</span>
+          (Q14) The ICO <strong>cannot</strong> order a controller to pay compensation directly to a data subject — and initiating criminal proceedings under the <strong>Computer Misuse Act</strong> is also flagged as incorrect. (Q15) Losing a draft <em>public</em> information leaflet is NOT a personal data breach.
+        </div>
+        <div class="quiz-box" data-answer="1">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Which DPA 2018 statutory notice lets the ICO compel someone to attend an interview (added by DUAA)?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Section 142 Information Notice</button>
+            <button class="quiz-opt" data-idx="1">B. Section 148A Interview Notice</button>
+            <button class="quiz-opt" data-idx="2">C. Section 149 Enforcement Notice</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (B):</strong> Section 148A Interview Notice is a key v9.9 DUAA addition worth memorising cold.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO10 -->
+    <section class="module" id="lo10" data-lo="10">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO10</span>
+          <span class="module-title">Processing Children's Personal Data</span>
+          <span class="weight-badge">2.5% (~1 Q)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="10" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <ul>
+          <li><strong>Online consent age (Art. 8):</strong> In the <strong>UK</strong>, a child aged <strong>13 or over</strong> may give their own consent for Information Society Services (ISS). Under 13 requires consent from someone with <strong>parental responsibility</strong>. (EU GDPR allows member states to set the age between 13 and 16.)</li>
+          <li><strong>Verification duty:</strong> Controllers <strong>must</strong> make reasonable efforts to verify that the person giving consent holds parental responsibility.</li>
+          <li><strong>Recital 38:</strong> Children merit specific protection because they are less aware of risks, consequences, safeguards, and their rights.</li>
+          <li><strong>ICO Children's Code (Age Appropriate Design Code) &amp; Art. 25(1A)–(1B):</strong> Applies to ISS likely to be accessed by children — high privacy by default, best interests of the child, data minimisation, and no detrimental nudge techniques.</li>
+        </ul>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q13)</span>
+          Saying "there is <em>no requirement</em> under UK GDPR to verify parental responsibility" is <strong>FALSE</strong> — reasonable efforts to verify ARE required.
+        </div>
+        <div class="quiz-box" data-answer="2">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Under UK GDPR Article 8, what is the minimum age a child can consent to an Information Society Service on their own?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. 16</button>
+            <button class="quiz-opt" data-idx="1">B. 18</button>
+            <button class="quiz-opt" data-idx="2">C. 13</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (C):</strong> UK age is 13 (EU member states vary between 13 and 16).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO11 -->
+    <section class="module" id="lo11" data-lo="11">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO11</span>
+          <span class="module-title">Public Authorities Provisions</span>
+          <span class="weight-badge">7.5% (~3 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="11" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <ul>
+          <li><strong>Definition (DPA 2018 s.7):</strong> Public authorities/bodies are largely aligned with FoIA definitions (e.g., government departments, local councils, NHS trusts, police).</li>
+          <li><strong>Public Task (Art. 6(1)(e)):</strong> Used when carrying out official authority or a task in the public interest. Needs a sufficiently clear basis in law — <strong>NOT</strong> necessarily a strict statutory/common-law <em>obligation</em>.</li>
+          <li><strong>Interplay with Legitimate Interests (s.7(2)):</strong> Public authorities cannot rely on standard 6(1)(f) Legitimate Interests when performing their <em>official tasks</em> (though they can for non-core employer tasks like staff training attendance).</li>
+          <li><strong>Mandatory DPO (Art. 37(1)(a)):</strong> Public authorities and bodies MUST appoint a DPO (except courts acting in their judicial capacity).</li>
+          <li><strong>Schedule 3 DPA 2018 Exemptions (awareness only):</strong> Health data, social work data, education data (including exam scripts and marks), and child abuse data.</li>
+        </ul>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q12)</span>
+          "There must be a statutory or common law <em>obligation</em> to undertake the task" is <strong>INCORRECT</strong> — a sufficiently clear basis in law is enough.
+        </div>
+        <div class="quiz-box" data-answer="1">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Are public authorities in the UK required to appoint a Data Protection Officer (DPO)?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Only if they employ more than 250 staff.</button>
+            <button class="quiz-opt" data-idx="1">B. Yes — mandatory under Art. 37(1)(a), except courts acting judicially.</button>
+            <button class="quiz-opt" data-idx="2">C. No — it is purely voluntary guidance.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (B):</strong> Size doesn't matter for public authorities — a DPO is mandatory.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO12 -->
+    <section class="module" id="lo12" data-lo="12">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO12</span>
+          <span class="module-title">PECR 2003 &amp; Electronic Marketing</span>
+          <span class="weight-badge">5% (~2 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="12" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <ul>
+          <li><strong>Scope:</strong> Covers privacy in electronic communications — email, phone, SMS, in-app messaging, push notifications, traffic/location data, and cookies (see LO13.3).</li>
+          <li><strong>Relationship with UK GDPR:</strong> UK GDPR covers all marketing using personal data; PECR sets extra specific rules for <em>electronic</em> marketing and device storage. Separate fine regimes historically applied, though DUAA aligns/enhances ICO PECR enforcement powers and updated breach rules (<strong>Section 111 DUAA</strong>, from 20 Aug 2025).</li>
+          <li><strong>B2B Coverage:</strong> PECR protects "subscribers" — both individual <em>and corporate</em> subscribers (Ltds/LLPs). So PECR <strong>DOES</strong> apply to B2B marketing!</li>
+          <li><strong>Soft Opt-in:</strong> Allows emailing existing customers about similar goods/services if given a clear opt-out at collection and in every message. <strong>DUAA expansion:</strong> extends soft opt-in to <strong>charities</strong>!</li>
+        </ul>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q11)</span>
+          Saying "PECR does not apply to business-to-business communications" is <strong>INCORRECT</strong> — PECR covers corporate subscribers too.
+        </div>
+        <div class="quiz-box" data-answer="0">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Which statement about PECR is CORRECT?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. PECR protects both individual and corporate subscribers (it applies to B2B).</button>
+            <button class="quiz-opt" data-idx="1">B. PECR only covers postal direct mail.</button>
+            <button class="quiz-opt" data-idx="2">C. Soft opt-in allows buying cold email lists without consent.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (A):</strong> PECR applies to electronic communications for both individuals and corporate subscribers.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO13 -->
+    <section class="module" id="lo13" data-lo="13">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO13</span>
+          <span class="module-title">Key Industry Areas (HR, CCTV, Cookies, Sharing)</span>
+          <span class="weight-badge">10% (~4 Qs)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="13" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>13.1 ICO Employment Practices Guidance</h3>
+        <p><strong>Non-statutory</strong> guidance helping organisations comply with data protection law and adopt best practice in the workplace (recruitment, monitoring, records, health info). It is <em>not</em> mandatory employment law.</p>
+        <h3>13.2 Video Surveillance &amp; CCTV</h3>
+        <p>Covers fixed CCTV, ANPR, facial recognition, and body-worn video (BWV). Organisations must justify necessity, display clear signage, enforce retention limits, restrict access to evidential exports, and generally complete a <strong>DPIA</strong> for systematic or intrusive monitoring.</p>
+        <h3>13.3 Cookies &amp; Similar Technologies</h3>
+        <p>PECR regulates storing/accessing cookies on a user's device (exempting strictly necessary cookies). <strong>UK GDPR</strong> applies <em>only</em> where cookies act as online identifiers that can identify an individual (personal data). Implied consent is insufficient; users must be able to withdraw consent / opt out easily. (DUAA introduces targeted exemptions for low-risk statistical/appearance cookies.)</p>
+        <h3>13.4 Data Sharing Code of Practice</h3>
+        <p>Before routine sharing between organisations, assess necessity, lawful basis, transparency, and security — and put a <strong>Data Sharing Agreement (DSA)</strong> in place setting out purposes, data items, roles, retention, security, and DSAR/breach handling.</p>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Traps (Q1 &amp; Q9)</span>
+          (Q1) ICO Employment Practices Guidance is <strong>not statutory</strong> and is about DP law (not employment law). (Q9) Claiming "GDPR only applies to cookies that are not requested or expected by users" is <strong>INCORRECT</strong> — UK GDPR hinges on whether the cookie can identify an individual.
+        </div>
+        <div class="quiz-box" data-answer="1">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">What best describes the ICO's Employment Practices Guidance?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. Legally binding employment-law statutes that employers must obey.</button>
+            <button class="quiz-opt" data-idx="1">B. Non-statutory guidance helping employers comply with DP law and best practice.</button>
+            <button class="quiz-opt" data-idx="2">C. A handbook written solely to teach employees how to sue employers.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (B):</strong> It's aimed at organisations, is non-statutory guidance, and focuses on data protection law.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO14 -->
+    <section class="module" id="lo14" data-lo="14">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="lo-badge">LO14</span>
+          <span class="module-title">AI &amp; Processing of Personal Data</span>
+          <span class="weight-badge">5% (~2 Qs • NEW IN v9.9)</span>
+        </div>
+        <div class="module-controls">
+          <label class="check-pill" onclick="event.stopPropagation()"><input type="checkbox" class="lo-check" data-id="14" /> Done</label>
+          <span class="chevron">▶</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <h3>14.1 Benefits vs. Risks</h3>
+        <p>AI offers efficiency, pattern detection, and automation — but introduces risks around bias/discrimination, opacity ("black box"), hallucination/inaccuracy, function creep, and over-collection of training data. Organisations must embed a <strong>risk-based approach</strong> into governance.</p>
+        <h3>14.2 DPIAs for AI</h3>
+        <p>When adopting AI (or adapting an existing process to use AI), conducting a <strong>DPIA</strong> is vital to assess whether AI is <strong>necessary and proportionate</strong> to the original purpose, evaluate bias/accuracy/security risks, document mitigations, and determine human oversight.</p>
+        <h3>14.3 Impact on Data Protection Principles</h3>
+        <ul>
+          <li><strong>Lawfulness:</strong> Valid Art. 6 basis (+ Art. 9 if special category) for both training and inference.</li>
+          <li><strong>Fairness:</strong> Avoid discriminatory bias and unfair automated outcomes (Art. 22A–D).</li>
+          <li><strong>Transparency:</strong> Explain clearly when AI is used and how decisions are reached.</li>
+          <li><strong>Data Minimisation:</strong> Don't scrape or feed excessive personal data into models.</li>
+          <li><strong>Security:</strong> Guard against model inversion, prompt injection, and training-data leaks.</li>
+          <li><strong>Controller/Processor Roles &amp; Rights:</strong> Clarify vendor roles (model provider vs. deployer) and ensure users can still exercise access, rectification, erasure, and objection rights.</li>
+        </ul>
+        <div class="callout callout-trap">
+          <span class="callout-label">Specimen Paper Trap (Q6)</span>
+          When adapting an existing process to use AI, the primary purpose of a DPIA is to assess whether AI is <strong>necessary and proportionate to the original purpose</strong> and evaluate the risks it presents — NOT merely to protect the organisation's own commercial interests.
+        </div>
+        <div class="quiz-box" data-answer="2">
+          <div class="quiz-title">Quick Check</div>
+          <div class="quiz-q">Why is a DPIA critical when adapting an existing process to use AI?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-idx="0">A. To shift all legal liability onto the AI vendor.</button>
+            <button class="quiz-opt" data-idx="1">B. To assess risks strictly to the organisation's profit margin.</button>
+            <button class="quiz-opt" data-idx="2">C. To check necessity/proportionality against the original purpose and assess AI risks to individuals.</button>
+          </div>
+          <div class="quiz-fb"><strong>Correct (C):</strong> DPIAs focus on risks to data subjects' rights and freedoms, plus necessity and proportionality.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      BCS Practitioner Certificate in Data Protection (v9.9) • Self-contained Study Guide for GitHub Pages • Pair with your <strong>bcs-dp-v99-decoder.html</strong> for rapid drill sessions.
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "bcs_dp_v99_study_guide_done_v1";
+    const done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const searchInput = document.getElementById("searchInput");
+    const noResults = document.getElementById("noResults");
+    const progText = document.getElementById("progText");
+    const progFill = document.getElementById("progFill");
+
+    const modules = [...document.querySelectorAll(".module")];
+    const checks = [...document.querySelectorAll(".lo-check")];
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+    }
+
+    function syncProgress() {
+      const count = done.size;
+      progText.textContent = `${count} / 14 done`;
+      progFill.style.width = `${(count / 14) * 100}%`;
+
+      checks.forEach((cb) => {
+        const id = cb.dataset.id;
+        cb.checked = done.has(id);
+        const mod = cb.closest(".module");
+        mod.classList.toggle("completed", done.has(id));
+        const link = navLinks.find((l) => l.getAttribute("href") === `#lo${id}`);
+        if (link) link.classList.toggle("done", done.has(id));
+      });
+    }
+
+    // Accordion headers
+    modules.forEach((mod) => {
+      const header = mod.querySelector(".module-header");
+      header.addEventListener("click", () => {
+        mod.classList.toggle("open");
+      });
+    });
+
+    // Checkboxes
+    checks.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.dataset.id;
+        if (cb.checked) done.add(id);
+        else done.delete(id);
+        save();
+        syncProgress();
+      });
+    });
+
+    // Sidebar links open target module & close mobile menu
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target) {
+          target.classList.add("open");
+          target.classList.remove("hidden");
+        }
+        sidebar.classList.remove("mobile-open");
+      });
+    });
+
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("mobile-open");
+    });
+
+    // Expand / Collapse / Reset
+    document.getElementById("expandAll").addEventListener("click", () => {
+      modules.forEach((m) => m.classList.add("open"));
+    });
+
+    document.getElementById("collapseAll").addEventListener("click", () => {
+      modules.forEach((m) => m.classList.remove("open"));
+    });
+
+    document.getElementById("resetDone").addEventListener("click", () => {
+      if (done.size === 0) return;
+      done.clear();
+      save();
+      syncProgress();
+    });
+
+    // Search
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let visible = 0;
+      modules.forEach((m) => {
+        const match = !q || m.textContent.toLowerCase().includes(q);
+        m.classList.toggle("hidden", !match);
+        if (match) {
+          visible++;
+          if (q) m.classList.add("open");
+        }
+      });
+      noResults.style.display = visible === 0 ? "block" : "none";
+    });
+
+    // Inline Quick Checks
+    document.querySelectorAll(".quiz-box").forEach((box) => {
+      const correct = Number(box.dataset.answer);
+      const opts = [...box.querySelectorAll(".quiz-opt")];
+      const fb = box.querySelector(".quiz-fb");
+      opts.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          opts.forEach((o) => o.classList.remove("correct", "wrong"));
+          if (idx === correct) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+            opts[correct].classList.add("correct");
+          }
+          fb.classList.add("show");
+        });
+      });
+    });
+
+    syncProgress();
+  </script>
+</body>
+</html>
