@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS Data Protection v9.9 If–Then Decoder</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-hover: #17243d;
+      --border: #233352;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 20px 0 12px;
+    }
+
+    input[type="search"] {
+      flex: 1 1 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="search"]:focus { border-color: var(--accent); }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-hover); border-color: #364e7a; }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .round-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    .round-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .round-btn:hover { color: var(--text); border-color: #364e7a; }
+    .round-btn.active { background: var(--purple-soft); border-color: var(--purple); color: #ddd6fe; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover { color: var(--text); border-color: #364e7a; }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #06101f; font-weight: 600; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap { display: flex; align-items: center; gap: 10px; }
+
+    .progress-bar {
+      width: 150px;
+      height: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.2s ease; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover { border-color: #364e7a; }
+
+    .card.mastered {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), var(--surface));
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .num {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .check-label input { accent-color: var(--green); cursor: pointer; }
+
+    .if-block { font-size: 0.94rem; color: var(--text); }
+
+    .if-tag {
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .then-block {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-size: 0.93rem;
+      color: #d6e4f8;
+      cursor: pointer;
+    }
+
+    .then-tag {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .ex-block {
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .ex-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    body.hide-examples .ex-block { display: none; }
+
+    body.quiz-mode .card:not(.revealed) .then-text,
+    body.quiz-mode .card:not(.revealed) .ex-text {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.65;
+    }
+
+    body.quiz-mode .card:not(.revealed) .then-block::after {
+      content: " (tap to reveal)";
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 520px) { .progress-bar { width: 96px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BCS Data Protection v9.9 If–Then Decoder</h1>
+      <p class="subtitle">53 high-yield rules tailored to the v9.9 syllabus (including DUAA 2025/2026 updates and every Specimen Paper trap). Spot the trigger phrase, nail the UK distinction, and pass 26/40 comfortably.</p>
+    </header>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search triggers, answers, or traps (e.g. DUAA, PECR, s.148A, CCTV, RLI, Specimen)..." aria-label="Search rules" />
+      <button id="exToggle" class="btn active" type="button">Examples: On</button>
+      <button id="quizToggle" class="btn" type="button">Quiz Mode: Off</button>
+      <button id="hideMastered" class="btn" type="button">Hide Mastered: Off</button>
+      <button id="resetProgress" class="btn" type="button">Reset Checks</button>
+    </div>
+
+    <div id="roundRow" class="round-row" role="group" aria-label="Filter by module"></div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Rule categories"></div>
+
+    <div class="status-bar">
+      <span id="countText">Showing 53 of 53 rules</span>
+      <div class="progress-wrap">
+        <span id="progressText">0 / 53 mastered</span>
+        <div class="progress-bar" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script>
+    const ROUNDS = [
+      { id: "all", label: "All Rules (53)" },
+      { id: "1", label: "1. Context & Lawful Bases" },
+      { id: "2", label: "2. Accountability (15%)" },
+      { id: "3", label: "3. Controllers & Transfers" },
+      { id: "4", label: "4. Rights & Public Auth." },
+      { id: "5", label: "5. ICO & Fines (20%)" },
+      { id: "6", label: "6. Children, PECR & AI" }
+    ];
+
+    const RULES = [
+  {
+    "id": 1,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a question compares 'privacy' vs. 'data protection'",
+    "ans": "privacy = broader right to private/family life (ECHR Art. 8); data protection = legal rules governing personal data processing.",
+    "ex": "Privacy covers being left alone in your home; data protection governs how a bank stores and uses your address."
+  },
+  {
+    "id": 2,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a scenario asks whether the state can ever restrict ECHR Art. 8 (private life) or Art. 10 (freedom of expression)",
+    "ans": "yes — they are qualified rights, not absolute; the state can restrict them in prescribed, lawful, proportionate circumstances.",
+    "ex": "Police may lawfully obtain a warrant to intercept communications to prevent serious crime (Specimen Q20)."
+  },
+  {
+    "id": 3,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "an exam question asks about the Data (Use and Access) Act 2025 (DUAA) rollout",
+    "ans": "staged overhaul from 20 Aug 2025 onward; 41 provisions took effect 5 Feb 2026 and data subject complaints on 19 June 2026.",
+    "ex": "Remember v9.9 tests the updated UK GDPR as amended by DUAA 2025/2026 — not pre-2025 UK GDPR alone."
+  },
+  {
+    "id": 4,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a non-UK company offers goods/services to or monitors people in the UK (or UK org targeting the EU)",
+    "ans": "it must appoint a UK Representative (or EU Representative) unless exempt.",
+    "ex": "A US e-commerce site selling to London customers appoints a UK Representative under UK GDPR territorial scope."
+  },
+  {
+    "id": 5,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "software processes fingerprint scans (dactyloscopic data) to identify a person",
+    "ans": "it is Biometric Data (Art. 4(14)) processing physical characteristics — Special Category data when used for unique ID.",
+    "ex": "A fingerprint door reader at a data centre processes physical biometric data, not genetic or behavioural data (Specimen Q10)."
+  },
+  {
+    "id": 6,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a company asks how pseudonymised data differs from anonymised data",
+    "ans": "pseudonymised = still personal data (UK GDPR applies); truly irreversible anonymised = no longer personal data.",
+    "ex": "Replacing names with 'User_847' while keeping a lookup key is pseudonymisation, not anonymisation."
+  },
+  {
+    "id": 7,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "it mentions the UK GDPR Article 6 lawful bases under v9.9",
+    "ans": "there are now SEVEN lawful bases — DUAA added Recognised Legitimate Interests (Art. 6(1)(ea), Annex 1).",
+    "ex": "Consent, Contract, Legal Obligation, Vital Interests, Public Task, Legitimate Interests, + Recognised Legitimate Interests."
+  },
+  {
+    "id": 8,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a question asks whether a balancing test is needed for Recognised Legitimate Interests (RLI)",
+    "ans": "NO balancing test is required — only check necessity (e.g., crime prevention, safeguarding, UK GDPR Annex 1).",
+    "ex": "For regular Legitimate Interests (6(1)(f)), you still need the full 3-part LIA including the balancing test."
+  },
+  {
+    "id": 9,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a public authority logs attendance for mandatory staff infoSec training",
+    "ans": "rely on Legitimate Interests (NOT Public Task) — staff competence records are an employer interest, not a core public task.",
+    "ex": "A council recording who attended mandatory cyber training uses Legitimate Interests (Specimen Q8)."
+  },
+  {
+    "id": 10,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "you rely on Special Category data (Art. 9) and need an extra UK safeguard",
+    "ans": "check the 10 Art. 9 conditions — 5 require additional DPA 2018 Schedule 1 conditions and an Appropriate Policy Document.",
+    "ex": "Health, race, political opinion, religion, or biometrics for ID need both an Art. 6 basis and an Art. 9 condition."
+  },
+  {
+    "id": 11,
+    "round": 1,
+    "cat": "Context & Lawful Bases",
+    "cond": "a scenario involves criminal allegations, convictions, or investigations",
+    "ans": "it is Criminal Offence Data (Art. 10 UK GDPR / DPA 2018 s.10–11) — stricter rules, no private conviction registers.",
+    "ex": "Security vetting records of suspected offences fall under criminal offence data even without a conviction."
+  },
+  {
+    "id": 12,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a quote says 'the controller shall be responsible for, and be able to demonstrate compliance'",
+    "ans": "that is the Accountability Principle (Article 5(2) and Article 24 UK GDPR).",
+    "ex": "Keeping signed DPIAs, policies, and training logs proves compliance to the ICO (Specimen Q7)."
+  },
+  {
+    "id": 13,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a controller plans to deploy high-risk processing (or adapt an existing process to use AI)",
+    "ans": "conduct a DPIA first (Art. 35) to assess necessity, proportionality, and risks to data subjects.",
+    "ex": "Before plugging AI into an existing HR screening tool, run a DPIA against the original purpose and AI risks (Specimen Q6)."
+  },
+  {
+    "id": 14,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a DPIA still leaves high risk that the controller cannot mitigate",
+    "ans": "prior consultation with the ICO is mandatory under Article 36 before starting processing.",
+    "ex": "Never skip the DPIA and jump straight to asking the ICO to run it for you — that's the controller's job."
+  },
+  {
+    "id": 15,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a question asks what does NOT belong in a Record of Processing Activities (RoPA, Art. 30)",
+    "ans": "staff training records (and detailed staff names) are NOT required in a RoPA.",
+    "ex": "RoPA covers controller details, purposes, categories of data/subjects, recipients, transfers, retention, and security (Specimen Q5)."
+  },
+  {
+    "id": 16,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "personal data is collected directly from the user vs. obtained from a third-party source",
+    "ans": "directly = Article 13 privacy notice; indirect/other source = Article 14 privacy notice.",
+    "ex": "A web signup form triggers Art. 13; buying a lead list from a data broker triggers Art. 14."
+  },
+  {
+    "id": 17,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a controller plans to swap to another lawful basis silently if a user withdraws consent",
+    "ans": "that VIOLATES Data Protection by Design & Default (Art. 25) — it misleads the data subject.",
+    "ex": "Telling users 'we rely on consent' while planning to keep processing anyway is deceptive (Specimen Q4)."
+  },
+  {
+    "id": 18,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a question asks about Article 25(1A) and (1B) under UK GDPR",
+    "ans": "extra design & default duties for Information Society Services likely to be accessed by children.",
+    "ex": "High-privacy default settings and protections for children's higher data protection matters."
+  },
+  {
+    "id": 19,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a scenario asks what Article 32 requires for information security",
+    "ans": "appropriate technical AND organisational measures proportionate to the risk (controllers and processors both).",
+    "ex": "Encryption + MFA + backups (technical) paired with clear-desk rules and staff vetting (organisational)."
+  },
+  {
+    "id": 20,
+    "round": 2,
+    "cat": "Accountability (15%)",
+    "cond": "a question asks whether the DPO is personally accountable for GDPR compliance",
+    "ans": "NO — the DPO advises and monitors independently (Art. 37–39); the controller/board remains accountable.",
+    "ex": "If management ignores the DPO's advice, the DPO documents the disagreement and reports to highest management."
+  },
+  {
+    "id": 21,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "an entity determines the purposes and means ('why and how') of processing",
+    "ans": "it is the Data Controller — NOT an obligation of the processor.",
+    "ex": "In Specimen Q3, 'determining the purpose of processing' is the controller's role, never the processor's."
+  },
+  {
+    "id": 22,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "a processor is asked what obligations it DOES have under UK GDPR",
+    "ans": "keeping a processor RoPA, keeping data secure, and assisting the controller with DPIAs/DSARs/breaches.",
+    "ex": "A cloud hosting vendor must help you finish a DPIA and secure its servers (Specimen Q3)."
+  },
+  {
+    "id": 23,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "two or more controllers jointly determine the purposes and means of processing",
+    "ans": "they are Joint Controllers (Article 26) and must transparently define who handles which obligations (e.g., DSARs).",
+    "ex": "A ticketing platform and a concert venue jointly deciding how attendee data is collected and marketed."
+  },
+  {
+    "id": 24,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "a question asks what does NOT have to be in a controller–processor contract (Article 28)",
+    "ans": "details of the processor's individual staff who will access the data are NOT required by Art. 28.",
+    "ex": "Art. 28 requires subject-matter/duration, nature/purpose, data types/subjects, and controller rights/obligations (Specimen Q2)."
+  },
+  {
+    "id": 25,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "a processor wants to bring in a sub-processor",
+    "ans": "it needs prior specific or general written authorisation from the controller and must flow down equivalent contract terms.",
+    "ex": "If a payroll processor outsources cloud backups to AWS, the controller must authorise it."
+  },
+  {
+    "id": 26,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "UK data is routed through a third country (e.g., India) purely in transit with no intent to access/manipulate",
+    "ans": "a restricted transfer does NOT take place.",
+    "ex": "UK charity → UK insurer routed via Indian telecom hops with no access = NOT a restricted transfer (Specimen Q19)."
+  },
+  {
+    "id": 27,
+    "round": 3,
+    "cat": "Controllers & Transfers",
+    "cond": "personal data is transferred to a country without UK adequacy",
+    "ans": "use appropriate safeguards (UK IDTA, UK Addendum to EU SCCs, or BCRs) + a Transfer Risk Assessment.",
+    "ex": "DUAA also introduced a modernised transfer risk approach and staged divergence from EU GDPR."
+  },
+  {
+    "id": 28,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a user asks to erase data processed under 'Legal Obligation' AND points out a wrong date of birth",
+    "ans": "correct the record (Right to Rectification) and explain that Right to Erasure does NOT apply.",
+    "ex": "A government department fixes the wrong DOB but keeps the legally required record (Specimen Q18)."
+  },
+  {
+    "id": 29,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "an employer forces an applicant to submit a SAR to get their own criminal record certificate",
+    "ans": "ILLEGAL — prohibited as an Enforced Subject Access Request under Section 184 of DPA 2018.",
+    "ex": "Employers must use official DBS checks, never force candidates to make a SAR for vetting."
+  },
+  {
+    "id": 30,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a contract tries to force someone to share their health records via a SAR",
+    "ans": "void contractual term under Section 185 of DPA 2018.",
+    "ex": "An insurer cannot make you waive privacy rights to hand over full GP records via SAR."
+  },
+  {
+    "id": 31,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a question cites Automated Individual Decision-Making under v9.9",
+    "ans": "it sits in updated Articles 22A–D UK GDPR (as amended by DUAA 2025/2026).",
+    "ex": "Look for safeguards: right to be informed, make representations, obtain human intervention, and contest decisions."
+  },
+  {
+    "id": 32,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a citizen asks a public authority for general non-personal info vs. environmental info",
+    "ans": "general info = Freedom of Information Act (FoIA); environmental info = Environmental Information Regulations (EIR).",
+    "ex": "Know absolute vs. qualified exemptions, public interest test, prejudice test, and internal review."
+  },
+  {
+    "id": 33,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a question asks about 'public interest task' (Art. 6(1)(e)) requirements",
+    "ans": "there does NOT need to be a strict statutory obligation to perform the task — just a sufficiently clear basis in law.",
+    "ex": "Careful trap in Specimen Q12: 'must be a statutory or common law obligation' is FALSE."
+  },
+  {
+    "id": 34,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a public authority processes data under UK GDPR — is a DPO mandatory?",
+    "ans": "YES — appointing a DPO is mandatory for public authorities and bodies (Art. 37(1)(a)), except courts acting judicially.",
+    "ex": "HM Treasury, HMRC, local councils, and NHS trusts must designate a DPO."
+  },
+  {
+    "id": 35,
+    "round": 4,
+    "cat": "Rights & Public Authorities",
+    "cond": "a question mentions Schedule 3 DPA 2018 exemptions",
+    "ans": "awareness of exemptions for health data, social work data, education/exam scripts & marks, and child abuse data.",
+    "ex": "Exam scripts themselves are generally exempt from access under Schedule 3."
+  },
+  {
+    "id": 36,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a question asks what the ICO legally IS",
+    "ans": "a non-departmental public body reporting directly to UK Parliament as an independent regulatory office.",
+    "ex": "It does NOT report to government ministers, the PM, or the European Commission (Specimen Q17)."
+  },
+  {
+    "id": 37,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a question asks what the ICO does NOT do",
+    "ans": "the ICO does NOT conduct DPIAs for controllers and does NOT award compensation to data subjects.",
+    "ex": "Controllers run DPIAs (Specimen Q16); only domestic courts award compensation (Specimen Q14)."
+  },
+  {
+    "id": 38,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a question asks about the ICO's new institutional shape under DUAA",
+    "ans": "transition to the Information Commission with new statutory duties (innovation, crime, children's protection).",
+    "ex": "Watch for 'Information Commission' phrasing in v9.9 governance questions."
+  },
+  {
+    "id": 39,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a draft public information leaflet is lost on a train vs. a school register or medical file",
+    "ans": "draft public leaflet = NOT a personal data breach (contains no personal data).",
+    "ex": "Personal data breaches require personal data to be lost, stolen, altered, disclosed, or destroyed (Specimen Q15)."
+  },
+  {
+    "id": 40,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a breach poses a risk to individuals (ICO) vs. high risk to individuals (data subjects)",
+    "ans": "ICO = within 72 hours of becoming aware (Art. 33); data subjects = without undue delay (Art. 34).",
+    "ex": "If unsure, document the breach and the rationale internally even if you don't report to the ICO."
+  },
+  {
+    "id": 41,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a data subject raises a data protection complaint under DUAA",
+    "ans": "the controller has a statutory duty to handle/facilitate the complaint first before ICO escalation (effective 19 June 2026).",
+    "ex": "Look for the DUAA Complaint Framework: provide a complaints mechanism and respond without undue delay."
+  },
+  {
+    "id": 42,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a question lists the ICO's statutory notices under DPA 2018",
+    "ans": "Information (s.142), Information Order (s.145), Assessment (s.146), Interview Notice (s.148A — DUAA!), Enforcement (s.149).",
+    "ex": "Memorise s.148A Interview Notice — that's a shiny new v9.9 syllabus detail."
+  },
+  {
+    "id": 43,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "you need to remember UK GDPR administrative fine tiers (Art. 83)",
+    "ans": "Tier 1 = up to £8.7m or 2% global turnover; Tier 2 = up to £17.5m or 4% global turnover.",
+    "ex": "Note the £ amounts under UK GDPR (not just €10m/€20m from EU GDPR)."
+  },
+  {
+    "id": 44,
+    "round": 5,
+    "cat": "ICO, Breaches & Fines (20%)",
+    "cond": "a question asks whether the ICO can start criminal proceedings",
+    "ans": "YES under data protection legislation (e.g., unlawful obtaining/disclosure) and Computer Misuse Act? Watch wording!",
+    "ex": "In Specimen Q14, initiating proceedings under the Computer Misuse Act is marked INCORRECT as an ICO power."
+  },
+  {
+    "id": 45,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "an online service (Information Society Service) relies on consent from a child in the UK",
+    "ans": "minimum age is 13 in the UK (EU GDPR lets member states set 13–16).",
+    "ex": "Under 13 requires consent from someone with parental responsibility — and the controller must make reasonable efforts to verify it (Specimen Q13)."
+  },
+  {
+    "id": 46,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "a question mentions the ICO Children's Code (Age Appropriate Design Code)",
+    "ans": "applies to Information Society Services likely to be accessed by children — high privacy by default, no nudge techniques.",
+    "ex": "Think gaming apps, social media, and streaming platforms used by under-18s."
+  },
+  {
+    "id": 47,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "a question claims 'PECR does not apply to business-to-business (B2B) communications'",
+    "ans": "FALSE — PECR protects 'subscribers', which includes both individual AND corporate subscribers (Ltds/LLPs).",
+    "ex": "Electronic marketing rules in PECR apply to B2B as well as B2C, with different fine regimes from UK GDPR (Specimen Q11)."
+  },
+  {
+    "id": 48,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "an email marketing campaign uses the 'soft opt-in' rule under PECR",
+    "ans": "covers existing customer relationships (and now charities under DUAA amendments!) with a clear opt-out on every message.",
+    "ex": "Also watch DUAA Section 111 updated PECR breach obligations (from 20 Aug 2025)."
+  },
+  {
+    "id": 49,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "a website uses cookies that are NOT personal data (cannot identify an individual)",
+    "ans": "UK GDPR does NOT apply to non-identifying cookies — though PECR consent rules for storing/accessing device info still apply.",
+    "ex": "Specimen Q9 trap: 'GDPR only applies to cookies that are not requested or expected by users' is INCORRECT."
+  },
+  {
+    "id": 50,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "a question asks what the ICO's Employment Practices Guidance is",
+    "ans": "NON-statutory guidance helping employers comply with data protection law and adopt best practice — NOT mandatory employment law.",
+    "ex": "Specimen Q1: it's aimed at organisations, is guidance (not mandatory rules), and is about DP law (not employment law)."
+  },
+  {
+    "id": 51,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "a scenario involves CCTV, ANPR, facial recognition, or body-worn video",
+    "ans": "covered by UK GDPR + ICO Guidance on Video Surveillance — requires clear signage, purpose, retention limit, and often a DPIA.",
+    "ex": "Your day job at HM Treasury: clearly justify necessity, restrict access to exports, and log every viewing."
+  },
+  {
+    "id": 52,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "two organisations plan to share personal data regularly",
+    "ans": "consult the ICO Data Sharing Code of Practice and put a Data Sharing Agreement (DSA) in place.",
+    "ex": "Include purpose, legal basis, data categories, retention, security, roles, and how DSARs/breaches are handled."
+  },
+  {
+    "id": 53,
+    "round": 6,
+    "cat": "Children, PECR, Industry & AI",
+    "cond": "a question asks how AI affects data protection principles (LO14.3)",
+    "ans": "impacts lawfulness, fairness (bias), transparency (explainability), data minimisation, security, roles, and individual rights.",
+    "ex": "Always tie AI questions back to a risk-based approach and running a DPIA before deployment (LO14.1–14.2)."
+  }
+];
+
+    const STORAGE_KEY = "bcs_dp_v99_decoder_mastered_v1";
+    let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeRound = "all";
+    let activeCat = "All";
+    let searchTerm = "";
+    let showExamples = true;
+    let quizMode = false;
+    let hideMastered = false;
+
+    const roundRowEl = document.getElementById("roundRow");
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const exToggleEl = document.getElementById("exToggle");
+    const quizToggleEl = document.getElementById("quizToggle");
+    const hideMasteredEl = document.getElementById("hideMastered");
+    const resetEl = document.getElementById("resetProgress");
+    const countTextEl = document.getElementById("countText");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+
+    function saveMastered() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered]));
+    }
+
+    function updateProgress() {
+      const done = RULES.filter((r) => mastered.has(r.id)).length;
+      progressTextEl.textContent = `${done} / ${RULES.length} mastered`;
+      progressFillEl.style.width = `${(done / RULES.length) * 100}%`;
+    }
+
+    function renderRounds() {
+      roundRowEl.innerHTML = "";
+      ROUNDS.forEach((rd) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "round-btn" + (rd.id === activeRound ? " active" : "");
+        btn.textContent = rd.label;
+        btn.addEventListener("click", () => {
+          activeRound = rd.id;
+          activeCat = "All";
+          renderRounds();
+          renderTabs();
+          renderCards();
+        });
+        roundRowEl.appendChild(btn);
+      });
+    }
+
+    function renderTabs() {
+      const visibleRules = activeRound === "all" ? RULES : RULES.filter((r) => String(r.round) === activeRound);
+      const cats = ["All", ...new Set(visibleRules.map((r) => r.cat))];
+      if (!cats.includes(activeCat)) activeCat = "All";
+
+      tabsEl.innerHTML = "";
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", cat === activeCat);
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          renderTabs();
+          renderCards();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = RULES.filter((r) => {
+        const matchRound = activeRound === "all" || String(r.round) === activeRound;
+        const matchCat = activeCat === "All" || r.cat === activeCat;
+        const matchHide = !hideMastered || !mastered.has(r.id);
+        const matchQuery =
+          !q ||
+          r.cond.toLowerCase().includes(q) ||
+          r.ans.toLowerCase().includes(q) ||
+          r.ex.toLowerCase().includes(q) ||
+          r.cat.toLowerCase().includes(q) ||
+          String(r.id) === q;
+        return matchRound && matchCat && matchHide && matchQuery;
+      });
+
+      countTextEl.textContent = `Showing ${filtered.length} of ${RULES.length} rules`;
+      gridEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No rules match those filters. Try clearing the search, switching modules, or showing mastered cards.";
+        gridEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((r) => {
+        const card = document.createElement("article");
+        card.className = "card" + (mastered.has(r.id) ? " mastered" : "");
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = `#${r.id}`;
+        meta.appendChild(num);
+
+        const catSpan = document.createElement("span");
+        catSpan.textContent = r.cat;
+        meta.appendChild(catSpan);
+
+        const label = document.createElement("label");
+        label.className = "check-label";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = mastered.has(r.id);
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            mastered.add(r.id);
+            card.classList.add("mastered");
+          } else {
+            mastered.delete(r.id);
+            card.classList.remove("mastered");
+          }
+          saveMastered();
+          updateProgress();
+          if (hideMastered && cb.checked) renderCards();
+        });
+        label.append(cb, document.createTextNode("Got it"));
+        top.append(meta, label);
+
+        const ifBlock = document.createElement("div");
+        ifBlock.className = "if-block";
+        const ifTag = document.createElement("span");
+        ifTag.className = "if-tag";
+        ifTag.textContent = "IF";
+        ifBlock.append(ifTag, document.createTextNode(` ${r.cond}`));
+
+        const thenBlock = document.createElement("div");
+        thenBlock.className = "then-block";
+        const thenTag = document.createElement("span");
+        thenTag.className = "then-tag";
+        thenTag.textContent = "THEN →";
+        const thenText = document.createElement("span");
+        thenText.className = "then-text";
+        thenText.textContent = ` ${r.ans}`;
+        thenBlock.append(thenTag, thenText);
+        thenBlock.addEventListener("click", () => {
+          if (quizMode) card.classList.toggle("revealed");
+        });
+
+        const exBlock = document.createElement("div");
+        exBlock.className = "ex-block";
+        const exTag = document.createElement("span");
+        exTag.className = "ex-tag";
+        exTag.textContent = "EX";
+        const exText = document.createElement("span");
+        exText.className = "ex-text";
+        exText.textContent = ` ${r.ex}`;
+        exBlock.append(exTag, exText);
+        exBlock.addEventListener("click", () => {
+          if (quizMode) card.classList.toggle("revealed");
+        });
+
+        card.append(top, ifBlock, thenBlock, exBlock);
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderCards();
+    });
+
+    exToggleEl.addEventListener("click", () => {
+      showExamples = !showExamples;
+      document.body.classList.toggle("hide-examples", !showExamples);
+      exToggleEl.classList.toggle("active", showExamples);
+      exToggleEl.textContent = `Examples: ${showExamples ? "On" : "Off"}`;
+    });
+
+    quizToggleEl.addEventListener("click", () => {
+      quizMode = !quizMode;
+      document.body.classList.toggle("quiz-mode", quizMode);
+      quizToggleEl.classList.toggle("active", quizMode);
+      quizToggleEl.textContent = `Quiz Mode: ${quizMode ? "On" : "Off"}`;
+      if (!quizMode) {
+        document.querySelectorAll(".card.revealed").forEach((c) => c.classList.remove("revealed"));
+      }
+    });
+
+    hideMasteredEl.addEventListener("click", () => {
+      hideMastered = !hideMastered;
+      hideMasteredEl.classList.toggle("active", hideMastered);
+      hideMasteredEl.textContent = `Hide Mastered: ${hideMastered ? "On" : "Off"}`;
+      renderCards();
+    });
+
+    resetEl.addEventListener("click", () => {
+      if (mastered.size === 0) return;
+      mastered.clear();
+      saveMastered();
+      updateProgress();
+      renderCards();
+    });
+
+    renderRounds();
+    renderTabs();
+    updateProgress();
+    renderCards();
+  </script>
+</body>
+</html>

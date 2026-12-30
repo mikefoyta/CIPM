@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS DP v9.9 — Timeline, Who Is Who & What Is What</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #162238;
+      --surface-hover: #1b2a46;
+      --border: #233352;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.13);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 68px;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Quick Hub Links */
+    .hub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .hub-link {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .hub-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Top Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #364e7a;
+      background: var(--surface-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel-intro {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    /* ==================== TAB 1: TIMELINE ==================== */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: #364e7a; }
+    .filter-pill.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #ddd6fe;
+      font-weight: 600;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--purple), var(--green));
+      opacity: 0.55;
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      transition: border-color 0.15s ease;
+    }
+
+    .tl-item:hover { border-color: #364e7a; }
+
+    .tl-item.highlight {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.06), var(--surface) 45%);
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2.5px solid var(--accent);
+    }
+
+    .tl-item.era-uk::before { border-color: var(--green); }
+    .tl-item.era-eu::before { border-color: var(--purple); }
+    .tl-item.era-duaa::before { border-color: var(--amber); }
+
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-year {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tl-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tag-treaty { background: var(--accent-soft); color: var(--accent); }
+    .tag-uk { background: var(--green-soft); color: var(--green); }
+    .tag-eu { background: var(--purple-soft); color: #ddd6fe; }
+    .tag-duaa { background: var(--amber-soft); color: var(--amber); }
+    .tag-trap { background: var(--rose-soft); color: var(--rose); }
+
+    .tl-desc {
+      font-size: 0.91rem;
+      color: #d6e4f8;
+      margin-bottom: 8px;
+    }
+
+    .tl-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #0e1728;
+      border-left: 2px solid var(--green);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .tl-item.highlight .tl-meta {
+      border-left-color: var(--amber);
+    }
+
+    /* ==================== TAB 2: WHO IS WHO ==================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .role-card:hover { border-color: #364e7a; }
+
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .role-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .art-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .role-box {
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+    }
+
+    .role-do {
+      background: var(--green-soft);
+      border-left: 2.5px solid var(--green);
+      color: #e6fff5;
+    }
+
+    .role-dont {
+      background: var(--rose-soft);
+      border-left: 2.5px solid var(--rose);
+      color: #ffe8ec;
+    }
+
+    .box-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+      opacity: 0.9;
+    }
+
+    .role-ex {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* ==================== TAB 3: WHAT IS WHAT ==================== */
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .pair-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pair-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--amber);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pair-vs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .side {
+      background: #0e1728;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      font-size: 0.84rem;
+    }
+
+    .side h4 {
+      font-size: 0.86rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .side.right h4 { color: var(--green); }
+
+    .full-ref {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .full-ref h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #0e1728;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .pair-vs { grid-template-columns: 1fr; }
+      .tab-btn { flex: 1 1 auto; text-align: center; padding: 9px 12px; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BCS DP v9.9 — Timeline, Who Is Who &amp; What Is What</h1>
+      <p class="subtitle">Chronological UK data protection story (1948–2026), visual role cards, and side-by-side "don't mix these up" comparisons for the v9.9 syllabus.</p>
+      <div class="hub-bar">
+        <a class="hub-link" href="bcs-dp-v99-study-guide.html">📘 Study Guide</a>
+        <a class="hub-link" href="bcs-dp-v99-decoder.html">⚡ If–Then Decoder</a>
+        <span class="hub-link" style="color:var(--accent); border-color:var(--accent); background:var(--accent-soft);">🗂️ Timeline &amp; Cards (Here)</span>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="timeline" type="button">1. The Timeline (1948–2026)</button>
+      <button class="tab-btn" data-tab="who" type="button">2. Who Is Who (Roles)</button>
+      <button class="tab-btn" data-tab="what" type="button">3. What Is What (Pairings)</button>
+    </nav>
+
+    <!-- ==================== TAB 1: TIMELINE ==================== -->
+    <section id="timeline" class="panel active">
+      <p class="panel-intro">Read top to bottom to see how global treaties fed into UK Acts—and pay extra attention to the amber-highlighted cards (the exact pairs most candidates mix up).</p>
+
+      <div class="timeline-controls">
+        <button class="filter-pill active" data-filter="all" type="button">Show All (13)</button>
+        <button class="filter-pill" data-filter="era-treaty" type="button">Global / Human Rights</button>
+        <button class="filter-pill" data-filter="era-eu" type="button">EU Milestones</button>
+        <button class="filter-pill" data-filter="era-uk" type="button">UK Acts</button>
+        <button class="filter-pill" data-filter="era-duaa" type="button">DUAA 2025/2026</button>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item era-treaty" data-era="era-treaty">
+          <div class="tl-head">
+            <span class="tl-year">1948</span>
+            <span class="tl-title">UN Universal Declaration of Human Rights</span>
+            <span class="tag tag-treaty">Global Origin</span>
+          </div>
+          <p class="tl-desc">Post-WWII foundation declaring that everyone has the right to privacy in their private life, family, home, and correspondence.</p>
+          <div class="tl-meta"><strong>Legacy:</strong> Inspired regional human rights treaties, including the ECHR two years later.</div>
+        </article>
+
+        <article class="tl-item era-treaty" data-era="era-treaty">
+          <div class="tl-head">
+            <span class="tl-year">1950</span>
+            <span class="tl-title">European Convention on Human Rights (ECHR)</span>
+            <span class="tag tag-treaty">Human Rights</span>
+          </div>
+          <p class="tl-desc">Key articles for the exam: <strong>Article 8</strong> (respect for private and family life, home &amp; correspondence) and <strong>Article 10</strong> (freedom of expression).</p>
+          <div class="tl-meta"><strong>Exam catch:</strong> Both Art. 8 and Art. 10 are <strong>qualified rights</strong>—not absolute. The state can restrict them in lawful, prescribed circumstances.</div>
+        </article>
+
+        <article class="tl-item era-treaty highlight" data-era="era-treaty">
+          <div class="tl-head">
+            <span class="tl-year">1981</span>
+            <span class="tl-title">Council of Europe Convention 108</span>
+            <span class="tag tag-treaty">Treaty</span>
+            <span class="tag tag-trap">Key Pair #1</span>
+          </div>
+          <p class="tl-desc">The first legally binding international treaty on automatic processing of personal data (later modernised as Convention 108+).</p>
+          <div class="tl-meta"><strong>Directly led to →</strong> <strong>UK Data Protection Act 1984</strong>. (Remember: 1981 → 1984.)</div>
+        </article>
+
+        <article class="tl-item era-uk highlight" data-era="era-uk">
+          <div class="tl-head">
+            <span class="tl-year">1984</span>
+            <span class="tl-title">UK Data Protection Act 1984</span>
+            <span class="tag tag-uk">UK Act</span>
+            <span class="tag tag-trap">Key Pair #1</span>
+          </div>
+          <p class="tl-desc">The UK's very first Data Protection Act—created specifically to implement <strong>Convention 108</strong> and cover computerised personal data.</p>
+          <div class="tl-meta"><strong>Implemented:</strong> Council of Europe Convention 108 (1981). <strong>Later replaced by:</strong> DPA 1998.</div>
+        </article>
+
+        <article class="tl-item era-eu highlight" data-era="era-eu">
+          <div class="tl-head">
+            <span class="tl-year">1995</span>
+            <span class="tl-title">EU Data Protection Directive 95/46/EC</span>
+            <span class="tag tag-eu">EU Directive</span>
+            <span class="tag tag-trap">Key Pair #2</span>
+          </div>
+          <p class="tl-desc">Harmonised data protection rules across EU Member States to support the single market and protect individual privacy.</p>
+          <div class="tl-meta"><strong>Directly led to →</strong> <strong>UK Data Protection Act 1998</strong>. (Remember: 1995 → 1998.)</div>
+        </article>
+
+        <article class="tl-item era-uk highlight" data-era="era-uk">
+          <div class="tl-head">
+            <span class="tl-year">1998</span>
+            <span class="tl-title">Human Rights Act 1998 &amp; Data Protection Act 1998</span>
+            <span class="tag tag-uk">UK Acts</span>
+            <span class="tag tag-trap">Key Pair #2</span>
+          </div>
+          <p class="tl-desc"><strong>HRA 1998</strong> brought ECHR rights (incl. Art. 8 &amp; 10) into UK domestic courts. <strong>DPA 1998</strong> implemented <strong>EU Directive 95/46/EC</strong> and expanded protection beyond just computers to structured paper filing systems.</p>
+          <div class="tl-meta"><strong>Replaced:</strong> DPA 1984. <strong>Later replaced by:</strong> GDPR &amp; DPA 2018.</div>
+        </article>
+
+        <article class="tl-item era-uk" data-era="era-uk">
+          <div class="tl-head">
+            <span class="tl-year">2003</span>
+            <span class="tl-title">PECR 2003 (Privacy &amp; Electronic Communications Regs)</span>
+            <span class="tag tag-uk">UK Regs</span>
+          </div>
+          <p class="tl-desc">Implements EU ePrivacy rules covering electronic marketing (email, SMS, phone, push), cookies, and telecoms traffic/location data. Protects both <strong>individual and corporate</strong> subscribers (B2B).</p>
+          <div class="tl-meta"><strong>Updated:</strong> Post-2021 amendments + DUAA 2025 (charity soft opt-in &amp; s.111 breach rules).</div>
+        </article>
+
+        <article class="tl-item era-treaty" data-era="era-treaty">
+          <div class="tl-head">
+            <span class="tl-year">2013</span>
+            <span class="tl-title">OECD Privacy Guidelines (Updated)</span>
+            <span class="tag tag-treaty">Global Guidelines</span>
+          </div>
+          <p class="tl-desc">Updated 1980 OECD Guidelines on the Protection of Privacy and Transborder Flows of Personal Data—introduced stronger accountability and breach concepts.</p>
+          <div class="tl-meta"><strong>Role:</strong> Influential non-binding global benchmark for privacy principles.</div>
+        </article>
+
+        <article class="tl-item era-eu" data-era="era-eu">
+          <div class="tl-head">
+            <span class="tl-year">2016</span>
+            <span class="tl-title">EU GDPR (Regulation 2016/679)</span>
+            <span class="tag tag-eu">EU Regulation</span>
+          </div>
+          <p class="tl-desc">Replaced Directive 95/46/EC with one directly applicable EU regulation (took full effect May 2018), raising fines and introducing accountability, DPIAs, RoPA, and mandatory breach reporting.</p>
+          <div class="tl-meta"><strong>Why it matters for UK:</strong> Still applies extra-territorially when UK orgs target/monitor EU individuals.</div>
+        </article>
+
+        <article class="tl-item era-uk" data-era="era-uk">
+          <div class="tl-head">
+            <span class="tl-year">2018</span>
+            <span class="tl-title">UK Data Protection Act 2018 (DPA 2018)</span>
+            <span class="tag tag-uk">UK Act</span>
+          </div>
+          <p class="tl-desc">Replaced DPA 1998. Supplements GDPR with UK-specific exemptions (Schedules 1–3), law enforcement (Part 3), intelligence services, ICO statutory powers/notices, and criminal offences (e.g., s.184 enforced SARs).</p>
+          <div class="tl-meta"><strong>Remember:</strong> Reads alongside UK GDPR—never in isolation.</div>
+        </article>
+
+        <article class="tl-item era-uk" data-era="era-uk">
+          <div class="tl-head">
+            <span class="tl-year">2019</span>
+            <span class="tl-title">EU Exit Regulations 2019 → UK GDPR</span>
+            <span class="tag tag-uk">Post-Brexit</span>
+          </div>
+          <p class="tl-desc">The Data Protection, Privacy and Electronic Communications (Amendments etc) (EU Exit) Regulations 2019 converted EU GDPR into retained UK law: the <strong>UK GDPR</strong>.</p>
+          <div class="tl-meta"><strong>Effect:</strong> Created separate UK GDPR (£8.7m / £17.5m fines) and EU GDPR (€10m / €20m fines) regimes.</div>
+        </article>
+
+        <article class="tl-item era-duaa highlight" data-era="era-duaa">
+          <div class="tl-head">
+            <span class="tl-year">Aug 2025</span>
+            <span class="tl-title">Data (Use and Access) Act 2025 (DUAA) — Stage 1</span>
+            <span class="tag tag-duaa">v9.9 Update</span>
+          </div>
+          <p class="tl-desc">Substantive UK overhaul of UK GDPR, DPA 2018, and PECR—commencing in staged phases from <strong>20 August 2025</strong> onward (incl. <strong>Section 111</strong> updated PECR breach obligations).</p>
+          <div class="tl-meta"><strong>Key additions:</strong> Recognised Legitimate Interests (7th Art. 6 basis), Art. 22A–D ADM, charity soft opt-in, s.148A Interview Notice, ICO → Information Commission.</div>
+        </article>
+
+        <article class="tl-item era-duaa highlight" data-era="era-duaa">
+          <div class="tl-head">
+            <span class="tl-year">2026</span>
+            <span class="tl-title">DUAA Commencement No. 6 Regulations 2026</span>
+            <span class="tag tag-duaa">v9.9 Exam Cutoff</span>
+          </div>
+          <p class="tl-desc">Dated <strong>29 January 2026</strong>, enacting 42 amending provisions to the UK data protection framework:</p>
+          <div class="tl-meta"><strong>Dates to know:</strong> <strong>41 provisions</strong> took effect <strong>5 February 2026</strong> • <strong>Data subject complaints framework</strong> took effect <strong>19 June 2026</strong>.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WHO IS WHO ==================== -->
+    <section id="who" class="panel">
+      <p class="panel-intro">Every actor in the BCS v9.9 syllabus—what they own, and the exact exam trap of what they <strong>don't</strong> do.</p>
+
+      <div class="cards-grid">
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">Data Controller</span>
+            <span class="art-badge">Art. 4(7) &amp; 24</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            Decides the <strong>purposes and means</strong> ("why and how") of processing. Accountable for lawful basis, notices, DPIAs, RoPA, vetting processors, and breach reporting.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            Cannot push legal accountability off onto a vendor or the DPO.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> HM Treasury deciding to collect visitor passes and choosing which access-control system to run.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">Joint Controllers</span>
+            <span class="art-badge">Art. 26</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            Two or more controllers jointly decide the purposes and means. Must make a <strong>transparent arrangement</strong> defining who handles which obligations (e.g., DSARs, notices).
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            Data subjects can still exercise their rights against <em>either</em> joint controller regardless of the internal split.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> A concert venue and a ticketing app jointly designing attendee data collection and marketing.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">Data Processor</span>
+            <span class="art-badge">Art. 28</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            Processes strictly on the controller's documented instructions. Keeps a processor RoPA, secures data, assists with DPIAs/DSARs/breaches, and returns or deletes data at the end.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            <strong>Never</strong> determines the purpose of processing (Specimen Q3). Doing so turns them into a controller for that processing.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> An external payroll company running monthly payslips solely as instructed by the employer.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">Sub-processor</span>
+            <span class="art-badge">Art. 28(2) &amp; (4)</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            A third party hired by a processor to handle part of the processing. Requires <strong>prior specific or general written authorisation</strong> from the controller plus equivalent flow-down contract terms.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            The initial processor remains fully liable to the controller if the sub-processor fails.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> A payroll processor hosting its encrypted backups on AWS or Azure.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">Data Protection Officer (DPO)</span>
+            <span class="art-badge">Art. 37–39</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            Independent advisor mandatory for public authorities (except courts acting judicially) and large-scale monitoring/special category processing. Monitors compliance, advises on DPIAs, and liaises with the ICO.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            <strong>NOT personally accountable</strong> for GDPR compliance—the controller/board is. Cannot be sacked for performing DPO tasks.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> If management ignores a DPO's advice, the DPO documents it and escalates to the highest management level.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">UK / EU Representative</span>
+            <span class="art-badge">Art. 27</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            Local point of contact in the UK (for non-UK orgs targeting UK residents) or in the EU (for UK orgs targeting EU residents) for data subjects and regulators.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            Exempt if the organisation is a <strong>public authority</strong>, or if processing is occasional, low-risk, and excludes special category data.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> A US SaaS vendor with no London office selling subscriptions to UK consumers.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">ICO → Information Commission</span>
+            <span class="art-badge">LO8 / DUAA</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            Independent UK regulator (non-departmental public body reporting <strong>directly to UK Parliament</strong>). Audits, investigates, issues notices/fines, publishes guidance, and handles escalated complaints. Transitioning to a corporate board structure (Information Commission) under DUAA.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            Does <strong>NOT</strong> run DPIAs for controllers (Q16), does <strong>NOT</strong> award compensation (Q14 — courts do), and does <strong>NOT</strong> report to ministers or the PM (Q17).
+          </div>
+          <div class="role-ex"><strong>Example:</strong> Issuing an s.148A Interview Notice or an Enforcement Notice after a serious breach.</div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-name">Data Subject</span>
+            <span class="art-badge">Art. 12–22D</span>
+          </div>
+          <div class="role-box role-do">
+            <span class="box-label">What they do / decide</span>
+            The identified or identifiable <strong>living individual</strong> whose personal data is processed. Holds rights to be informed, access, rectify, erase, restrict, port, object, and challenge ADM.
+          </div>
+          <div class="role-box role-dont">
+            <span class="box-label">Exam trap</span>
+            Does not cover deceased individuals under UK GDPR. In the UK, children aged <strong>13+</strong> can give their own online ISS consent.
+          </div>
+          <div class="role-ex"><strong>Example:</strong> Employees, customers, CCTV passers-by, and job applicants.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WHAT IS WHAT ==================== -->
+    <section id="what" class="panel">
+      <p class="panel-intro">Quick side-by-side "don't mix these up" comparisons for the highest-yield UK exam distinctions.</p>
+
+      <div class="pair-grid">
+        <article class="pair-card">
+          <div class="pair-title">DPIA vs. RoPA</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>DPIA (Art. 35)</h4>
+              Risk assessment done <strong>before</strong> high-risk processing (incl. AI). Checks necessity, proportionality, and mitigations.
+            </div>
+            <div class="side right">
+              <h4>RoPA (Art. 30)</h4>
+              Living inventory of processing activities. <strong>Does NOT</strong> need staff training logs or named staff access lists.
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">Art. 13 vs. Art. 14 Privacy Notice</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>Article 13 (Direct)</h4>
+              Data collected <strong>directly</strong> from the individual (e.g., web signup form). Give notice at collection.
+            </div>
+            <div class="side right">
+              <h4>Article 14 (Indirect)</h4>
+              Data obtained from <strong>another source</strong> (e.g., data broker). Give notice within max 1 month / first contact.
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">Pseudonymised vs. Anonymised</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>Pseudonymised</h4>
+              Re-identifiable with a separate lookup key. <strong>Still personal data</strong> — UK GDPR applies in full.
+            </div>
+            <div class="side right">
+              <h4>Anonymised</h4>
+              Irreversibly stripped of identifiers. <strong>Outside UK GDPR</strong> once re-identification is impossible.
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">IDTA vs. BCRs (UK Transfers)</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>UK IDTA / SCC Addendum</h4>
+              Contract used to send UK data to an <strong>external organisation</strong> in a non-adequate country.
+            </div>
+            <div class="side right">
+              <h4>BCRs</h4>
+              Regulator-approved internal rules for moving data <strong>within a multinational group</strong> of companies.
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">LI vs. RLI (DUAA 7th Basis)</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>Legitimate Interests (6(1)(f))</h4>
+              Needs the <strong>full 3-part LIA</strong>: Purpose, Necessity, and Balancing test. Banned for official public-authority tasks.
+            </div>
+            <div class="side right">
+              <h4>Recognised LI (6(1)(ea))</h4>
+              DUAA Annex 1 purposes (crime, safeguarding). <strong>NO balancing test</strong> — necessity check only!
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">PECR vs. UK GDPR</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>PECR 2003</h4>
+              Electronic marketing (email/SMS/phone/B2B) &amp; device cookies. DUAA adds charity soft opt-in &amp; s.111 breach rules.
+            </div>
+            <div class="side right">
+              <h4>UK GDPR</h4>
+              All marketing using personal data. Covers cookies <strong>only</strong> when they can identify an individual.
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">FoIA vs. EIR (20 Working Days)</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>FoIA 2000</h4>
+              Public access to general <strong>non-personal</strong> recorded info held by public authorities (budgets, policies).
+            </div>
+            <div class="side right">
+              <h4>EIR 2004</h4>
+              Public access specifically to <strong>environmental</strong> information (emissions, water, planning).
+            </div>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <div class="pair-title">Tier 1 vs. Tier 2 Fines (Art. 83)</div>
+          <div class="pair-vs">
+            <div class="side">
+              <h4>Tier 1 (Lower)</h4>
+              Up to <strong>£8.7m or 2%</strong> global annual turnover (admin, RoPA, processor/DPO failures).
+            </div>
+            <div class="side right">
+              <h4>Tier 2 (Higher)</h4>
+              Up to <strong>£17.5m or 4%</strong> global annual turnover (principles, lawful basis, rights, transfers).
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="full-ref">
+        <h3>DPA 2018 Statutory Notices &amp; Clocks Cheat Table</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Section / Article</th><th>Rule / Timeframe</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Information Notice</strong></td><td>DPA 2018 s.142</td><td>Compels controller/processor to supply information to the ICO.</td></tr>
+              <tr><td><strong>Information Order</strong></td><td>DPA 2018 s.145</td><td>Court order enforcing compliance with an Information Notice.</td></tr>
+              <tr><td><strong>Assessment Notice</strong></td><td>DPA 2018 s.146</td><td>Lets ICO enter premises, inspect systems, and audit compliance.</td></tr>
+              <tr><td><strong>Interview Notice</strong></td><td>DPA 2018 <strong>s.148A</strong></td><td><strong>New (DUAA):</strong> compels individuals to attend an ICO interview.</td></tr>
+              <tr><td><strong>Enforcement Notice</strong></td><td>DPA 2018 s.149</td><td>Orders a controller/processor to take or stop specified steps.</td></tr>
+              <tr><td><strong>Enforced SAR Offence</strong></td><td>DPA 2018 s.184</td><td>Criminal offence to force someone (e.g., applicant) to use a SAR for criminal records.</td></tr>
+              <tr><td><strong>Health Record Contract Term</strong></td><td>DPA 2018 s.185</td><td>Contract terms forcing health-record sharing via SAR are legally void.</td></tr>
+              <tr><td><strong>Breach → ICO</strong></td><td>UK GDPR Art. 33</td><td>Within <strong>72 hours</strong> of becoming aware (if risk to individuals).</td></tr>
+              <tr><td><strong>Breach → Data Subjects</strong></td><td>UK GDPR Art. 34</td><td><strong>Without undue delay</strong> (if <em>high risk</em> to individuals).</td></tr>
+              <tr><td><strong>SAR Response Clock</strong></td><td>UK GDPR Art. 12</td><td><strong>1 calendar month</strong> (+ up to 2 extra months if complex).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      BCS Practitioner Certificate in Data Protection (v9.9) • Visual Timeline &amp; Cards Hub • Built for GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Timeline era filter
+    const pills = document.querySelectorAll(".filter-pill");
+    const tlItems = document.querySelectorAll(".tl-item");
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const f = pill.dataset.filter;
+        tlItems.forEach((item) => {
+          item.style.display = f === "all" || item.dataset.era === f ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
