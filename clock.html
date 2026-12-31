@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS DP v9.9 — Statutory Clocks &amp; Deadlines</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #162238;
+      --surface-hover: #1b2a46;
+      --border: #233352;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 72px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    header { margin-bottom: 16px; }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Hub Links */
+    .hub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .hub-link {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .hub-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hub-link.current {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* Visual Speed Strip */
+    .strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .strip-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 10px;
+    }
+
+    .speed-tile {
+      background: #0e1728;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .speed-tile .big {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .speed-tile .lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .c-rose { color: var(--rose); }
+    .c-amber { color: var(--amber); }
+    .c-accent { color: var(--accent); }
+    .c-green { color: var(--green); }
+    .c-purple { color: #c4b5fd; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: #364e7a; }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .search-box {
+      background: #0e1728;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      min-width: 220px;
+      flex: 0 1 260px;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Clock Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 14px;
+    }
+
+    .clock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .clock-card:hover { border-color: #364e7a; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .duration-badge {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .b-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(251,113,133,0.35); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(251,191,36,0.35); }
+    .b-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(56,189,248,0.35); }
+    .b-green { background: var(--green-soft); color: var(--green); border-color: rgba(52,211,153,0.35); }
+    .b-purple { background: var(--purple-soft); color: #ddd6fe; border-color: rgba(167,139,250,0.35); }
+
+    .cat-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .card-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .law-ref {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #0e1728;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .detail-box {
+      background: #0e1728;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      color: #d6e4f8;
+    }
+
+    .detail-box strong { color: var(--text); }
+
+    .trap {
+      background: var(--rose-soft);
+      border-left: 2.5px solid var(--rose);
+      border-radius: 0 7px 7px 0;
+      padding: 7px 10px;
+      font-size: 0.81rem;
+      color: #ffe8ec;
+    }
+
+    .trap strong { color: #fda4af; }
+
+    /* Comparison Table */
+    .ref-panel {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .ref-panel h2 {
+      font-size: 1.06rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .ref-panel p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #0e1728;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 28px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .search-box { flex: 1 1 100%; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BCS DP v9.9 — Statutory Clocks &amp; Deadlines</h1>
+      <p class="subtitle">Every timeframe, response window, pause rule ("stop the clock"), and notification deadline across UK GDPR, DPA 2018, DUAA 2025/2026, PECR, and FoIA/EIR.</p>
+      <div class="hub-bar">
+        <a class="hub-link" href="bcs-dp-v99-study-guide.html">📘 Study Guide</a>
+        <a class="hub-link" href="bcs-dp-v99-decoder.html">⚡ If–Then Decoder</a>
+        <a class="hub-link" href="bcs-dp-v99-timeline-cards.html">🗂️ Timeline &amp; Cards</a>
+        <span class="hub-link current">⏱️ Statutory Clocks (Here)</span>
+      </div>
+    </header>
+
+    <!-- Visual Quick-Glance Strip -->
+    <section class="strip" aria-label="At a glance clock scale">
+      <div class="strip-title">At a Glance — Shortest to Longest</div>
+      <div class="speed-grid">
+        <div class="speed-tile">
+          <span class="big c-rose">24 hrs</span>
+          <span class="lbl">PECR telecoms/ISP breach → ICO</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-rose">72 hrs</span>
+          <span class="lbl">UK GDPR Art. 33 breach → ICO</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-amber">20 working days</span>
+          <span class="lbl">FoIA &amp; EIR public requests</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-amber">30 days</span>
+          <span class="lbl">DUAA complaint acknowledgement</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-accent">1 cal. month</span>
+          <span class="lbl">SAR / Rights (Art. 12 &amp; 12A)</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-accent">Max 1 month</span>
+          <span class="lbl">Art. 14 indirect privacy notice</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-purple">+2 months</span>
+          <span class="lbl">Complex rights extension</span>
+        </div>
+        <div class="speed-tile">
+          <span class="big c-green">8 wks (+6)</span>
+          <span class="lbl">ICO Art. 36 prior consultation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters & Search -->
+    <div class="controls">
+      <div class="filter-row" role="tablist">
+        <button class="filter-pill active" data-filter="all" type="button">All Clocks (14)</button>
+        <button class="filter-pill" data-filter="breach" type="button">Breaches</button>
+        <button class="filter-pill" data-filter="rights" type="button">Rights &amp; SARs</button>
+        <button class="filter-pill" data-filter="notices" type="button">Notices &amp; Governance</button>
+        <button class="filter-pill" data-filter="public" type="button">Public Sector</button>
+        <button class="filter-pill" data-filter="exam" type="button">Exam</button>
+      </div>
+      <input id="searchInput" class="search-box" type="search" placeholder="Search 72, 30, SAR, FoIA, Art. 14…" />
+    </div>
+
+    <!-- Clock Cards -->
+    <main class="grid" id="clockGrid">
+      <!-- Breaches -->
+      <article class="clock-card" data-cat="breach">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Personal Data Breach → ICO</div>
+            <div class="cat-tag">Breaches</div>
+          </div>
+          <span class="duration-badge b-rose">72 hours</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 33(1)</span>
+        <div class="detail-box">
+          <strong>Starts when:</strong> the controller becomes <em>aware</em> of a breach likely to risk individuals' rights and freedoms. If late, you must give reasons to the ICO.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Not every breach is reportable, but <em>every</em> breach must be documented internally (Art. 33(5)). 72 hours isn't a pause before investigating.</div>
+      </article>
+
+      <article class="clock-card" data-cat="breach">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Personal Data Breach → Data Subjects</div>
+            <div class="cat-tag">Breaches</div>
+          </div>
+          <span class="duration-badge b-rose">Without undue delay</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 34</span>
+        <div class="detail-box">
+          <strong>Trigger:</strong> only when the breach is likely to result in a <em>high risk</em> to individuals' rights and freedoms (higher bar than Art. 33).
+        </div>
+        <div class="trap"><strong>Trap:</strong> There is <strong>no</strong> fixed 72-hour number for telling individuals—the test is high risk + without undue delay.</div>
+      </article>
+
+      <article class="clock-card" data-cat="breach">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Processor Breach → Controller</div>
+            <div class="cat-tag">Breaches</div>
+          </div>
+          <span class="duration-badge b-rose">Without undue delay</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 33(2)</span>
+        <div class="detail-box">
+          <strong>Rule:</strong> once aware of a breach, the processor notifies the controller so the controller can assess the 72-hour ICO clock.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Processors do <em>not</em> report directly to the ICO under Art. 33—the controller makes that call.</div>
+      </article>
+
+      <article class="clock-card" data-cat="breach">
+        <div class="card-top">
+          <div>
+            <div class="card-title">PECR Breach (Service Providers / ISPs)</div>
+            <div class="cat-tag">Breaches · PECR</div>
+          </div>
+          <span class="duration-badge b-rose">24 hours</span>
+        </div>
+        <span class="law-ref">PECR 2003 (as amended)</span>
+        <div class="detail-box">
+          <strong>Who:</strong> public electronic communications service providers (telecoms/ISPs) notifying the ICO of a personal data breach.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Don't mix up <strong>24 hours</strong> (PECR telecoms/ISPs) with <strong>72 hours</strong> (general UK GDPR controllers).</div>
+      </article>
+
+      <!-- Rights & SARs -->
+      <article class="clock-card" data-cat="rights">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Data Subject Rights &amp; SAR Response</div>
+            <div class="cat-tag">Rights &amp; SARs</div>
+          </div>
+          <span class="duration-badge b-accent">1 calendar month</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 12 &amp; Art. 12A</span>
+        <div class="detail-box">
+          <strong>Applies to:</strong> SARs (Art. 15), rectification (16), erasure (17), restriction (18), portability (20), and objection (21). Respond without undue delay and at latest within 1 month of receipt.
+        </div>
+        <div class="trap"><strong>Trap:</strong> It's <strong>1 calendar month</strong>, <em>not</em> 30 days and <em>not</em> 20 working days.</div>
+      </article>
+
+      <article class="clock-card" data-cat="rights">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Extension for Complex / Numerous Requests</div>
+            <div class="cat-tag">Rights &amp; SARs</div>
+          </div>
+          <span class="duration-badge b-purple">+ up to 2 months</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 12(3)</span>
+        <div class="detail-box">
+          <strong>Rule:</strong> max total of <strong>3 calendar months</strong> where requests are complex or numerous. You must tell the requester within the <em>first</em> month and explain why.
+        </div>
+        <div class="trap"><strong>Trap:</strong> You can't quietly take 3 months—you still have to send the extension notice inside month 1.</div>
+      </article>
+
+      <article class="clock-card" data-cat="rights">
+        <div class="card-top">
+          <div>
+            <div class="card-title">"Stop the Clock" (Pause Rule)</div>
+            <div class="cat-tag">Rights &amp; SARs · DUAA</div>
+          </div>
+          <span class="duration-badge b-purple">Paused</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 12A (eff. 5 Feb 2026)</span>
+        <div class="detail-box">
+          <strong>When it pauses:</strong> if the controller reasonably needs clarification, identity confirmation, or a fee (for manifestly unfounded/excessive requests). The clock resumes once received.
+        </div>
+        <div class="trap"><strong>Trap:</strong> You must be able to show the clarification was <em>reasonably required</em>—you can't pause just to buy breathing room.</div>
+      </article>
+
+      <article class="clock-card" data-cat="rights">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Data Protection Complaint Acknowledgement</div>
+            <div class="cat-tag">Rights · DUAA 2026</div>
+          </div>
+          <span class="duration-badge b-amber">30 days</span>
+        </div>
+        <span class="law-ref">DPA 2018 s.164A (eff. 19 Jun 2026)</span>
+        <div class="detail-box">
+          <strong>DUAA rule:</strong> controllers must provide a complaints route, <strong>acknowledge within 30 days</strong> of receipt, investigate/respond <em>without undue delay</em>, and give the outcome without undue delay.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Unlike SARs (1 calendar month), complaint acknowledgement is literally <strong>30 days</strong>. No separate ack is needed if fully resolved within 30 days.</div>
+      </article>
+
+      <!-- Notices & Governance -->
+      <article class="clock-card" data-cat="notices">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Privacy Notice — Direct Collection</div>
+            <div class="cat-tag">Notices &amp; Governance</div>
+          </div>
+          <span class="duration-badge b-accent">At collection</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 13</span>
+        <div class="detail-box">
+          <strong>Trigger:</strong> data collected straight from the individual (e.g., sign-up form, HR onboarding). Provide transparency info right then.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Art. 13 = at collection. Don't apply the 1-month grace window here—that's Art. 14 only.</div>
+      </article>
+
+      <article class="clock-card" data-cat="notices">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Privacy Notice — Indirect Collection</div>
+            <div class="cat-tag">Notices &amp; Governance</div>
+          </div>
+          <span class="duration-badge b-accent">Max 1 month</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 14</span>
+        <div class="detail-box">
+          <strong>Trigger:</strong> data obtained from another source (e.g., data broker). Provide within a reasonable period, at latest <strong>1 month</strong>—or at first communication / first disclosure if earlier.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Whichever hits <em>first</em>: 1 month, first message to the person, or first disclosure to a third party.</div>
+      </article>
+
+      <article class="clock-card" data-cat="notices">
+        <div class="card-top">
+          <div>
+            <div class="card-title">ICO Prior Consultation (High Residual Risk)</div>
+            <div class="cat-tag">Notices &amp; Governance</div>
+          </div>
+          <span class="duration-badge b-green">8 weeks (+6 wks)</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 36(2)</span>
+        <div class="detail-box">
+          <strong>Rule:</strong> when a DPIA leaves high residual risk you can't mitigate, consult the ICO before processing. ICO gives written advice within <strong>8 weeks</strong>, extendable by <strong>6 weeks</strong> for complex cases.
+        </div>
+        <div class="trap"><strong>Trap:</strong> ICO must notify you of a 6-week extension within <em>1 month</em> of receiving the consultation request.</div>
+      </article>
+
+      <article class="clock-card" data-cat="notices">
+        <div class="card-top">
+          <div>
+            <div class="card-title">Storage Limitation (Retention Period)</div>
+            <div class="cat-tag">Notices &amp; Governance</div>
+          </div>
+          <span class="duration-badge b-purple">No fixed number</span>
+        </div>
+        <span class="law-ref">UK GDPR Art. 5(1)(e)</span>
+        <div class="detail-box">
+          <strong>Rule:</strong> keep personal data in identifiable form for <em>no longer than necessary</em> for the purpose. Set documented schedules based on law, limitation periods, or operational need.
+        </div>
+        <div class="trap"><strong>Trap:</strong> UK GDPR sets <strong>no universal "6-year" or "7-year" rule</strong>—retention depends on the purpose and sector law.</div>
+      </article>
+
+      <!-- Public Sector -->
+      <article class="clock-card" data-cat="public">
+        <div class="card-top">
+          <div>
+            <div class="card-title">FoIA &amp; EIR Public Requests</div>
+            <div class="cat-tag">Public Sector</div>
+          </div>
+          <span class="duration-badge b-amber">20 working days</span>
+        </div>
+        <span class="law-ref">FoIA 2000 &amp; EIR 2004</span>
+        <div class="detail-box">
+          <strong>Who:</strong> public authorities responding to Freedom of Information (non-personal recorded info) or Environmental Information requests.
+        </div>
+        <div class="trap"><strong>Trap:</strong> <strong>Working days</strong> (excludes weekends &amp; UK bank holidays)—unlike SARs, which use 1 calendar month.</div>
+      </article>
+
+      <!-- Exam -->
+      <article class="clock-card" data-cat="exam">
+        <div class="card-top">
+          <div>
+            <div class="card-title">BCS Practitioner v9.9 Live Exam</div>
+            <div class="cat-tag">Exam</div>
+          </div>
+          <span class="duration-badge b-green">90 mins / 40 Qs</span>
+        </div>
+        <span class="law-ref">~2 min 15 sec per question</span>
+        <div class="detail-box">
+          <strong>Pass mark:</strong> <strong>26 / 40 (65%)</strong>, closed book. Plenty of time to read negative stems ("NOT", "incorrect") and check who the controller is.
+        </div>
+        <div class="trap"><strong>Trap:</strong> Don't rush just the last sentence—check whether the prompt describes a council, charity, processor, or private firm.</div>
+      </article>
+    </main>
+
+    <div class="empty-msg" id="emptyMsg">No clocks match that filter or search. Try clearing the search box.</div>
+
+    <!-- Lookalike Clocks Table -->
+    <section class="ref-panel">
+      <h2>Quick Contrast — Don't Mix These Clocks Up</h2>
+      <p>The four pairings most likely to show up side-by-side as distractors.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison</th>
+              <th>Clock A</th>
+              <th>Clock B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Breach: PECR vs. UK GDPR</strong></td>
+              <td><strong>24 hours</strong> (PECR telecoms/ISP → ICO)</td>
+              <td><strong>72 hours</strong> (UK GDPR controller → ICO)</td>
+            </tr>
+            <tr>
+              <td><strong>Breach: ICO vs. Individuals</strong></td>
+              <td><strong>72 hours</strong> if <em>risk</em> (Art. 33)</td>
+              <td><strong>Without undue delay</strong> if <em>high risk</em> (Art. 34)</td>
+            </tr>
+            <tr>
+              <td><strong>SAR vs. DUAA Complaint</strong></td>
+              <td><strong>1 calendar month</strong> (Art. 12 / 12A)</td>
+              <td><strong>30 days</strong> to acknowledge (DPA s.164A)</td>
+            </tr>
+            <tr>
+              <td><strong>SAR vs. FoIA / EIR</strong></td>
+              <td><strong>1 calendar month</strong> (personal data)</td>
+              <td><strong>20 working days</strong> (non-personal / env. info)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      BCS Practitioner Certificate in Data Protection (v9.9) • Statutory Clocks &amp; Deadlines • Built for GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const pills = document.querySelectorAll(".filter-pill");
+    const cards = document.querySelectorAll(".clock-card");
+    const searchInput = document.getElementById("searchInput");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    let activeFilter = "all";
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const matchCat = activeFilter === "all" || card.dataset.cat === activeFilter;
+        const matchText = !q || card.innerText.toLowerCase().includes(q);
+        const visible = matchCat && matchText;
+        card.style.display = visible ? "" : "none";
+        if (visible) shown++;
+      });
+      emptyMsg.style.display = shown === 0 ? "block" : "none";
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeFilter = pill.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+  </script>
+</body>
+</html>

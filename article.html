@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS Data Protection — UK GDPR Article Switchboard</title>
+  <style>
+    /* =====================================================================
+       Design Tokens & Base Reset
+       ===================================================================== */
+    :root {
+      --bg: #0a1220;
+      --bg-deep: #070d18;
+      --card: #111e33;
+      --card-hover: #152540;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(1200px 500px at 15% -10%, rgba(56, 189, 248, 0.10), transparent 60%),
+        radial-gradient(900px 450px at 90% 0%, rgba(245, 158, 11, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================================================
+       Layout Container
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* =====================================================================
+       Header & Sticky Switchboard Controls
+       ===================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 18, 32, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      padding: 16px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-deep);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      color: var(--bg);
+      background: var(--accent);
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+
+    .tab-btn.tab-traps.active {
+      background: var(--amber);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Search & Self-Test Toolbar */
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 300px;
+      justify-content: flex-end;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 210px;
+      max-width: 340px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 9px 32px 9px 34px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 4px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .btn-ghost.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       Main Content Sections
+       ===================================================================== */
+    main {
+      flex: 1;
+      padding: 26px 0 48px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Status / Filter Summary Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Cluster Blocks */
+    .cluster {
+      margin-bottom: 32px;
+    }
+
+    .cluster-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cluster-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .cluster-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cluster-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Article Grid */
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.42);
+      background: var(--card-hover);
+    }
+
+    .article-card.is-twin {
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .article-card.is-twin:hover {
+      border-color: var(--amber);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .art-badge {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .twin-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .art-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .art-hook {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      background: rgba(7, 13, 24, 0.55);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .article-card.is-twin .art-hook {
+      border-left-color: var(--amber);
+    }
+
+    .art-hook strong {
+      color: #ffffff;
+    }
+
+    /* Self-Test Blur Mode */
+    body.blur-hooks .art-hook {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.blur-hooks .art-hook:hover,
+    body.blur-hooks .art-hook.revealed {
+      filter: none;
+      user-select: auto;
+    }
+
+    .blur-hint {
+      display: none;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: -2px;
+    }
+
+    body.blur-hooks .blur-hint {
+      display: block;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       Twin Traps Side-by-Side Comparison Cards
+       ===================================================================== */
+    .traps-intro {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(17, 30, 51, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #fde68a;
+    }
+
+    .traps-intro strong {
+      color: #fff;
+    }
+
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .trap-card {
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trap-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .trap-vs {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--bg);
+      background: var(--amber);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .trap-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .trap-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trap-side {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .trap-side .num {
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .trap-side p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #dbeafe;
+    }
+
+    .trap-takeaway {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* =====================================================================
+       Rapid-Fire Quiz
+       ===================================================================== */
+    .quiz-shell {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-progress-wrap {
+      flex: 1 1 200px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .score-chip {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-question {
+      margin: 0 0 18px;
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 13px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #dcfce7;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--red);
+      color: #450a0a;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #dcfce7;
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fee2e2;
+    }
+
+    .quiz-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .summary-score {
+      font-family: var(--mono);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+
+    .summary-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       Footer
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-deep);
+      padding: 18px 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       Print Styles
+       ===================================================================== */
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .header, .tools, .tabs, footer, #view-quiz {
+        display: none !important;
+      }
+      .view-section {
+        display: block !important;
+      }
+      .article-card, .trap-card {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .art-name, .cluster-title, .trap-title {
+        color: #111;
+      }
+      .art-hook {
+        filter: none !important;
+        color: #222;
+        background: #f8fafc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header & Switchboard -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-badge">Art.</div>
+          <div>
+            <h1>BCS Data Protection — UK GDPR Article Switchboard</h1>
+            <p class="subtitle">Cluster-first cheat sheet, twin-trap alerts &amp; rapid-fire recall drill</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <nav class="tabs" role="tablist" aria-label="Study views">
+          <button class="tab-btn active" data-tab="clusters" role="tab" aria-selected="true">All Clusters</button>
+          <button class="tab-btn tab-traps" data-tab="traps" role="tab" aria-selected="false">Twin Traps</button>
+          <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">Rapid-Fire Quiz</button>
+        </nav>
+
+        <div class="tools" id="searchTools">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search article #, name, or hook..."
+              aria-label="Search articles by number, official name, or hook"
+            />
+            <button type="button" id="searchClear" class="search-clear" title="Clear search" aria-label="Clear search">&times;</button>
+          </div>
+
+          <button type="button" id="blurToggle" class="btn-ghost" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <span>Blur Hooks (Self-Test)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =================================================================
+         VIEW 1: All Clusters
+         ================================================================= -->
+    <section id="view-clusters" class="view-section active" aria-label="All UK GDPR Article Clusters">
+      <div class="status-bar">
+        <span id="resultCount">Showing all 30 high-yield articles</span>
+        <span class="status-pill">Amber border = Twin Trap pair</span>
+      </div>
+
+      <div id="clustersContainer"></div>
+
+      <div id="emptyState" class="empty-state">
+        No articles matched your search. Try searching for <strong>28</strong>, <strong>erasure</strong>, <strong>ICO</strong>, or <strong>DSAR</strong>.
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 2: Twin Traps
+         ================================================================= -->
+    <section id="view-traps" class="view-section" aria-label="Twin Trap Comparison Cards">
+      <div class="traps-intro">
+        <strong>Exam Ambush Alert:</strong> Whenever BCS puts two adjacent article numbers in the answer choices, they are testing whether you know the exact handoff between them. Lock in these four pairs side by side.
+      </div>
+      <div id="trapsContainer" class="traps-grid"></div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 3: Rapid-Fire Quiz
+         ================================================================= -->
+    <section id="view-quiz" class="view-section" aria-label="Rapid-Fire Quiz">
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-progress-wrap">
+            <div class="quiz-meta">
+              <span id="quizProgressLabel">Question 1 of 12</span>
+              <span id="quizModeLabel">Full Deck</span>
+            </div>
+            <div class="progress-track">
+              <div id="quizProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="score-chip" id="quizScore">Score: 0 / 0</div>
+        </div>
+
+        <div id="quizCard" class="quiz-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>BCS Data Protection Study Switchboard &bull; Single-file offline ready</span>
+      <button type="button" id="printBtn" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // Data: Clusters & Articles
+    // =========================================================================
+    const CLUSTERS = [
+      {
+        id: 'principles',
+        badge: 'Cluster 1',
+        title: 'Principles & Bases (Articles 5–10)',
+        note: 'The core rules & lawful doors',
+        articles: [
+          { num: '5', name: 'Principles', hook: '<strong>The 7 Commandments</strong> (fair, purpose, minimal, accurate, storage, secure, accountable)' },
+          { num: '6', name: 'Lawfulness', hook: '<strong>The 6 Keys to the Door</strong> (consent, contract, legal, vital, public, legitimate)' },
+          { num: '7', name: 'Consent conditions', hook: '<strong>Receipts for Consent</strong> (demonstrable, easy to withdraw)' },
+          { num: '9', name: 'Special category data', hook: '<strong>Sensitive Vault</strong> (health, race, biometrics, religion — needs Art. 6 plus Art. 9)' },
+          { num: '10', name: 'Criminal offence data', hook: '<strong>Police File</strong> (extra strict rules for convictions/offences)' }
+        ]
+      },
+      {
+        id: 'rights',
+        badge: 'Cluster 2',
+        title: 'Data Subject Rights (Articles 12–22)',
+        note: 'Anchor 15 = Access, then walk the hallway in order',
+        articles: [
+          { num: '12', name: 'Transparent comms & rules', hook: '<strong>The Admin Desk</strong> (free of charge, 1-month clock, identity checks)' },
+          { num: '13', name: 'Privacy info (direct)', hook: '<strong>Collected FROM them</strong> (e.g., filling out a web form)', twin: true },
+          { num: '14', name: 'Privacy info (indirect)', hook: '<strong>NOT from them</strong> (e.g., bought/passed from a third party — tell them within 1 month)', twin: true },
+          { num: '15', name: 'Right of access', hook: '<strong>DSAR</strong> ("Show me what you have on me")' },
+          { num: '16', name: 'Rectification', hook: '<strong>Fix it</strong> (wrong or incomplete data)' },
+          { num: '17', name: 'Erasure', hook: '<strong>Delete it</strong> ("Right to be forgotten")' },
+          { num: '18', name: 'Restriction', hook: '<strong>Freeze it</strong> (store it, don\'t touch/process it while disputing)', twin: true },
+          { num: '19', name: 'Notification obligation', hook: '<strong>Pass the memo</strong> (tell recipients if you rectified, erased, or restricted)' },
+          { num: '20', name: 'Data portability', hook: '<strong>Pack it up</strong> (machine-readable format to move to another provider)' },
+          { num: '21', name: 'Right to object', hook: '<strong>Stop it</strong> (especially direct marketing — absolute right to stop)', twin: true },
+          { num: '22', name: 'Automated decision-making', hook: '<strong>No robot judge</strong> (profiling with legal or significant effect)' }
+        ]
+      },
+      {
+        id: 'governance',
+        badge: 'Cluster 3',
+        title: 'Controller, Processor & Security (Articles 24–39)',
+        note: 'Contracts, insider rules, security & breach reporting',
+        articles: [
+          { num: '24', name: 'Responsibility of controller', hook: '<strong>Buck stops with the controller</strong>' },
+          { num: '25', name: 'Design & default', hook: '<strong>Bake it in</strong> (privacy by design and by default)' },
+          { num: '26', name: 'Joint controllers', hook: '<strong>Two bosses</strong> (must define who does what)' },
+          { num: '28', name: 'Processor', hook: '<strong>The Contractor Contract</strong> (written DPA, sub-processors, security rules)', twin: true },
+          { num: '29', name: 'Processing under authority', hook: '<strong>Don\'t freelance</strong> (staff/workers only touch data on controller\'s instructions)', twin: true },
+          { num: '30', name: 'Records of processing (RoPA)', hook: '<strong>The Asset Register</strong> (who, what, why, retention)' },
+          { num: '32', name: 'Security of processing', hook: '<strong>The CIA Triad</strong> (encryption, pseudonymisation, resilience, testing)' },
+          { num: '33', name: 'Breach notice → ICO', hook: '<strong>72 hours to the regulator</strong>', twin: true },
+          { num: '34', name: 'Breach notice → Subject', hook: '<strong>"Without undue delay"</strong> to people if high risk', twin: true },
+          { num: '35', name: 'DPIA', hook: '<strong>Risk Assessment</strong> (for high-risk processing)' },
+          { num: '36', name: 'Prior consultation', hook: '<strong>Ask the ICO first</strong> (if DPIA still leaves high risk you can\'t mitigate)' },
+          { num: '37', name: 'DPO Appointment', hook: '<strong>Appoint them</strong>' },
+          { num: '38', name: 'DPO Position', hook: '<strong>Protect their role</strong>' },
+          { num: '39', name: 'DPO Tasks', hook: '<strong>What they do</strong>' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // Data: Twin Traps
+    // =========================================================================
+    const TWIN_TRAPS = [
+      {
+        title: 'Privacy Notice',
+        pair: '13 vs 14',
+        leftNum: 'Art. 13 (Direct)',
+        leftText: 'Collected straight from the person (e.g., filling out a web form or signing up).',
+        rightNum: 'Art. 14 (Indirect)',
+        rightText: 'Second-hand from somewhere else (e.g., bought/passed from a third party — tell them within 1 month).',
+        takeaway: 'Ask: Did the data subject hand it over directly (13), or did it arrive from another source (14)?'
+      },
+      {
+        title: 'Pause vs Stop',
+        pair: '18 vs 21',
+        leftNum: 'Art. 18 (Restriction)',
+        leftText: 'Freeze it in place. You can store it, but don\'t touch or process it while a dispute is checked.',
+        rightNum: 'Art. 21 (Objection)',
+        rightText: 'Stop using it altogether (especially direct marketing — an absolute right to stop).',
+        takeaway: '18 = Ice/Pause button. 21 = Stop/Unsubscribe button.'
+      },
+      {
+        title: 'Company vs Individual',
+        pair: '28 vs 29',
+        leftNum: 'Art. 28 (Processor)',
+        leftText: 'The written contract (DPA) with an external processor covering sub-processors and security.',
+        rightNum: 'Art. 29 (Under authority)',
+        rightText: 'Anyone acting under authority (employees/contractors) must only follow the controller\'s instructions.',
+        takeaway: '28 = Company-to-company paperwork. 29 = Anti-freelancing rule for staff.'
+      },
+      {
+        title: 'Who Gets the Bad News?',
+        pair: '33 vs 34',
+        leftNum: 'Art. 33 (ICO)',
+        leftText: 'Notify the regulator (ICO) within 72 hours of becoming aware of a notifiable breach.',
+        rightNum: 'Art. 34 (Data Subjects)',
+        rightText: 'Notify affected people "without undue delay" only when the breach is likely to result in high risk.',
+        takeaway: 'Regulator first (33, 72h clock), then affected people if high risk (34).'
+      }
+    ];
+
+    // =========================================================================
+    // Data: 12-Question Rapid-Fire Quiz
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        tag: 'Twin Trap • 13 vs 14',
+        q: 'Your company buys a marketing contact list from a third-party data broker and must send a privacy notice within 1 month. Which Article applies?',
+        options: ['Article 12', 'Article 13', 'Article 14', 'Article 15'],
+        answer: 2,
+        exp: '<strong>Article 14</strong> covers privacy information when data is obtained <em>indirectly</em> (not from the data subject). Article 13 is only for data collected directly from the person.'
+      },
+      {
+        tag: 'Twin Trap • 28 vs 29',
+        q: 'A curious employee looks up a celebrity\'s customer record without any business reason or controller instruction. Which Article does this directly violate?',
+        options: ['Article 24', 'Article 26', 'Article 28', 'Article 29'],
+        answer: 3,
+        exp: '<strong>Article 29</strong> ("Don\'t freelance") requires anyone acting under the controller or processor\'s authority—such as employees—to process data strictly on instructions. Article 28 governs the external processor contract (DPA).'
+      },
+      {
+        tag: 'Twin Trap • 33 vs 34',
+        q: 'A cyberattack exposes unencrypted medical records, creating a high risk to individuals. Which Article requires telling the affected people "without undue delay"?',
+        options: ['Article 32', 'Article 33', 'Article 34', 'Article 36'],
+        answer: 2,
+        exp: '<strong>Article 34</strong> covers notifying affected <em>data subjects</em> when there is a high risk. Article 33 is notifying the <em>ICO</em> within 72 hours.'
+      },
+      {
+        tag: 'Twin Trap • 18 vs 21',
+        q: 'A customer disputes the accuracy of their credit record and demands you store it safely without using it until the check is complete. Which right is this?',
+        options: ['Article 17 — Erasure', 'Article 18 — Restriction', 'Article 20 — Portability', 'Article 21 — Objection'],
+        answer: 1,
+        exp: '<strong>Article 18 (Restriction)</strong> is the "freeze it" button—store it, don\'t process it. Article 21 (Objection) is the "stop using it" button (e.g., direct marketing).'
+      },
+      {
+        tag: 'Principles & Bases',
+        q: 'An HR team processes employee biometric fingerprints for building entry. They need a lawful basis under Article 6 PLUS a condition under which Article?',
+        options: ['Article 5', 'Article 7', 'Article 9', 'Article 10'],
+        answer: 2,
+        exp: '<strong>Article 9</strong> governs Special Category data (including biometrics, health, race, religion). Article 10 is specifically for criminal offence data.'
+      },
+      {
+        tag: '15–22 Chain',
+        q: 'A user asks you to move their account data to a competing service in a machine-readable format. Which Article grants this right?',
+        options: ['Article 15', 'Article 16', 'Article 19', 'Article 20'],
+        answer: 3,
+        exp: '<strong>Article 20</strong> is Data Portability ("pack it up"). Walking the chain: 15 = Access, 16 = Rectify, 17 = Erase, 18 = Restrict, 19 = Pass the memo, 20 = Portability.'
+      },
+      {
+        tag: '15–22 Chain',
+        q: 'After you correct a customer\'s wrong address under Article 16, which Article requires you to pass the memo to third-party recipients you shared it with?',
+        options: ['Article 18', 'Article 19', 'Article 21', 'Article 22'],
+        answer: 1,
+        exp: '<strong>Article 19</strong> is the notification obligation ("pass the memo") after rectifying (16), erasing (17), or restricting (18) data.'
+      },
+      {
+        tag: 'Twin Trap • 28 vs 29',
+        q: 'Before handing payroll data to an external SaaS provider, which Article requires putting a written Data Processing Agreement (DPA) in place?',
+        options: ['Article 25', 'Article 26', 'Article 28', 'Article 29'],
+        answer: 2,
+        exp: '<strong>Article 28</strong> is "The Contractor Contract"—it sets the mandatory written DPA requirements with external processors (including sub-processors and security).'
+      },
+      {
+        tag: 'Twin Trap • 33 vs 34',
+        q: 'Your SOC discovers a personal data breach on Tuesday at 10:00 AM. Which Article sets the 72-hour deadline to report it to the ICO?',
+        options: ['Article 30', 'Article 32', 'Article 33', 'Article 35'],
+        answer: 2,
+        exp: '<strong>Article 33</strong> is the 72-hour breach notification clock to the regulator (ICO). Article 34 is notifying affected individuals when there is a high risk.'
+      },
+      {
+        tag: '15–22 Chain',
+        q: 'A bank uses an AI model to automatically reject loan applications with no human review. Which Article specifically addresses this?',
+        options: ['Article 15', 'Article 20', 'Article 21', 'Article 22'],
+        answer: 3,
+        exp: '<strong>Article 22</strong> ("No robot judge") covers automated individual decision-making and profiling that produces legal or similarly significant effects.'
+      },
+      {
+        tag: 'Governance • 24–39',
+        q: 'You complete a DPIA for a new high-risk CCTV project, and it still shows high residual risk you cannot mitigate. Which Article says you must ask the ICO first?',
+        options: ['Article 30', 'Article 32', 'Article 35', 'Article 36'],
+        answer: 3,
+        exp: '<strong>Article 36</strong> is Prior Consultation ("ask the ICO first") when an Article 35 DPIA still leaves unmitigated high risk.'
+      },
+      {
+        tag: 'Governance • 24–39',
+        q: 'Which Article covers the DPO\'s independence and protection from being dismissed or penalised for doing their job?',
+        options: ['Article 37', 'Article 38', 'Article 39', 'Article 29'],
+        answer: 1,
+        exp: 'In the DPO trio: <strong>37</strong> = Appoint them, <strong>38</strong> = Position (protect their role), and <strong>39</strong> = Tasks (what they do).'
+      }
+    ];
+
+    // =========================================================================
+    // Render: All Clusters
+    // =========================================================================
+    const clustersContainer = document.getElementById('clustersContainer');
+    const emptyState = document.getElementById('emptyState');
+    const resultCount = document.getElementById('resultCount');
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+
+    function renderClusters(query = '') {
+      const q = query.trim().toLowerCase();
+      clustersContainer.innerHTML = '';
+      let totalShown = 0;
+
+      CLUSTERS.forEach(cluster => {
+        const filtered = cluster.articles.filter(a => {
+          if (!q) return true;
+          const plainHook = a.hook.replace(/<[^>]+>/g, '').toLowerCase();
+          return (
+            a.num.toLowerCase().includes(q) ||
+            ('art. ' + a.num).includes(q) ||
+            ('article ' + a.num).includes(q) ||
+            a.name.toLowerCase().includes(q) ||
+            plainHook.includes(q)
+          );
+        });
+
+        if (filtered.length === 0) return;
+        totalShown += filtered.length;
+
+        const section = document.createElement('div');
+        section.className = 'cluster';
+
+        const header = document.createElement('div');
+        header.className = 'cluster-header';
+        header.innerHTML = `
+          <h2 class="cluster-title">
+            <span class="cluster-num">${cluster.badge}</span>
+            ${cluster.title}
+          </h2>
+          <span class="cluster-note">${cluster.note}</span>
+        `;
+
+        const grid = document.createElement('div');
+        grid.className = 'article-grid';
+
+        filtered.forEach(art => {
+          const card = document.createElement('article');
+          card.className = 'article-card' + (art.twin ? ' is-twin' : '');
+          card.innerHTML = `
+            <div class="card-top">
+              <span class="art-badge">Art. ${art.num}</span>
+              ${art.twin ? '<span class="twin-tag">Twin Trap</span>' : ''}
+            </div>
+            <h3 class="art-name">${art.name}</h3>
+            <div class="art-hook" title="Hover or click to reveal when blurred">${art.hook}</div>
+            <span class="blur-hint">Hover or tap hook to reveal</span>
+          `;
+
+          const hookEl = card.querySelector('.art-hook');
+          hookEl.addEventListener('click', () => {
+            if (document.body.classList.contains('blur-hooks')) {
+              hookEl.classList.toggle('revealed');
+            }
+          });
+
+          grid.appendChild(card);
+        });
+
+        section.appendChild(header);
+        section.appendChild(grid);
+        clustersContainer.appendChild(section);
+      });
+
+      const totalArticles = CLUSTERS.reduce((acc, c) => acc + c.articles.length, 0);
+      if (q) {
+        resultCount.textContent = `Showing ${totalShown} of ${totalArticles} articles for "${query.trim()}"`;
+      } else {
+        resultCount.textContent = `Showing all ${totalArticles} high-yield articles`;
+      }
+
+      emptyState.classList.toggle('visible', totalShown === 0);
+    }
+
+    // =========================================================================
+    // Render: Twin Traps
+    // =========================================================================
+    function renderTwinTraps() {
+      const container = document.getElementById('trapsContainer');
+      container.innerHTML = TWIN_TRAPS.map(trap => `
+        <article class="trap-card">
+          <div class="trap-head">
+            <h3 class="trap-title">${trap.title}</h3>
+            <span class="trap-vs">${trap.pair}</span>
+          </div>
+          <div class="trap-compare">
+            <div class="trap-side">
+              <span class="num">${trap.leftNum}</span>
+              <p>${trap.leftText}</p>
+            </div>
+            <div class="trap-side">
+              <span class="num">${trap.rightNum}</span>
+              <p>${trap.rightText}</p>
+            </div>
+          </div>
+          <div class="trap-takeaway"><strong>Quick rule:</strong> ${trap.takeaway}</div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // Quiz Engine
+    // =========================================================================
+    let activeDeck = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = 0;
+    let missedQuestions = [];
+    let isRetryMode = false;
+
+    const quizCard = document.getElementById('quizCard');
+    const quizProgressLabel = document.getElementById('quizProgressLabel');
+    const quizModeLabel = document.getElementById('quizModeLabel');
+    const quizProgressFill = document.getElementById('quizProgressFill');
+    const quizScore = document.getElementById('quizScore');
+
+    function startQuiz(deck, retryMode = false) {
+      activeDeck = deck.slice();
+      currentIndex = 0;
+      score = 0;
+      answered = 0;
+      missedQuestions = [];
+      isRetryMode = retryMode;
+      quizModeLabel.textContent = retryMode ? 'Retry Missed' : 'Full Deck';
+      updateQuizHeader();
+      renderQuestion();
+    }
+
+    function updateQuizHeader() {
+      const total = activeDeck.length;
+      const shownNum = Math.min(currentIndex + 1, total);
+      quizProgressLabel.textContent = total > 0
+        ? `Question ${shownNum} of ${total}`
+        : 'Complete';
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 100;
+      quizProgressFill.style.width = `${pct}%`;
+      quizScore.textContent = `Score: ${score} / ${answered}`;
+    }
+
+    function renderQuestion() {
+      if (currentIndex >= activeDeck.length) {
+        renderQuizSummary();
+        return;
+      }
+
+      const item = activeDeck[currentIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      quizCard.innerHTML = `
+        <span class="quiz-tag">${item.tag}</span>
+        <h2 class="quiz-question">${item.q}</h2>
+        <div class="options-list">
+          ${item.options.map((opt, idx) => `
+            <button type="button" class="option-btn" data-idx="${idx}">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button type="button" id="nextBtn" class="btn-primary" disabled>
+            ${currentIndex === activeDeck.length - 1 ? 'See Results' : 'Next Question'}
+          </button>
+        </div>
+      `;
+
+      const buttons = quizCard.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('nextBtn');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.idx);
+          const isCorrect = chosen === item.answer;
+
+          buttons.forEach(b => {
+            b.disabled = true;
+            const i = Number(b.dataset.idx);
+            if (i === item.answer) b.classList.add('correct');
+            else if (i === chosen && !isCorrect) b.classList.add('wrong');
+          });
+
+          answered++;
+          if (isCorrect) {
+            score++;
+            feedback.className = 'quiz-feedback visible is-correct';
+            feedback.innerHTML = `<strong>Spot on.</strong> ${item.exp}`;
+          } else {
+            missedQuestions.push(item);
+            feedback.className = 'quiz-feedback visible is-wrong';
+            feedback.innerHTML = `<strong>Not quite.</strong> ${item.exp}`;
+          }
+
+          updateQuizHeader();
+          nextBtn.disabled = false;
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentIndex++;
+        updateQuizHeader();
+        renderQuestion();
+      });
+    }
+
+    function renderQuizSummary() {
+      const total = activeDeck.length;
+      const pct = Math.round((score / total) * 100);
+      let msg = 'Solid run — drill the twin traps once more to lock them in.';
+      if (pct === 100) msg = 'Clean sweep! You handled every article & twin trap.';
+      else if (pct >= 80) msg = 'Strong pass territory. Just polish the ones that slipped through.';
+      else if (pct < 50) msg = 'Good warm-up. Hit "Retry Missed" or toggle Blur Hooks on the clusters tab.';
+
+      quizCard.innerHTML = `
+        <div class="quiz-summary">
+          <span class="quiz-tag">Round Complete</span>
+          <div class="summary-score">${score} / ${total} (${pct}%)</div>
+          <p style="color: var(--muted); max-width: 460px; margin: 0 auto;">${msg}</p>
+          <div class="summary-actions">
+            ${missedQuestions.length > 0
+              ? `<button type="button" id="retryMissedBtn" class="btn-primary">Retry Missed (${missedQuestions.length})</button>`
+              : ''}
+            <button type="button" id="restartQuizBtn" class="btn-ghost">Restart Full 12-Question Quiz</button>
+          </div>
+        </div>
+      `;
+
+      const retryBtn = document.getElementById('retryMissedBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => startQuiz(missedQuestions, true));
+      }
+      document.getElementById('restartQuizBtn').addEventListener('click', () => startQuiz(QUIZ_QUESTIONS, false));
+    }
+
+    // =========================================================================
+    // Tabs, Search, Blur Toggle & Print
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const views = {
+      clusters: document.getElementById('view-clusters'),
+      traps: document.getElementById('view-traps'),
+      quiz: document.getElementById('view-quiz')
+    };
+    const searchTools = document.getElementById('searchTools');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        Object.entries(views).forEach(([key, el]) => {
+          el.classList.toggle('active', key === target);
+        });
+
+        // Keep search & blur toggle prominent when viewing clusters
+        searchTools.style.display = target === 'clusters' ? 'flex' : 'none';
+      });
+    });
+
+    searchInput.addEventListener('input', () => {
+      const val = searchInput.value;
+      searchClear.classList.toggle('visible', val.length > 0);
+      renderClusters(val);
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      renderClusters('');
+      searchInput.focus();
+    });
+
+    const blurToggle = document.getElementById('blurToggle');
+    blurToggle.addEventListener('click', () => {
+      const active = document.body.classList.toggle('blur-hooks');
+      blurToggle.classList.toggle('active', active);
+      blurToggle.setAttribute('aria-pressed', String(active));
+      if (!active) {
+        document.querySelectorAll('.art-hook.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // =========================================================================
+    // Initialize App
+    // =========================================================================
+    renderClusters('');
+    renderTwinTraps();
+    startQuiz(QUIZ_QUESTIONS, false);
+  </script>
+</body>
+</html>
