@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK GDPR — Complete 99 Articles &amp; Bracketed Clauses (BCS Exam Edition)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-header: #0d1527;
+      --card: #111a2e;
+      --subcard: #16223b;
+      --border: #1e2d4a;
+      --border-strong: #2c416b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.12);
+      --sky-bd: rgba(56, 189, 248, 0.35);
+      --emerald: #10b981;
+      --emerald-l: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-bd: rgba(16, 185, 129, 0.42);
+      --amber: #f59e0b;
+      --amber-l: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.10);
+      --amber-bd: rgba(245, 158, 11, 0.38);
+      --rose: #f43f5e;
+      --rose-l: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.11);
+      --rose-bd: rgba(244, 63, 94, 0.38);
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.52;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sky); }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
+    /* STICKY HEADER */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 21, 39, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 960px) {
+      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-bd);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 5px;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+    h1 {
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .subtitle { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 8px 13px;
+      min-width: 235px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .progress-top strong { color: #f8fafc; font-weight: 800; }
+    .progress-pct { color: var(--emerald-l); font-weight: 700; }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--emerald));
+      transition: width 0.25s ease;
+    }
+    .btn {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--sky); color: var(--sky); }
+    .btn-danger:hover { border-color: var(--rose); color: var(--rose-l); }
+
+    /* QUICK JUMP FAVOURITES */
+    .fav-strip {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+    }
+    .fav-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+    .fav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fav-chip {
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-bd);
+      color: var(--sky);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .fav-chip:hover {
+      background: var(--sky);
+      color: var(--bg);
+      transform: translateY(-1px);
+    }
+
+    /* CONTROLS */
+    .controls {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 32px 9px 36px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--sky); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+    .search-input::placeholder { color: var(--dim); }
+    .clear-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+      font-size: 14px;
+    }
+    .clear-btn.visible { display: inline-block; }
+
+    .part-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .part-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .part-btn.active {
+      background: var(--subcard);
+      color: var(--sky);
+      box-shadow: inset 0 0 0 1px var(--sky-bd);
+    }
+
+    .showing-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--sky); color: var(--text); }
+    .pill.active { background: var(--sky); border-color: var(--sky); color: var(--bg); }
+    .pill.amber { border-color: var(--amber-bd); color: var(--amber-l); background: var(--amber-bg); }
+    .pill.amber.active { background: var(--amber); color: var(--bg); }
+    .pill.rose { border-color: var(--rose-bd); color: var(--rose-l); background: var(--rose-bg); }
+    .pill.rose.active { background: var(--rose); color: var(--bg); }
+    .pill-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; }
+
+    /* MAIN CONTENT */
+    main { flex: 1; padding: 18px 0 48px; }
+    .chapters-stack { display: flex; flex-direction: column; gap: 30px; }
+
+    .chapter-head {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky);
+      border-radius: var(--r-md);
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (min-width: 640px) {
+      .chapter-head { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .chapter-head h2 { font-size: 1.08rem; font-weight: 800; color: #f8fafc; }
+    .chapter-head p { font-size: 0.81rem; color: var(--muted); }
+    .ch-range {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-bd);
+      border-radius: 999px;
+      padding: 2px 10px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ARTICLE CARD */
+    .art-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .art-card:hover { border-color: var(--border-strong); }
+    .art-card.is-studied {
+      border-color: var(--emerald-bd);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05), var(--card));
+    }
+    .art-card.is-omitted {
+      background: #0e1526;
+      border-color: rgba(244, 63, 94, 0.28);
+    }
+    .art-card.flash { animation: pulseFlash 1.2s ease; }
+    @keyframes pulseFlash {
+      0% { box-shadow: 0 0 0 3px var(--sky); }
+      100% { box-shadow: none; }
+    }
+
+    .art-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .art-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: var(--r-sm);
+      padding: 2px 8px;
+      line-height: 1.3;
+    }
+    .badge-num { background: var(--sky-bg); color: var(--sky); border: 1px solid var(--sky-bd); }
+    .badge-hy { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
+    .badge-duaa { background: var(--amber-bg); color: var(--amber-l); border: 1px solid var(--amber-bd); }
+    .badge-omit { background: var(--rose-bg); color: var(--rose-l); border: 1px solid var(--rose-bd); }
+
+    .art-actions { display: flex; align-items: center; gap: 6px; }
+    .study-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .study-btn:hover { border-color: var(--emerald-bd); color: var(--emerald-l); }
+    .study-btn.studied { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald-l); }
+
+    .expand-btn {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      color: var(--sky);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .expand-btn:hover { border-color: var(--sky); }
+
+    .art-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+    .art-summary {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 5px;
+    }
+
+    .duaa-callout {
+      margin-top: 10px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-radius: var(--r-sm);
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      color: #fde68a;
+    }
+    .duaa-callout strong { color: var(--amber-l); }
+
+    /* NESTED BRACKETED CLAUSES */
+    .clauses-wrap {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .clauses-wrap.two-col { grid-template-columns: repeat(2, 1fr); }
+    }
+    .clauses-wrap.collapsed { display: none; }
+
+    .clause-card {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .clause-card.hit {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 1px var(--sky);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .clause-ref {
+      display: inline-block;
+      width: fit-content;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-bd);
+      border-radius: 4px;
+      padding: 1px 7px;
+    }
+    .clause-text { font-size: 0.855rem; color: var(--text); }
+    .clause-ex {
+      font-size: 0.81rem;
+      color: #cbd5e1;
+      background: rgba(11, 17, 32, 0.55);
+      border-left: 2px solid var(--emerald);
+      padding: 5px 8px;
+      border-radius: 0 4px 4px 0;
+    }
+    .clause-ex strong { color: var(--emerald-l); }
+
+    /* EMPTY STATE */
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 44px 20px;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state h3 { color: #f8fafc; margin-bottom: 6px; }
+    .empty-state p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.visible { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+    }
+    .modal-box h3 { color: #f8fafc; margin-bottom: 8px; }
+    .modal-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .danger-solid {
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-header);
+      padding: 16px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; justify-content: space-between; }
+    }
+
+    .back-top {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 35;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--sky-bd);
+      background: var(--sky);
+      color: var(--bg);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .back-top.visible { display: flex; align-items: center; justify-content: center; }
+
+    /* PRINT STYLES */
+    @media print {
+      body { background: #fff !important; color: #0f172a !important; }
+      .top-header { position: static !important; background: #fff !important; border-bottom: 2px solid #0f172a !important; }
+      .fav-strip, .controls, .art-actions, .back-top, footer, .progress-track { display: none !important; }
+      .clauses-wrap.collapsed { display: grid !important; }
+      .art-card, .clause-card, .chapter-head, .duaa-callout {
+        background: #fff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h1, h2, .art-title, .clause-text, .clause-ex, .art-summary, .duaa-callout { color: #0f172a !important; }
+      .badge, .clause-ref, .ch-range { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container">
+      <div class="header-inner">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>BCS Practitioner v9.9 • Includes DUAA 2025</div>
+          <h1>UK GDPR — Complete 99 Articles &amp; Bracketed Clauses (BCS Exam Edition)</h1>
+          <p class="subtitle">All 99 articles across 11 chapters with exact bracketed paragraphs, plain-English explanations &amp; UK examples</p>
+        </div>
+
+        <div class="header-right">
+          <div class="progress-box">
+            <div class="progress-top">
+              <strong id="progress-text">0 / 99 Studied</strong>
+              <span id="progress-pct" class="progress-pct">0%</span>
+            </div>
+            <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          </div>
+          <button id="expand-all-btn" type="button" class="btn">Expand All</button>
+          <button id="collapse-all-btn" type="button" class="btn">Collapse All</button>
+          <button id="reset-progress-btn" type="button" class="btn btn-danger">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Quick-Jump BCS Exam Favourite Clauses -->
+    <section class="fav-strip" aria-label="BCS Exam Favourite Clauses">
+      <div class="fav-label">⚡ BCS Exam Favourite Clauses — Click to Jump &amp; Highlight</div>
+      <div class="fav-pills">
+        <button type="button" class="fav-chip" data-jump="5" data-ref="5(1)(d)">5(1)(d)</button>
+        <button type="button" class="fav-chip" data-jump="6" data-ref="6(1)(f)">6(1)(f)</button>
+        <button type="button" class="fav-chip" data-jump="6" data-ref="6(1)(ea)">6(1)(ea)</button>
+        <button type="button" class="fav-chip" data-jump="9" data-ref="9(2)">9(2)</button>
+        <button type="button" class="fav-chip" data-jump="12" data-ref="12(3)">12(3)</button>
+        <button type="button" class="fav-chip" data-jump="15" data-ref="15(1)">15(1)</button>
+        <button type="button" class="fav-chip" data-jump="16" data-ref="16">16</button>
+        <button type="button" class="fav-chip" data-jump="17" data-ref="17(1)">17(1)</button>
+        <button type="button" class="fav-chip" data-jump="28" data-ref="28(3)">28(3)</button>
+        <button type="button" class="fav-chip" data-jump="33" data-ref="33(1)">33(1)</button>
+        <button type="button" class="fav-chip" data-jump="35" data-ref="35(3)">35(3)</button>
+        <button type="button" class="fav-chip" data-jump="37" data-ref="37(1)">37(1)</button>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="Search and Filters">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+          </svg>
+          <input id="search-input" type="text" class="search-input" placeholder="Search article, bracketed citation (e.g. '5(1)(d)', '12(3)', '6(1)(f)'), title, or example..." />
+          <button id="clear-search-btn" type="button" class="clear-btn" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="part-toggle">
+          <button type="button" class="part-btn active" data-part="all">All 99</button>
+          <button type="button" class="part-btn" data-part="1">Part 1 (1–50)</button>
+          <button type="button" class="part-btn" data-part="2">Part 2 (51–99)</button>
+        </div>
+
+        <span id="showing-count" class="showing-count">Showing 99 of 99</span>
+        <button type="button" class="btn" onclick="window.print()">Print</button>
+      </div>
+
+      <div class="pills-row" id="filter-pills">
+        <button type="button" class="pill active" data-status="all">All</button>
+        <button type="button" class="pill" data-status="hy">High-Yield BCS</button>
+        <button type="button" class="pill amber" data-status="duaa">DUAA 2025 Updated</button>
+        <button type="button" class="pill rose" data-status="omitted">Omitted</button>
+        <button type="button" class="pill" data-status="unstudied">Unstudied</button>
+        <span class="pill-sep"></span>
+        <button type="button" class="pill active" data-ch="all">All Ch.</button>
+        <button type="button" class="pill" data-ch="I">I</button>
+        <button type="button" class="pill" data-ch="II">II</button>
+        <button type="button" class="pill" data-ch="III">III</button>
+        <button type="button" class="pill" data-ch="IV">IV</button>
+        <button type="button" class="pill" data-ch="V">V</button>
+        <button type="button" class="pill" data-ch="VI">VI</button>
+        <button type="button" class="pill" data-ch="VII">VII</button>
+        <button type="button" class="pill" data-ch="VIII">VIII</button>
+        <button type="button" class="pill" data-ch="IX">IX</button>
+        <button type="button" class="pill" data-ch="X">X</button>
+        <button type="button" class="pill" data-ch="XI">XI</button>
+      </div>
+    </section>
+  </div>
+
+  <main class="container">
+    <div id="empty-state" class="empty-state">
+      <h3>No matching articles or bracketed clauses</h3>
+      <p>Try clearing your search or resetting your chapter/status filters.</p>
+      <button id="reset-filters-btn" type="button" class="btn">Reset Filters</button>
+    </div>
+    <div id="articles-container" class="chapters-stack"></div>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Reset Study Progress?</h3>
+      <p>This will clear all studied checkboxes saved in your browser for this guide.</p>
+      <div class="modal-actions">
+        <button id="cancel-reset-btn" type="button" class="btn">Cancel</button>
+        <button id="confirm-reset-btn" type="button" class="danger-solid">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>UK GDPR — Complete 99 Articles &amp; Bracketed Clauses (BCS Exam Edition) • Amended by DPA 2018 &amp; DUAA 2025.</div>
+      <div>Self-contained • Progress saves automatically in localStorage.</div>
+    </div>
+  </footer>
+
+  <button id="back-top" type="button" class="back-top" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CHAPTERS = [
+        { id: 'I', title: 'Chapter I: General Provisions', range: 'Articles 1–4', desc: 'Purpose, material & territorial scope, and definitions (incl. DUAA 2025 Art. 4A).' },
+        { id: 'II', title: 'Chapter II: Principles', range: 'Articles 5–11', desc: 'The 7 core principles, 7 lawful bases (incl. Art. 6(1)(ea) RLI), consent, age 13, special category & criminal data.' },
+        { id: 'III', title: 'Chapter III: Rights of the Data Subject', range: 'Articles 12–23', desc: 'Transparency, Art. 12A stop-the-clock, Art. 15 SARs, rectification, erasure, portability, objection, ADM (22A–22D).' },
+        { id: 'IV', title: 'Chapter IV: Controller and Processor', range: 'Articles 24–43', desc: 'Accountability, privacy by design, Art. 28 contracts, RoPA, security, 72h breach reporting, DPIAs, DPOs, codes.' },
+        { id: 'V', title: 'Chapter V: International Transfers', range: 'Articles 44–50', desc: 'Restricted transfers outside the UK, adequacy regulations, IDTA/Addendum, BCRs & DUAA 2025 data protection test.' },
+        { id: 'VI', title: 'Chapter VI: The Commissioner (Information Commission)', range: 'Articles 51–59', desc: 'Independent UK regulator tasks & powers. EU cross-border Arts. 54–56 are omitted.' },
+        { id: 'VII', title: 'Chapter VII: Cooperation and Consistency', range: 'Articles 60–76', desc: 'ALL omitted in UK GDPR (EU One-Stop-Shop & European Data Protection Board).' },
+        { id: 'VIII', title: 'Chapter VIII: Remedies, Liability and Penalties', range: 'Articles 77–84', desc: 'Complaints, tribunals, compensation, and £8.7m / £17.5m administrative fines.' },
+        { id: 'IX', title: 'Chapter IX: Specific Processing Situations', range: 'Articles 85–91', desc: 'Journalism, official documents/FOI, and research/archiving safeguards.' },
+        { id: 'X', title: 'Chapter X: Delegated & Implementing Acts', range: 'Articles 92–93', desc: 'ALL omitted in UK GDPR (EU Commission procedural rules).' },
+        { id: 'XI', title: 'Chapter XI: Final Provisions', range: 'Articles 94–99', desc: 'Repeal of 1995 Directive, PECR relationship, legacy treaties, entry into force.' }
+      ];
+
+      // Helper to keep data compact yet 100% structured
+      const C = (ref, text, ex) => ({ ref, text, ex });
+
+      const ARTICLES = [
+        // ==================== CHAPTER I (1-4) ====================
+        {
+          n: 1, ch: 'I', hy: true, t: 'Subject-matter and objectives',
+          s: 'Sets out the overarching goal of UK GDPR: protecting living individuals’ personal data.',
+          clauses: [
+            C('1(1)', 'States the Regulation lays down rules protecting natural persons with regard to personal data processing.', 'Applies to an NHS Trust holding patient records.'),
+            C('1(2)', 'Protects fundamental rights and freedoms of natural persons, in particular their right to data protection.', 'Ensures a Tesco Clubcard user’s purchase history stays protected.')
+          ]
+        },
+        {
+          n: 2, ch: 'I', hy: true, t: 'Material scope',
+          s: 'Defines what types of data processing fall inside or outside UK GDPR.',
+          clauses: [
+            C('2(1)', 'Covers wholly or partly automated processing, AND non-automated processing forming part of a structured filing system.', 'An electronic HR database AND an alphabetised paper personnel cabinet are both covered.'),
+            C('2(2)(a)', 'Excludes processing purely for personal or household activities.', 'Saving friends’ phone numbers on your personal iPhone is outside UK GDPR.'),
+            C('2(2)(b)–(c)', 'Excludes law enforcement (DPA Part 3) and intelligence services (DPA Part 4), which have separate UK regimes.', 'Met Police criminal investigations follow DPA 2018 Part 3, not UK GDPR.')
+          ]
+        },
+        {
+          n: 3, ch: 'I', hy: true, t: 'Territorial scope',
+          s: 'Two-part test: UK establishment OR intentional targeting/monitoring of people physically in the UK.',
+          clauses: [
+            C('3(1)', 'Establishment test: applies to processing in the context of a UK establishment, regardless of where processing happens or where the data subject lives.', 'A London bank processing records of a Czech citizen living in Prague is covered.'),
+            C('3(2)(a)', 'Targeting test: non-UK organisation offering goods or services (paid or free) to people physically in the UK.', 'A US fitness app charging UK users in GBP must comply with UK GDPR.'),
+            C('3(2)(b)', 'Monitoring test: non-UK organisation monitoring behaviour taking place within the UK.', 'An overseas ad-tech firm tracking UK web users via cookies is covered.'),
+            C('3(3)', 'Covers processing by a controller outside the UK where UK law applies via public international law.', 'A British Embassy or Consulate overseas processing consular staff data.')
+          ]
+        },
+        {
+          n: 4, ch: 'I', hy: true, duaa: 'DUAA 2025 inserted Article 4A ("Further provisions about references to processing"), clarifying how processing references align with the reformed UK framework.',
+          t: 'Definitions',
+          s: 'Core legal glossary for every exam question.',
+          clauses: [
+            C('4(1)', 'Personal data: any info relating to an identified or identifiable living natural person (name, ID, IP, location).', 'jane.smith@company.co.uk and a CCTV image of a visitor are personal data.'),
+            C('4(2)', 'Processing: any operation performed on personal data (collection, storage, viewing, alteration, erasure).', 'Even simply reading a staff member’s sickness note on screen is processing.'),
+            C('4(4)', 'Profiling: automated processing evaluating personal aspects (performance, health, preferences, location).', 'Scoring retail shoppers for discount vouchers based on basket habits.'),
+            C('4(5)', 'Pseudonymisation: processing so data can’t be attributed to a person without extra kept-separate info. STILL personal data!', 'Replacing patient names with "ID-8821" while keeping the lookup table.'),
+            C('4(7)', 'Controller: decides the purposes (why) and means (how) of processing.', 'An employer choosing to run payroll and selecting the software.'),
+            C('4(8)', 'Processor: processes personal data strictly on behalf of the controller.', 'An outsourced Manchester payroll bureau following client instructions.'),
+            C('4(11)', 'Consent: freely given, specific, informed, unambiguous indication by clear affirmative action.', 'Ticking an unticked marketing opt-in box online.'),
+            C('4(12)', 'Personal data breach: security breach leading to accidental/unlawful destruction, loss, alteration, disclosure, or access.', 'Emailing an Excel payroll sheet to the wrong external recipient.')
+          ]
+        },
+
+        // ==================== CHAPTER II (5-11) ====================
+        {
+          n: 5, ch: 'II', hy: true, t: 'Principles relating to processing of personal data',
+          s: 'The 7 golden principles of UK GDPR — tested constantly in BCS exams.',
+          clauses: [
+            C('5(1)(a)', 'Lawfulness, fairness and transparency: valid legal basis, no unfair surprises, clear privacy notices.', 'Telling job applicants up front how their CV will be assessed.'),
+            C('5(1)(b)', 'Purpose limitation: collect for specified, explicit, legitimate purposes; don’t reuse incompatibly.', 'Not using emergency staff contact numbers for company sales promos.'),
+            C('5(1)(c)', 'Data minimisation: adequate, relevant and limited to what is necessary.', 'A gym not demanding your passport number just to book a fitness class.'),
+            C('5(1)(d)', 'Accuracy: accurate and kept up to date; erase or rectify inaccurate data without delay.', 'Fixing an employee’s old home address after they notify HR.'),
+            C('5(1)(e)', 'Storage limitation: keep identifiable data no longer than necessary.', 'Deleting unsuccessful applicants’ CVs after 6 months.'),
+            C('5(1)(f)', 'Integrity & confidentiality (security): protect against unauthorised/unlawful processing, loss, or damage.', 'Encrypting laptops and enforcing MFA on CCTV systems.'),
+            C('5(2)', 'Accountability: controller is responsible for—and MUST be able to demonstrate—compliance with 5(1).', 'Keeping written RoPAs, DPIAs, policies, and staff training logs.')
+          ]
+        },
+        {
+          n: 6, ch: 'II', hy: true, duaa: 'DUAA 2025 inserted Art. 6(1)(ea) — Recognised Legitimate Interests (Annex 1), removing the balancing test for specified public-interest purposes (crime, safeguarding, emergencies, national security, democratic engagement).',
+          t: 'Lawfulness of processing',
+          s: 'You MUST have at least one lawful basis before processing personal data.',
+          clauses: [
+            C('6(1)(a)', 'Consent: clear, freely given opt-in for specific purposes.', 'Subscribing to a retail email newsletter.'),
+            C('6(1)(b)', 'Contract: necessary to perform a contract or take pre-contract steps.', 'Using a customer’s address to deliver a Tesco online order.'),
+            C('6(1)(c)', 'Legal obligation: necessary to comply with UK statutory/common law.', 'Employers sending PAYE tax records to HMRC.'),
+            C('6(1)(d)', 'Vital interests: life-or-death emergencies where the person cannot consent.', 'An A&E doctor checking an unconscious patient’s allergy record.'),
+            C('6(1)(e)', 'Public task: official authority or task in the public interest.', 'A local council collecting Council Tax.'),
+            C('6(1)(ea)', 'Recognised Legitimate Interests (RLI) [DUAA 2025]: Annex 1 purposes. NO balancing test required!', 'A UK bank sharing fraud indicators with police to prevent crime.'),
+            C('6(1)(f)', 'Legitimate interests: controller/third-party interests NOT overridden by individual rights. Requires a 3-part LIA!', 'Running proportionate CCTV in an office lobby to deter theft.'),
+            C('6(4)', 'Compatibility test: factors to assess whether a new purpose is compatible with the original purpose.', 'Repurposing customer order logs for internal anonymised sales stats.')
+          ]
+        },
+        {
+          n: 7, ch: 'II', hy: true, t: 'Conditions for consent',
+          s: 'Strict rules when relying on Article 6(1)(a) consent.',
+          clauses: [
+            C('7(1)', 'Demonstrability: controller must be able to prove the data subject consented.', 'Storing timestamped opt-in logs in a CRM.'),
+            C('7(2)', 'Unbundling & clarity: consent requests in contracts must be clearly distinguishable and in plain language.', 'Separating marketing consent from general T&Cs.'),
+            C('7(3)', 'Withdrawal: right to withdraw at any time; must be as easy to withdraw as to give.', 'A one-click "Unsubscribe" link in every marketing email.'),
+            C('7(4)', 'Freely given: avoid forcing consent for non-essential processing as a condition of service.', 'Not blocking checkout unless the buyer agrees to marketing.')
+          ]
+        },
+        {
+          n: 8, ch: 'II', hy: true, t: 'Conditions applicable to child’s consent (ISS)',
+          s: 'Digital age of consent in the UK (set by DPA 2018 s.9).',
+          clauses: [
+            C('8(1)', 'In the UK, age of digital consent for Information Society Services (online apps/games) is 13. Below 13 requires parental authorisation.', 'A 12-year-old needs parental consent for optional app marketing; a 14-year-old can consent themselves.'),
+            C('8(2)', 'Controller must make reasonable efforts to verify parental responsibility using available technology.', 'Sending a confirmation link to a parent’s email address.')
+          ]
+        },
+        {
+          n: 9, ch: 'II', hy: true, t: 'Processing of special categories of personal data',
+          s: 'Prohibited by default unless BOTH Art. 6 AND an Art. 9(2) condition apply (plus DPA Sch. 1 where required).',
+          clauses: [
+            C('9(1)', 'Lists special category data: race, ethnic origin, political opinions, religion, trade union, genetic, biometric (for ID), health, sex life, sexual orientation.', 'A GP recording diabetes status or a gym using fingerprint entry.'),
+            C('9(2)(a)', 'Explicit consent: unmistakable, express confirmation.', 'Opting in to share dietary/allergy info for a corporate event.'),
+            C('9(2)(b)', 'Employment, social security & social protection law (paired with DPA Sch. 1).', 'HR logging statutory sick pay (SSP) medical fit notes.'),
+            C('9(2)(c)', 'Vital interests where the data subject is physically/legally incapable of consenting.', 'Paramedics accessing blood type after a road crash.'),
+            C('9(2)(f)', 'Establishment, exercise or defence of legal claims.', 'Defending an unfair dismissal claim at an Employment Tribunal.'),
+            C('9(2)(g)', 'Substantial public interest (requires DPA 2018 Sch. 1 Part 2 condition + APD).', 'A school sharing safeguarding records to protect a child.'),
+            C('9(2)(h)', 'Health & social care: medical diagnosis, treatment, or management of healthcare systems.', 'NHS Trusts sharing patient notes between GP and hospital.'),
+            C('9(2)(i)–(j)', 'Public interest in public health (i) and archiving/research/statistics with safeguards (j).', 'University epidemiological study using pseudonymised NHS data.')
+          ]
+        },
+        {
+          n: 10, ch: 'II', hy: true, t: 'Personal data relating to criminal convictions and offences',
+          s: 'Extra protection for criminal records, offences, and security measures.',
+          clauses: [
+            C('10', 'Allowed ONLY under official authority OR when authorised by UK law (DPA 2018 s.10 & Sch. 1) with appropriate safeguards.', 'A UK primary school running enhanced DBS checks on new teachers.')
+          ]
+        },
+        {
+          n: 11, ch: 'II', hy: false, t: 'Processing which does not require identification',
+          s: 'No obligation to collect extra data just to identify someone if the purpose no longer needs it.',
+          clauses: [
+            C('11(1)', 'Controller is not obliged to acquire/process extra information solely to identify a data subject.', 'A research archive holding de-identified survey responses.'),
+            C('11(2)', 'If controller shows it cannot identify the person, Arts. 15–20 do not apply unless the person provides extra info enabling ID.', 'A shopper asking for CCTV from 2 weeks ago must give time/clothing description.')
+          ]
+        },
+
+        // ==================== CHAPTER III (12-23) ====================
+        {
+          n: 12, ch: 'III', hy: true, duaa: 'DUAA 2025 inserted Art. 12A ("stop the clock"), formally pausing the 1-month deadline while waiting for ID verification or clarification.',
+          t: 'Transparent information, communication & modalities',
+          s: 'Master rules for ALL privacy notices and data subject rights requests.',
+          clauses: [
+            C('12(1)', 'Information must be concise, transparent, intelligible, easily accessible, and in clear/plain language (especially for children).', 'Writing a school app privacy notice in simple, friendly English.'),
+            C('12(2)', 'Controller must facilitate the exercise of data subject rights.', 'Giving staff a clear privacy email rather than bouncing them across HR portals.'),
+            C('12(3)', 'Deadline: without undue delay and within 1 calendar month. Extendable by up to 2 further months for complex/numerous requests (notify within month 1).', 'Answering a standard SAR within 30 days; notifying within month 1 if extra 2 months needed.'),
+            C('12(4)', 'If refusing a request, explain why within 1 month and mention rights to complain to the ICO / seek judicial remedy.', 'Sending a polite refusal letter citing a legal exemption and ICO contact details.'),
+            C('12(5)', 'Requests are FREE, unless manifestly unfounded or excessive (may charge a reasonable fee or refuse).', 'Charging admin costs for repetitive, vexatious SARs.'),
+            C('12(6)', 'If reasonable doubts exist about requester identity, controller may ask for extra info to confirm ID.', 'Asking a SAR requester for proof of identity before emailing medical records.')
+          ]
+        },
+        {
+          n: 13, ch: 'III', hy: true, t: 'Information to be provided (direct collection)',
+          s: 'What MUST go into a privacy notice when collecting data directly from the individual.',
+          clauses: [
+            C('13(1)(a)–(b)', 'Identity & contact details of the controller (and UK Rep / DPO if applicable).', 'Naming the company and DPO email at the top of a privacy notice.'),
+            C('13(1)(c)–(f)', 'Purposes, lawful basis (incl. legitimate interest details), recipients, and any international transfers + safeguards.', 'Explaining you collect address for contract delivery and share it with DPD.'),
+            C('13(2)(a)–(f)', 'Retention period, all individual rights, right to withdraw consent, right to complain to ICO, statutory/contract requirement, and ADM info.', 'Stating "invoices kept 6 years for HMRC" and listing Art. 15–22D rights.')
+          ]
+        },
+        {
+          n: 14, ch: 'III', hy: true, t: 'Information to be provided (indirect collection)',
+          s: 'Same transparency info when data came from a THIRD PARTY (not the individual).',
+          clauses: [
+            C('14(1)–(2)', 'Same core notice details as Art. 13, PLUS categories of personal data and the source of the data.', 'A recruiter telling a candidate their profile came from LinkedIn.'),
+            C('14(3)(a)', 'Deadline: within a reasonable period, and at the latest within 1 month of obtaining the data.', 'Emailing a privacy notice within 30 days of acquiring a lead list.'),
+            C('14(3)(b)–(c)', 'At first communication (if used to contact them) or before first disclosure to another recipient.', 'Including the privacy notice link in the very first outreach email.'),
+            C('14(5)', 'Exceptions: person already has the info, impossible / disproportionate effort, required by law, or professional secrecy.', 'Historical archiving where contacting thousands of people is impossible.')
+          ]
+        },
+        {
+          n: 15, ch: 'III', hy: true, duaa: 'DUAA 2025 codified that controllers only need to perform a "reasonable and proportionate" search when responding to a Subject Access Request (SAR).',
+          t: 'Right of access (SAR)',
+          s: 'Gives individuals the right to confirm processing and obtain a copy of their personal data.',
+          clauses: [
+            C('15(1)', 'Right to confirm whether data is processed, access it, and receive metadata (purposes, categories, recipients, retention, rights, source, transfers).', 'An employee asking HR for copies of their appraisal emails and payroll file.'),
+            C('15(3)', 'Right to receive a free copy of the personal data (usually electronically if requested electronically).', 'Emailing a PDF bundle of patient records from a GP surgery.'),
+            C('15(4)', 'Right to a copy must not adversely affect the rights and freedoms of others.', 'Blurring other visitors’ faces in CCTV footage before releasing the clip.')
+          ]
+        },
+        {
+          n: 16, ch: 'III', hy: true, t: 'Right to rectification',
+          s: 'Right to fix inaccurate or incomplete personal data without undue delay.',
+          clauses: [
+            C('16', 'Data subject can require inaccurate personal data to be corrected and incomplete data completed (e.g. via a supplementary statement).', 'Updating an old home address at Mitie HR or correcting a misspelled surname at a bank.')
+          ]
+        },
+        {
+          n: 17, ch: 'III', hy: true, t: 'Right to erasure ("right to be forgotten")',
+          s: 'Right to delete personal data when specific grounds apply — NOT an absolute right!',
+          clauses: [
+            C('17(1)(a)–(f)', 'Grounds: no longer necessary (a); consent withdrawn (b); valid objection (c); unlawful processing (d); legal obligation (e); child’s ISS data (f).', 'Closing an online retail account and asking for profile deletion.'),
+            C('17(2)', 'Where data was made public, take reasonable steps to inform other controllers to erase links/copies.', 'Asking search engines to delist erased public content.'),
+            C('17(3)', 'Exceptions: freedom of expression (a); legal obligation/public task (b); public health (c); archiving/research (d); legal claims (e).', 'A bank refusing to erase mortgage records required for 6 years by tax/FCA rules.')
+          ]
+        },
+        {
+          n: 18, ch: 'III', hy: true, t: 'Right to restriction of processing',
+          s: 'Temporarily "freezing" data so it can only be stored while a dispute is resolved.',
+          clauses: [
+            C('18(1)(a)–(d)', 'Applies when: accuracy contested (a); unlawful but user prefers restriction over erasure (b); controller no longer needs it but user needs it for legal claim (c); Art. 21 objection pending (d).', 'Freezing a disputed credit note during an insurer’s investigation.'),
+            C('18(2)–(3)', 'Restricted data may only be stored (or used with consent/legal claims/public interest); inform individual before lifting restriction.', 'Notifying the customer before removing the flag on their account.')
+          ]
+        },
+        {
+          n: 19, ch: 'III', hy: false, t: 'Notification obligation (rectification, erasure, restriction)',
+          s: 'Knock-on update duty to tell downstream recipients.',
+          clauses: [
+            C('19', 'Must notify every third-party recipient to whom data was disclosed of any Art. 16, 17(1), or 18 change—unless impossible or disproportionate.', 'After updating a home address, HR informs its outsourced payroll bureau and pension admin.')
+          ]
+        },
+        {
+          n: 20, ch: 'III', hy: true, t: 'Right to data portability',
+          s: 'Move data in a structured, machine-readable format between providers.',
+          clauses: [
+            C('20(1)', 'Applies ONLY if BOTH: (a) basis is consent OR contract, AND (b) processing is carried out by automated means.', 'Exporting a CSV of your music playlists or energy-meter usage.'),
+            C('20(2)', 'Right to have data transmitted directly from one controller to another where technically feasible.', 'Switching bank/utility history directly to a new UK provider.')
+          ]
+        },
+        {
+          n: 21, ch: 'III', hy: true, t: 'Right to object',
+          s: 'Two routes: qualified objection for public task/legitimate interests, ABSOLUTE for direct marketing.',
+          clauses: [
+            C('21(1)', 'Object to Art. 6(1)(e) public task or 6(1)(f) legitimate interests; controller must stop unless demonstrating compelling legitimate grounds.', 'Objecting to an employer’s non-essential intranet staff photo gallery.'),
+            C('21(2)–(3)', 'Direct marketing: ABSOLUTE right to object at any time—controller MUST stop processing immediately (free of charge).', 'Clicking opt-out stops a retailer’s legitimate-interest postal/email marketing permanently.')
+          ]
+        },
+        {
+          n: 22, ch: 'III', hy: true, duaa: 'DUAA 2025 replaced strict Art. 22 with flexible Art. 22A–22D (effective 5 Feb 2026): non-special-category solely automated decisions are allowed with safeguards (transparency, contest, human review). Special category ADM stays tightly restricted.',
+          t: 'Automated individual decision-making, including profiling',
+          s: 'Protections around solely automated decisions with legal or similarly significant effects.',
+          clauses: [
+            C('22A–22C', 'Permits non-special-category solely automated decisions if safeguards apply: inform the individual, allow representations, enable contesting, and provide meaningful human intervention.', 'An applicant auto-declined for a UK loan can demand a human underwriter review.'),
+            C('22D', 'Strict restrictions remain for solely automated decisions using Art. 9 special category data (explicit consent or substantial public interest required).', 'Health-data-driven automated insurance rejection requires extra statutory safeguards.')
+          ]
+        },
+        {
+          n: 23, ch: 'III', hy: true, t: 'Restrictions',
+          s: 'Basis for UK domestic exemptions in DPA 2018 Schedules 2–4.',
+          clauses: [
+            C('23(1)', 'Permits UK law to restrict Arts. 12–22 and Art. 5 where necessary & proportionate (national security, crime, taxation, legal privilege, rights of others).', 'Police withholding investigation notes from a SAR under DPA Sch. 2 crime exemption.')
+          ]
+        },
+
+        // ==================== CHAPTER IV (24-43) ====================
+        {
+          n: 24, ch: 'IV', hy: true, t: 'Responsibility of the controller',
+          s: 'Risk-based accountability obligations.',
+          clauses: [
+            C('24(1)', 'Implement appropriate technical and organisational measures taking account of nature, scope, context, purposes and risk.', 'Running annual GDPR training and maintaining clear access control policies.'),
+            C('24(2)', 'Includes implementing proportionate data protection policies.', 'Publishing an internal retention and breach response policy.')
+          ]
+        },
+        {
+          n: 25, ch: 'IV', hy: true, t: 'Data protection by design and by default',
+          s: 'Build privacy in from day one — not as an afterthought.',
+          clauses: [
+            C('25(1)', 'By Design: embed safeguards (e.g. pseudonymisation, minimisation) right at the design stage of systems and projects.', 'Designing a new HR app to hash sensitive fields automatically.'),
+            C('25(2)', 'By Default: ensure only personal data necessary for each specific purpose is processed by default (amount, extent, storage, accessibility).', 'Setting new social media accounts to "Private" by default.')
+          ]
+        },
+        {
+          n: 26, ch: 'IV', hy: true, t: 'Joint controllers',
+          s: 'Two or more controllers jointly determining purposes and means.',
+          clauses: [
+            C('26(1)', 'Must transparently determine respective compliance responsibilities in a joint arrangement.', 'An NHS Trust and university signing a joint agreement for a clinical trial.'),
+            C('26(3)', 'Data subjects may exercise their UK GDPR rights against EACH joint controller regardless of internal split.', 'A participant can send their SAR to either the hospital or the university.')
+          ]
+        },
+        {
+          n: 27, ch: 'IV', hy: false, t: 'UK Representatives (overseas controllers/processors)',
+          s: 'Local UK contact point for Art. 3(2) overseas organisations.',
+          clauses: [
+            C('27(1)–(2)', 'Overseas organisations caught by Art. 3(2) with no UK office must appoint a UK Rep (unless occasional, low-risk processing or public authority).', 'A Canadian SaaS vendor hiring a London privacy consultancy as its UK Rep.')
+          ]
+        },
+        {
+          n: 28, ch: 'IV', hy: true, t: 'Processor & Mandatory Contract Clauses',
+          s: 'The big contract checklist tested on almost every BCS exam!',
+          clauses: [
+            C('28(1)', 'Use only processors giving sufficient guarantees of appropriate technical & organisational measures.', 'Checking a cloud vendor’s ISO 27001 / SOC 2 report before hiring.'),
+            C('28(2)', 'Sub-processors require prior specific or general written authorisation.', 'Requiring advance email notice before a vendor adds a new sub-processor.'),
+            C('28(3)(a)–(h)', 'Written contract MUST cover: (a) documented instructions; (b) confidentiality; (c) Art. 32 security; (d) sub-processors; (e) assist with subject rights/SARs; (f) assist with security, breaches & DPIAs; (g) delete/return at end; (h) allow audits & inspections.', 'An Art. 28 DPA with a payroll provider stating files are deleted 30 days after contract end.'),
+            C('28(4)', 'Sub-processor must be bound by the same data protection obligations; original processor stays fully liable.', 'If a backup sub-processor leaks data, the main payroll firm stays liable to the employer.'),
+            C('28(10)', 'If a processor determines its own purposes/means, it becomes a CONTROLLER for that processing.', 'A vendor using client emails for its own marketing becomes a controller (and breaches law).')
+          ]
+        },
+        {
+          n: 29, ch: 'IV', hy: false, t: 'Processing under the authority of controller or processor',
+          s: 'Staff and agents must only act on instructions.',
+          clauses: [
+            C('29', 'Anyone with access to personal data under controller/processor authority must process only on instructions unless required by UK law.', 'A dental receptionist only opens records for patients with booked appointments.')
+          ]
+        },
+        {
+          n: 30, ch: 'IV', hy: true, t: 'Records of processing activities (RoPA)',
+          s: 'Internal inventory proving accountability under Art. 5(2).',
+          clauses: [
+            C('30(1)', 'Controller RoPA: name/contact, purposes, categories of subjects & data, recipients, international transfers, retention limits, and security description.', 'An Excel register covering HR payroll, CCTV, customer CRM, and recruitment.'),
+            C('30(2)', 'Processor RoPA: processor & controller contacts, categories of processing, transfers, and security measures.', 'A cloud firm logging every client category it processes on behalf of UK firms.'),
+            C('30(5)', 'SME exemption (<250 staff) does NOT apply if processing is likely to be risky, is NOT occasional (regular), or involves Art. 9/10 data.', 'A 20-person firm STILL needs a RoPA because monthly payroll is regular.')
+          ]
+        },
+        {
+          n: 31, ch: 'IV', hy: false, t: 'Cooperation with the Commissioner',
+          s: 'Duty to cooperate on request.',
+          clauses: [
+            C('31', 'Controller, processor and UK Rep must cooperate with the Information Commission in performing its tasks.', 'Responding promptly and honestly to an ICO inquiry letter.')
+          ]
+        },
+        {
+          n: 32, ch: 'IV', hy: true, t: 'Security of processing',
+          s: 'Technical and organisational security measures proportionate to risk.',
+          clauses: [
+            C('32(1)(a)–(d)', 'Includes: (a) pseudonymisation & encryption; (b) ongoing confidentiality, integrity, availability & resilience; (c) ability to restore access quickly; (d) regular testing & evaluation.', 'Encrypting CCTV archives, keeping offline backups, and running annual pen tests.'),
+            C('32(2)', 'Assess risks of accidental/unlawful destruction, loss, alteration, disclosure or access.', 'Locking paper HR cabinets and enforcing strong MFA for remote staff.')
+          ]
+        },
+        {
+          n: 33, ch: 'IV', hy: true, t: 'Notification of a personal data breach to the Commissioner',
+          s: 'The famous 72-hour breach reporting clock!',
+          clauses: [
+            C('33(1)', 'Controller notifies the Information Commission without undue delay and within 72 hours of becoming aware—unless unlikely to result in a risk to rights and freedoms.', 'Reporting a lost unencrypted laptop holding 3,000 customer addresses within 72 hours.'),
+            C('33(2)', 'Processor notifies controller without undue delay after becoming aware of a breach.', 'A payroll bureau alerting all client employers immediately after a server breach.'),
+            C('33(3)', 'Report must describe: nature & scale of breach, DPO contact, likely consequences, and mitigation steps taken.', 'Filing the initial report with known facts and updating in phases if needed (33(4)).'),
+            C('33(5)', 'Internal breach log: document ALL breaches (facts, effects, remedial action)—even non-reportable minor ones!', 'Logging a misdirected internal email that was recalled immediately.')
+          ]
+        },
+        {
+          n: 34, ch: 'IV', hy: true, t: 'Communication of a personal data breach to the data subject',
+          s: 'When you must tell affected individuals directly.',
+          clauses: [
+            C('34(1)', 'Notify affected individuals without undue delay when breach is likely to result in a HIGH risk to their rights and freedoms.', 'Emailing bank customers immediately after exposed passwords/sort codes.'),
+            C('34(3)', 'Exemptions: data was encrypted/unintelligible (a); follow-up steps removed high risk (b); disproportionate effort (use public communication instead) (c).', 'If a stolen laptop had full-disk BitLocker encryption, Art. 34 notice is usually unnecessary.')
+          ]
+        },
+        {
+          n: 35, ch: 'IV', hy: true, t: 'Data protection impact assessment (DPIA)',
+          s: 'Mandatory risk assessment BEFORE starting high-risk processing.',
+          clauses: [
+            C('35(1)', 'Required BEFORE processing likely to result in a high risk to individuals (especially using new technologies).', 'Completing a DPIA before deploying a new AI recruitment-screening tool.'),
+            C('35(3)(a)–(c)', 'Specifically mandatory for: (a) systematic/extensive automated profiling; (b) large-scale Art. 9/10 data; (c) systematic monitoring of a publicly accessible area on a large scale.', 'Installing facial-recognition CCTV in a busy London shopping centre.'),
+            C('35(7)', 'Minimum content: description & purposes, necessity & proportionality, risks to individuals, and mitigation measures.', 'Documenting retention limits, signage, and human oversight in the DPIA.')
+          ]
+        },
+        {
+          n: 36, ch: 'IV', hy: true, t: 'Prior consultation',
+          s: 'Escalating unresolved high risk to the regulator.',
+          clauses: [
+            C('36(1)', 'Must consult the Information Commission BEFORE processing if a DPIA shows residual high risk cannot be mitigated.', 'Asking the ICO for review before launching a high-risk council fraud model.')
+          ]
+        },
+        {
+          n: 37, ch: 'IV', hy: true, t: 'Designation of the Data Protection Officer (DPO)',
+          s: 'The 3 mandatory DPO triggers.',
+          clauses: [
+            C('37(1)(a)–(c)', 'Mandatory when: (a) public authority/body (except courts); (b) core activities require regular & systematic monitoring on a large scale; (c) core activities involve large-scale Art. 9/10 data.', 'An NHS Trust (public authority + health data) MUST appoint a DPO.'),
+            C('37(2)–(6)', 'Group DPO allowed (2); based on expert knowledge (5); can be internal staff or external service contract (6).', 'A multi-academy trust sharing one outsourced DPO across 6 schools.')
+          ]
+        },
+        {
+          n: 38, ch: 'IV', hy: true, t: 'Position of the Data Protection Officer',
+          s: 'Guarantees DPO independence and protects against conflicts of interest.',
+          clauses: [
+            C('38(1)–(2)', 'Involved properly and early in all DP issues; provided adequate resources and access.', 'Including the DPO in new IT procurement reviews from the start.'),
+            C('38(3)', 'No instructions on performing tasks; cannot be dismissed/penalised for doing the job; reports directly to highest management level.', 'The DPO reports directly to the Board/CEO.'),
+            C('38(6)', 'Other tasks must NOT create a conflict of interest (CEO, Head of HR/IT/Marketing cannot be DPO).', 'Ensuring the Head of IT isn’t dual-hatted as the company DPO.')
+          ]
+        },
+        {
+          n: 39, ch: 'IV', hy: true, t: 'Tasks of the Data Protection Officer',
+          s: 'Core duties of the DPO (remember: DPO is NOT personally liable!).',
+          clauses: [
+            C('39(1)(a)–(e)', '(a) Inform & advise; (b) monitor compliance & staff training; (c) advise on DPIAs; (d) cooperate with ICO; (e) contact point for ICO & individuals.', 'Reviewing privacy notices, advising on a CCTV DPIA, and running annual awareness.')
+          ]
+        },
+        { n: 40, ch: 'IV', hy: false, t: 'Codes of conduct', s: 'Sector-specific ICO-approved guidance.', clauses: [C('40(1)–(2)', 'Associations may prepare codes of conduct tailored to their sector for ICO approval.', 'A UK market research trade body publishing an anonymisation code.')] },
+        { n: 41, ch: 'IV', hy: false, t: 'Monitoring of approved codes of conduct', s: 'Independent oversight of code compliance.', clauses: [C('41(1)', 'Accredited independent bodies monitor members’ compliance with an approved code.', 'Annual third-party inspections of member clinics.')] },
+        { n: 42, ch: 'IV', hy: false, t: 'Certification', s: 'Voluntary UK GDPR privacy seals.', clauses: [C('42(1)–(3)', 'Establishes voluntary certification mechanisms and seals to demonstrate compliance (valid up to 3 years).', 'A UK cloud backup vendor displaying an approved privacy seal.')] },
+        { n: 43, ch: 'IV', hy: false, t: 'Certification bodies', s: 'Accreditation of certifiers (e.g. UKAS).', clauses: [C('43(1)', 'Certification bodies must be accredited by UKAS or the regulator to issue seals.', 'UKAS accrediting an independent audit firm to certify software vendors.')] },
+
+        // ==================== CHAPTER V (44-50) ====================
+        {
+          n: 44, ch: 'V', hy: true, duaa: 'DUAA 2025 modernises Chapter V with a new "data protection test" (standards not materially lower than the UK).',
+          t: 'General principle for transfers',
+          s: 'No restricted transfer outside the UK unless Chapter V rules are met.',
+          clauses: [
+            C('44', 'Any transfer of personal data outside the UK must satisfy Chapter V so UK protection standards are not undermined.', 'Checking server locations before storing UK HR files on a non-UK cloud.')
+          ]
+        },
+        {
+          n: 45, ch: 'V', hy: true, duaa: 'DUAA 2025 updated adequacy assessments (Arts. 45A–45C) to the "not materially lower" data protection test. EU–UK adequacy was renewed on 19 Dec 2025 until 27 Dec 2031.',
+          t: 'Transfers on the basis of adequacy regulations',
+          s: 'Simplest route: free data flows to adequate countries.',
+          clauses: [
+            C('45(1)', 'Transfers may proceed without specific authorisation where UK adequacy regulations cover the destination (e.g. EEA, Japan, UK–US Data Bridge).', 'A London agency sending analytics data to a partner in Dublin, Ireland.')
+          ]
+        },
+        {
+          n: 46, ch: 'V', hy: true, duaa: 'DUAA 2025 clarifies the data protection test when controllers evaluate transfer safeguards.',
+          t: 'Transfers subject to appropriate safeguards',
+          s: 'Contracts/clauses when no adequacy regulation exists.',
+          clauses: [
+            C('46(1)–(2)', 'Permits restricted transfers using appropriate safeguards: UK IDTA, UK Addendum to EU SCCs, or Binding Corporate Rules (BCRs), backed by enforceable rights.', 'Signing the UK IDTA before routing support tickets to a helpdesk in India.')
+          ]
+        },
+        {
+          n: 47, ch: 'V', hy: false, t: 'Binding corporate rules (BCRs)',
+          s: 'Internal global privacy rules for multinational groups.',
+          clauses: [
+            C('47(1)', 'ICO-approved BCRs allow intra-group worldwide transfers among entities of the same corporate group.', 'A Canary Wharf bank transferring staff data to offices in Singapore and Brazil.')
+          ]
+        },
+        {
+          n: 48, ch: 'V', hy: false, t: 'Transfers not authorised by law',
+          s: 'Limits foreign court/authority demands.',
+          clauses: [
+            C('48', 'Foreign court orders requiring UK data disclosure are recognised only if based on an international agreement (e.g. MLAT).', 'Refusing an informal overseas subpoena until routed via UK legal channels.')
+          ]
+        },
+        {
+          n: 49, ch: 'V', hy: true, t: 'Derogations for specific situations',
+          s: 'Narrow one-off exceptions when neither adequacy nor safeguards exist.',
+          clauses: [
+            C('49(1)(a)–(g)', 'Explicit consent (a); necessary for contract with data subject (b) or in their interest (c); public interest (d); legal claims (e); vital interests (f); public register (g).', 'Sending a UK holidaymaker’s passport details to a remote resort abroad to fulfil their booking.')
+          ]
+        },
+        {
+          n: 50, ch: 'V', hy: false, t: 'International cooperation',
+          s: 'Regulator-to-regulator cooperation.',
+          clauses: [
+            C('50', 'Encourages mutual assistance and enforcement cooperation with overseas privacy regulators.', 'The ICO coordinating with Australian and Canadian regulators on global scraping.')
+          ]
+        },
+
+        // ==================== CHAPTER VI (51-59) ====================
+        {
+          n: 51, ch: 'VI', hy: true, duaa: 'From 30 September 2026 (DUAA 2025), the Information Commissioner became the corporate Information Commission (Board: Chair, CEO, Non-Execs).',
+          t: 'Supervisory authority (the Commissioner)',
+          s: 'Designates the UK’s independent data protection regulator.',
+          clauses: [
+            C('51(1)', 'Designates the Information Commissioner / Information Commission to monitor application of UK GDPR.', 'Submitting a UK GDPR complaint to the ICO website.')
+          ]
+        },
+        { n: 52, ch: 'VI', hy: false, t: 'Independence', s: 'Freedom from external political/commercial influence.', clauses: [C('52(1)–(2)', 'Must act with complete independence and neither seek nor take instructions from anybody.', 'Investigating a government department without ministerial interference.')] },
+        { n: 53, ch: 'VI', hy: false, t: 'General conditions for members', s: 'Appointment under DPA 2018.', clauses: [C('53(1)', 'Governed by statutory appointment provisions in DPA 2018.', 'Transparent public appointment process for regulator leadership.')] },
+        { n: 54, ch: 'VI', omitted: true, t: 'Rules on establishment of supervisory authority', s: 'Omitted / Not used in UK GDPR. In EU GDPR, governed Member State establishment of national authorities (UK rules sit in DPA 2018 Part 5).' },
+        { n: 55, ch: 'VI', omitted: true, t: 'Competence', s: 'Omitted / Not used in UK GDPR. In EU GDPR, divided jurisdiction between multiple EU national regulators.' },
+        { n: 56, ch: 'VI', omitted: true, t: 'Competence of lead supervisory authority', s: 'Omitted / Not used in UK GDPR. In EU GDPR, created the "One-Stop-Shop" lead regulator rule. The UK is NOT part of OSS!' },
+        {
+          n: 57, ch: 'VI', hy: true, t: 'Tasks',
+          s: 'Core duties of the UK regulator.',
+          clauses: [
+            C('57(1)', 'Enforce UK GDPR, raise public awareness, advise Parliament, handle complaints, promote codes/certifications, and approve clauses.', 'Publishing CCTV signage guidance and handling public complaints.')
+          ]
+        },
+        {
+          n: 58, ch: 'VI', hy: true, t: 'Powers',
+          s: 'Investigative, corrective & advisory powers.',
+          clauses: [
+            C('58(1)', 'Investigative: order information, conduct audits, access premises & equipment.', 'Serving an s.146 Assessment Notice on a council.'),
+            C('58(2)', 'Corrective: warnings, reprimands, orders to comply, bans on processing, and administrative fines.', 'Ordering a gym chain to stop mandatory fingerprint scanning.')
+          ]
+        },
+        { n: 59, ch: 'VI', hy: false, t: 'Activity reports', s: 'Annual report to Parliament.', clauses: [C('59', 'Must draw up an annual report on activities and enforcement actions.', 'ICO laying its Annual Report before Parliament each summer.')] },
+
+        // ==================== CHAPTER VII (60-76) OMITTED ====================
+        ...[
+          [60, 'Cooperation between lead and other supervisory authorities'],
+          [61, 'Mutual assistance'],
+          [62, 'Joint operations of supervisory authorities'],
+          [63, 'Consistency mechanism'],
+          [64, 'Opinion of the Board'],
+          [65, 'Dispute resolution by the Board'],
+          [66, 'Urgency procedure'],
+          [67, 'Exchange of information'],
+          [68, 'European Data Protection Board (EDPB)'],
+          [69, 'Independence (EDPB)'],
+          [70, 'Tasks of the Board'],
+          [71, 'Reports (EDPB)'],
+          [72, 'Procedure (EDPB)'],
+          [73, 'Chair (EDPB)'],
+          [74, 'Tasks of the Chair'],
+          [75, 'Secretariat (EDPB)'],
+          [76, 'Confidentiality (EDPB)']
+        ].map(([n, t]) => ({
+          n, ch: 'VII', omitted: true, t,
+          s: 'Omitted / Not used in UK GDPR. In EU GDPR, Chapter VII governed the One-Stop-Shop cooperation and the European Data Protection Board (EDPB).'
+        })),
+
+        // ==================== CHAPTER VIII (77-84) ====================
+        {
+          n: 77, ch: 'VIII', hy: true, duaa: 'Since 19 June 2026 (DPA s.164A), complainants must normally raise concerns with the controller first (30-day ack.) before escalating.',
+          t: 'Right to lodge a complaint with the Commissioner',
+          s: 'Individual right to report UK GDPR infringements.',
+          clauses: [
+            C('77(1)', 'Data subject may lodge a complaint with the Information Commission if processing infringes UK GDPR.', 'Complaining to the ICO after a company ignores a SAR.')
+          ]
+        },
+        { n: 78, ch: 'VIII', hy: false, t: 'Judicial remedy against the Commissioner', s: 'Right to appeal regulator decisions.', clauses: [C('78(1)', 'Right to appeal legally binding ICO decisions before the First-tier Tribunal (Information Rights).', 'A business challenging a Penalty Notice at the Tribunal.')] },
+        { n: 79, ch: 'VIII', hy: false, t: 'Judicial remedy against a controller or processor', s: 'Right to go to court directly.', clauses: [C('79(1)', 'Right to seek a court compliance order where UK GDPR rights are infringed.', 'Asking a court to force compliance with an ignored erasure request.')] },
+        { n: 80, ch: 'VIII', hy: false, t: 'Representation of data subjects', s: 'Non-profit bodies acting for individuals.', clauses: [C('80(1)', 'Data subjects may mandate a non-profit privacy body to lodge complaints or pursue remedies on their behalf.', 'A consumer charity representing affected UK shoppers.')] },
+        { n: 81, ch: 'VIII', omitted: true, t: 'Suspension of proceedings', s: 'Omitted / Not used in UK GDPR. In EU GDPR, coordinated parallel court cases across EU Member States.' },
+        {
+          n: 82, ch: 'VIII', hy: true, t: 'Right to compensation and liability',
+          s: 'Damages for material AND non-material harm.',
+          clauses: [
+            C('82(1)', 'Anyone suffering material (financial) OR non-material (distress) damage has the right to compensation.', 'Claiming distress damages after therapy notes were emailed to the wrong person.'),
+            C('82(2)', 'Processors are liable only if breaching processor-specific duties or acting outside lawful instructions.', 'A vendor disabling encryption against written client instructions.')
+          ]
+        },
+        {
+          n: 83, ch: 'VIII', hy: true, duaa: 'From 5 Feb 2026 (DUAA 2025), PECR maximum fines were also raised from £500k to align with the Higher Tier (£17.5m / 4%).',
+          t: 'General conditions for administrative fines',
+          s: 'The two UK GDPR fine tiers — classic exam favourite!',
+          clauses: [
+            C('83(4)', 'Lower Tier: up to £8.7m or 2% of global annual turnover (Art. 28 contracts, Art. 30 RoPA, Art. 32 security, Art. 33 breach notice, Art. 35 DPIA, Art. 37 DPO).', 'Missing a mandatory 72-hour breach report falls into Lower Tier.'),
+            C('83(5)', 'Higher Tier: up to £17.5m or 4% of global annual turnover (Art. 5 principles, Art. 6 lawful basis, Art. 7 consent, Art. 9 special category, Art. 12–22D rights, Ch. V transfers).', 'Ignoring a SAR or processing without a lawful basis falls into Higher Tier.')
+          ]
+        },
+        { n: 84, ch: 'VIII', hy: false, t: 'Penalties', s: 'National criminal/civil penalties.', clauses: [C('84(1)', 'UK sets additional penalties in DPA 2018 (e.g. s.170 unlawful obtaining, s.171 re-identification, s.173 altering data to defeat SAR).', 'Prosecuting an employee who steals a client database before quitting.')] },
+
+        // ==================== CHAPTER IX (85-91) ====================
+        { n: 85, ch: 'IX', hy: true, t: 'Freedom of expression and information', s: 'Balances privacy with journalism, academia, art & literature.', clauses: [C('85(1)–(2)', 'DPA 2018 Sch. 2 special purposes exemptions protect public-interest journalism and academic/artistic expression.', 'An investigative journalist not notifying a politician before publishing.')] },
+        { n: 86, ch: 'IX', hy: true, t: 'Public access to official documents', s: 'Interplay with FOIA 2000 & EIR 2004.', clauses: [C('86', 'Official documents held by public authorities may be disclosed under FOIA/EIR rules while respecting privacy (e.g. FOIA s.40).', 'A council publishing planning committee minutes under FOIA.')] },
+        { n: 87, ch: 'IX', omitted: true, t: 'National identification number', s: 'Omitted / Not used in UK GDPR. UK does not use a single national ID card number.' },
+        { n: 88, ch: 'IX', omitted: true, t: 'Processing in the context of employment', s: 'Omitted / Not used in UK GDPR. UK employment rules sit directly in general UK GDPR + DPA 2018.' },
+        { n: 89, ch: 'IX', hy: true, duaa: 'DUAA 2025 clarified research, archiving, and statistical safeguards (aligned with DPA s.19, effective 5 Feb 2026).', t: 'Safeguards for archiving, research & statistics', s: 'Appropriate safeguards when reusing data for research.', clauses: [C('89(1)', 'Requires technical & organisational safeguards (especially data minimisation and pseudonymisation) for research/archiving/statistics.', 'University cancer study analysing pseudonymised NHS records.')] },
+        { n: 90, ch: 'IX', omitted: true, t: 'Obligations of secrecy', s: 'Omitted / Not used in UK GDPR. UK privilege/secrecy rules sit in DPA 2018.' },
+        { n: 91, ch: 'IX', omitted: true, t: 'Churches and religious associations', s: 'Omitted / Not used in UK GDPR. UK religious bodies follow standard UK GDPR.' },
+
+        // ==================== CHAPTER X (92-93) OMITTED ====================
+        { n: 92, ch: 'X', omitted: true, t: 'Exercise of the delegation', s: 'Omitted / Not used in UK GDPR. EU Commission delegated act powers.' },
+        { n: 93, ch: 'X', omitted: true, t: 'Committee procedure', s: 'Omitted / Not used in UK GDPR. EU committee procedures.' },
+
+        // ==================== CHAPTER XI (94-99) ====================
+        { n: 94, ch: 'XI', hy: false, t: 'Repeal of Directive 95/46/EC', s: 'Replaced the old 1995 EU Directive.', clauses: [C('94(1)', 'Directive 95/46/EC was repealed with effect from 25 May 2018.', 'Legacy contracts referencing the 1995 Directive read as UK GDPR.')] },
+        { n: 95, ch: 'XI', hy: true, t: 'Relationship with ePrivacy / PECR', s: 'Avoids duplicate rules with PECR 2003.', clauses: [C('95', 'UK GDPR does not impose extra obligations where specific PECR 2003 rules already apply (cookies, marketing calls/emails, telecom breach notices).', 'An online shop follows PECR for cookie banners and SMS opt-ins.')] },
+        { n: 96, ch: 'XI', hy: false, t: 'Relationship with previous agreements', s: 'Preserves legacy treaties.', clauses: [C('96', 'International transfer agreements concluded before 24 May 2016 stay in force until amended.', 'Pre-2016 bilateral law-enforcement sharing treaties.')] },
+        { n: 97, ch: 'XI', omitted: true, t: 'Commission reports', s: 'Omitted / Not used in UK GDPR. EU Commission review reporting.' },
+        { n: 98, ch: 'XI', omitted: true, t: 'Review of other Union legal acts', s: 'Omitted / Not used in UK GDPR. EU review of other EU legal acts.' },
+        { n: 99, ch: 'XI', hy: false, t: 'Entry into force and application', s: 'Original commencement date.', clauses: [C('99(1)–(2)', 'Entered into force May 2016; became legally applicable across the UK on 25 May 2018 (retained post-Brexit as UK GDPR).', 'Organisations have been bound by these rules since 25 May 2018.')] }
+      ];
+
+      // STATE
+      const STORAGE_KEY = 'uk_gdpr_99_bracketed_bcs_v1';
+      let studiedSet = new Set();
+      let openSet = new Set([5, 6, 9, 12, 15, 28, 33, 35]); // Start core high-yield articles expanded
+      let partFilter = 'all';
+      let statusFilter = 'all';
+      let chFilter = 'all';
+      let searchQ = '';
+      let highlightRef = '';
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) studiedSet = new Set(JSON.parse(raw));
+        } catch (e) { studiedSet = new Set(); }
+      }
+      function saveProgress() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...studiedSet])); } catch (e) {}
+      }
+      function updateProgressUI() {
+        const done = studiedSet.size;
+        const pct = Math.round((done / 99) * 100);
+        document.getElementById('progress-text').textContent = `${done} / 99 Studied`;
+        document.getElementById('progress-pct').textContent = `${pct}%`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+      }
+      function esc(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function matches(art) {
+        if (partFilter === '1' && art.n > 50) return false;
+        if (partFilter === '2' && art.n < 51) return false;
+        if (chFilter !== 'all' && art.ch !== chFilter) return false;
+        if (statusFilter === 'hy' && !art.hy) return false;
+        if (statusFilter === 'duaa' && !art.duaa) return false;
+        if (statusFilter === 'omitted' && !art.omitted) return false;
+        if (statusFilter === 'unstudied' && studiedSet.has(art.n)) return false;
+
+        if (searchQ.trim() !== '') {
+          const q = searchQ.toLowerCase().trim();
+          const clauseText = (art.clauses || []).map(c => `${c.ref} ${c.text} ${c.ex}`).join(' ');
+          const hay = `article ${art.n} ${art.n} ${art.t} ${art.s} ${art.duaa || ''} ${clauseText}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      }
+
+      function render() {
+        const container = document.getElementById('articles-container');
+        const empty = document.getElementById('empty-state');
+        const filtered = ARTICLES.filter(matches);
+        document.getElementById('showing-count').textContent = `Showing ${filtered.length} of 99`;
+
+        if (!filtered.length) {
+          container.innerHTML = '';
+          empty.classList.add('visible');
+          return;
+        }
+        empty.classList.remove('visible');
+
+        const grouped = new Map();
+        filtered.forEach(a => {
+          if (!grouped.has(a.ch)) grouped.set(a.ch, []);
+          grouped.get(a.ch).push(a);
+        });
+
+        const hasSearch = searchQ.trim().length > 0;
+        let html = '';
+
+        CHAPTERS.forEach(ch => {
+          if (!grouped.has(ch.id)) return;
+          html += `<section>
+            <div class="chapter-head">
+              <div><h2>${esc(ch.title)}</h2><p>${esc(ch.desc)}</p></div>
+              <span class="ch-range">${esc(ch.range)}</span>
+            </div>
+            <div class="articles-list">`;
+
+          grouped.get(ch.id).forEach(a => {
+            const isStudied = studiedSet.has(a.n);
+            const hasClauses = Array.isArray(a.clauses) && a.clauses.length > 0;
+            const isOpen = hasClauses && (openSet.has(a.n) || hasSearch);
+            const cls = `art-card${isStudied ? ' is-studied' : ''}${a.omitted ? ' is-omitted' : ''}`;
+
+            html += `<article class="${cls}" data-art="${a.n}">
+              <div class="art-top">
+                <div class="art-badges">
+                  <span class="badge badge-num">Article ${a.n}</span>
+                  ${a.hy ? '<span class="badge badge-hy">High-Yield BCS</span>' : ''}
+                  ${a.omitted ? '<span class="badge badge-omit">Omitted / Not used in UK GDPR</span>' : ''}
+                  ${a.duaa ? '<span class="badge badge-duaa">★ DUAA 2025</span>' : ''}
+                </div>
+                <div class="art-actions">
+                  ${hasClauses ? `<button type="button" class="expand-btn" data-toggle-clauses="${a.n}">${isOpen ? 'Hide Clauses' : `Show ${a.clauses.length} Clause${a.clauses.length > 1 ? 's' : ''}`}</button>` : ''}
+                  <button type="button" class="study-btn${isStudied ? ' studied' : ''}" data-study="${a.n}" aria-pressed="${isStudied}">
+                    ${isStudied ? '✓ Studied' : '○ Mark Studied'}
+                  </button>
+                </div>
+              </div>
+              <h3 class="art-title">${esc(a.t)}</h3>
+              <p class="art-summary">${esc(a.s)}</p>
+              ${a.duaa ? `<div class="duaa-callout"><strong>DUAA 2025 Update:</strong> ${esc(a.duaa)}</div>` : ''}
+              ${hasClauses ? `<div class="clauses-wrap${a.clauses.length > 1 ? ' two-col' : ''}${isOpen ? '' : ' collapsed'}" data-clauses-for="${a.n}">
+                ${a.clauses.map(c => {
+                  const isHit = (highlightRef && c.ref.toLowerCase().includes(highlightRef.toLowerCase())) ||
+                                (hasSearch && c.ref.toLowerCase().includes(searchQ.toLowerCase().trim()));
+                  return `<div class="clause-card${isHit ? ' hit' : ''}">
+                    <span class="clause-ref">Art. ${esc(c.ref)}</span>
+                    <div class="clause-text">${esc(c.text)}</div>
+                    <div class="clause-ex"><strong>Example:</strong> ${esc(c.ex)}</div>
+                  </div>`;
+                }).join('')}
+              </div>` : ''}
+            </article>`;
+          });
+
+          html += `</div></section>`;
+        });
+
+        container.innerHTML = html;
+
+        // Bind events
+        container.querySelectorAll('[data-study]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const n = Number(btn.dataset.study);
+            if (studiedSet.has(n)) studiedSet.delete(n); else studiedSet.add(n);
+            saveProgress();
+            updateProgressUI();
+            const now = studiedSet.has(n);
+            btn.classList.toggle('studied', now);
+            btn.setAttribute('aria-pressed', String(now));
+            btn.textContent = now ? '✓ Studied' : '○ Mark Studied';
+            btn.closest('.art-card').classList.toggle('is-studied', now);
+            if (statusFilter === 'unstudied' && now) render();
+          });
+        });
+
+        container.querySelectorAll('[data-toggle-clauses]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const n = Number(btn.dataset.toggleClauses);
+            const wrap = container.querySelector(`[data-clauses-for="${n}"]`);
+            if (!wrap) return;
+            const willOpen = wrap.classList.contains('collapsed');
+            wrap.classList.toggle('collapsed', !willOpen);
+            if (willOpen) openSet.add(n); else openSet.delete(n);
+            const count = wrap.children.length;
+            btn.textContent = willOpen ? 'Hide Clauses' : `Show ${count} Clause${count > 1 ? 's' : ''}`;
+          });
+        });
+      }
+
+      function resetFilters() {
+        partFilter = 'all'; statusFilter = 'all'; chFilter = 'all'; searchQ = ''; highlightRef = '';
+        document.getElementById('search-input').value = '';
+        document.getElementById('clear-search-btn').classList.remove('visible');
+        document.querySelectorAll('.part-btn').forEach(b => b.classList.toggle('active', b.dataset.part === 'all'));
+        document.querySelectorAll('[data-status]').forEach(p => p.classList.toggle('active', p.dataset.status === 'all'));
+        document.querySelectorAll('[data-ch]').forEach(p => p.classList.toggle('active', p.dataset.ch === 'all'));
+        render();
+      }
+
+      function init() {
+        loadProgress();
+        updateProgressUI();
+        render();
+
+        const sInput = document.getElementById('search-input');
+        const cBtn = document.getElementById('clear-search-btn');
+        sInput.addEventListener('input', e => {
+          searchQ = e.target.value;
+          highlightRef = '';
+          cBtn.classList.toggle('visible', searchQ.length > 0);
+          render();
+        });
+        cBtn.addEventListener('click', () => {
+          searchQ = ''; highlightRef = ''; sInput.value = '';
+          cBtn.classList.remove('visible'); sInput.focus(); render();
+        });
+
+        document.querySelectorAll('.part-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            partFilter = btn.dataset.part;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-status]').forEach(pill => {
+          pill.addEventListener('click', () => {
+            document.querySelectorAll('[data-status]').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            statusFilter = pill.dataset.status;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-ch]').forEach(pill => {
+          pill.addEventListener('click', () => {
+            document.querySelectorAll('[data-ch]').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            chFilter = pill.dataset.ch;
+            render();
+          });
+        });
+
+        document.getElementById('expand-all-btn').addEventListener('click', () => {
+          ARTICLES.forEach(a => { if (a.clauses && a.clauses.length) openSet.add(a.n); });
+          render();
+        });
+        document.getElementById('collapse-all-btn').addEventListener('click', () => {
+          openSet.clear();
+          render();
+        });
+
+        document.querySelectorAll('.fav-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const targetArt = Number(chip.dataset.jump);
+            highlightRef = chip.dataset.ref;
+            partFilter = 'all'; statusFilter = 'all'; chFilter = 'all'; searchQ = '';
+            document.getElementById('search-input').value = '';
+            cBtn.classList.remove('visible');
+            document.querySelectorAll('.part-btn').forEach(b => b.classList.toggle('active', b.dataset.part === 'all'));
+            document.querySelectorAll('[data-status]').forEach(p => p.classList.toggle('active', p.dataset.status === 'all'));
+            document.querySelectorAll('[data-ch]').forEach(p => p.classList.toggle('active', p.dataset.ch === 'all'));
+            openSet.add(targetArt);
+            render();
+            const el = document.querySelector(`[data-art="${targetArt}"]`);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              el.classList.remove('flash');
+              void el.offsetWidth;
+              el.classList.add('flash');
+            }
+          });
+        });
+
+        document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('reset-progress-btn').addEventListener('click', () => modal.classList.add('visible'));
+        document.getElementById('cancel-reset-btn').addEventListener('click', () => modal.classList.remove('visible'));
+        document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+          studiedSet.clear(); saveProgress(); updateProgressUI(); modal.classList.remove('visible'); render();
+        });
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('visible'); });
+
+        const backTop = document.getElementById('back-top');
+        window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 400));
+        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
