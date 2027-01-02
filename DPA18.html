@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Protection Act 2018 — High-Yield Study Guide (Parts 1–7 &amp; Schedules A1, 1–4)</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Dark Navy Companion Theme (Zero External Dependencies)
+       ===================================================================== */
+    :root {
+      --bg-page: #0b1120;
+      --bg-header: #0d1527;
+      --bg-card: #111a2e;
+      --bg-card-hover: #16223b;
+      --bg-subtle: #0d1527;
+      --border: #1e2d4d;
+      --border-strong: #2c416b;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.35);
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.4);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.10);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --rose: #fb7185;
+      --rose-bg: rgba(251, 113, 133, 0.12);
+      --rose-border: rgba(251, 113, 133, 0.4);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 10px 28px -12px rgba(2, 6, 23, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sky); }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding-left: 24px; padding-right: 24px; }
+    }
+
+    /* =====================================================================
+       TOP HEADER (STICKY)
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(13, 21, 39, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0 14px;
+    }
+
+    .header-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      .header-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Progress box */
+    .progress-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      min-width: 260px;
+      flex-shrink: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .progress-pct { color: var(--emerald); }
+
+    .progress-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .progress-count {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .text-btn:hover { color: var(--rose); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--emerald));
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       QUICK REFERENCE STRIP (DUAA 2025 Dates & 6 Criminal Offences)
+       ===================================================================== */
+    .quick-ref {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .quick-ref { grid-template-columns: 1.2fr 1fr; }
+    }
+
+    .ref-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .ref-panel.amber-panel {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.06), var(--bg-card));
+    }
+
+    .ref-panel.rose-panel {
+      border-color: var(--rose-border);
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.06), var(--bg-card));
+    }
+
+    .ref-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref-title.amber { color: var(--amber); }
+    .ref-title.rose { color: var(--rose); }
+
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .dates-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .date-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .date-chip strong {
+      display: block;
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .date-chip span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .offences-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .offence-jump {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: #fecdd3;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      text-align: left;
+    }
+
+    .offence-jump:hover {
+      background: rgba(251, 113, 133, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .offence-jump b {
+      color: var(--rose);
+      margin-right: 4px;
+    }
+
+    /* =====================================================================
+       CONTROLS (SEARCH + FILTER PILLS)
+       ===================================================================== */
+    .controls {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 34px 10px 38px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .clear-btn.visible { display: inline-block; }
+    .clear-btn:hover { color: #f8fafc; }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .showing-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    .pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    @media (max-width: 639px) {
+      .pill-divider { display: none; }
+    }
+
+    .pill {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--sky);
+      color: var(--text-primary);
+    }
+
+    .pill.active {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #0b1120;
+      font-weight: 700;
+    }
+
+    .pill.pill-amber {
+      border-color: var(--amber-border);
+      color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .pill.pill-amber.active {
+      background: var(--amber);
+      color: #0b1120;
+      border-color: var(--amber);
+    }
+
+    .pill.pill-rose {
+      border-color: var(--rose-border);
+      color: var(--rose);
+      background: var(--rose-bg);
+    }
+
+    .pill.pill-rose.active {
+      background: var(--rose);
+      color: #0b1120;
+      border-color: var(--rose);
+    }
+
+    /* =====================================================================
+       PART SECTIONS & CARDS
+       ===================================================================== */
+    main {
+      flex: 1;
+      padding: 20px 0 48px;
+    }
+
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .part-header {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .part-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .part-header h2 {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .part-header p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .part-range {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--sky-border);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+
+    .card.is-studied {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.05), var(--bg-card));
+    }
+
+    .card.is-offence {
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .card.flash {
+      animation: highlightFlash 1.2s ease;
+    }
+
+    @keyframes highlightFlash {
+      0% { box-shadow: 0 0 0 3px var(--rose); }
+      100% { box-shadow: none; }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      line-height: 1.2;
+    }
+
+    .badge-sec {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border: 1px solid var(--sky-border);
+    }
+
+    .badge-hy {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .badge-duaa {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-offence {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
+    }
+
+    .study-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .study-btn:hover {
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .study-btn.studied {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .study-circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .card-summary {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .card-summary strong {
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .example-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .example-box strong {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .duaa-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .duaa-box strong {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 20px;
+      margin-top: 24px;
+    }
+
+    .empty-state.visible { display: block; }
+    .empty-state h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 6px; }
+    .empty-state p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+    .primary-btn {
+      background: var(--sky);
+      color: #0b1120;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { opacity: 0.9; }
+
+    /* Reset Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.visible { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 8px; }
+    .modal-box p { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 18px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .danger-btn {
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .danger-btn:hover { background: #f43f5e; }
+
+    /* Footer & Back to top */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-header);
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .back-top {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 35;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--sky-border);
+      background: var(--sky);
+      color: #0b1120;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .back-top.visible { display: flex; align-items: center; justify-content: center; }
+
+    /* =====================================================================
+       PRINT STYLES — Clean Light-Mode Printing
+       ===================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .top-header {
+        position: static !important;
+        background: #ffffff !important;
+        border-bottom: 2px solid #0f172a !important;
+        color: #0f172a !important;
+      }
+      h1, h2, .card-title, .progress-count { color: #0f172a !important; }
+      .subtitle, .part-header p, .card-summary, .example-box, .duaa-box { color: #1e293b !important; }
+      .controls, .study-btn, .back-top, footer, .text-btn, .progress-track { display: none !important; }
+      .card, .ref-panel, .part-header, .example-box, .duaa-box, .date-chip {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .badge, .part-range {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .cards-grid { grid-template-columns: 1fr 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="top-header">
+    <div class="container">
+      <div class="header-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Companion to UK GDPR 99 Articles Guide
+          </div>
+          <h1>Data Protection Act 2018 — High-Yield Study Guide (Parts 1–7 &amp; Schedules A1, 1–4)</h1>
+          <p class="subtitle">Amended by the Data (Use and Access) Act 2025 — Current as of January 2027</p>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Study Progress</span>
+            <span id="progress-pct" class="progress-pct">0%</span>
+          </div>
+          <div class="progress-row">
+            <span id="progress-count" class="progress-count">0 / 0 Studied</span>
+            <button id="reset-progress-btn" type="button" class="text-btn">Reset</button>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Reference Strip -->
+    <section class="quick-ref" aria-label="Quick Reference Strip">
+      <div class="ref-panel amber-panel">
+        <div class="ref-title amber">★ 4 Key Dates from DUAA 2025</div>
+        <div class="dates-grid">
+          <div class="date-chip">
+            <strong>20 Aug 2025</strong>
+            <span>New regulator statutory objectives (s.115–116)</span>
+          </div>
+          <div class="date-chip">
+            <strong>5 Feb 2026</strong>
+            <span>ADM (s.14), research (s.19), penalty notices (s.155)</span>
+          </div>
+          <div class="date-chip">
+            <strong>19 Jun 2026</strong>
+            <span>Controller complaints duty (s.164A, 30-day ack.)</span>
+          </div>
+          <div class="date-chip">
+            <strong>30 Sep 2026</strong>
+            <span>Information Commission replaces Commissioner (s.114)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-panel rose-panel">
+        <div class="ref-title rose">⚠ 6 Criminal Offences at a Glance (Click to Jump)</div>
+        <div class="offences-wrap">
+          <button type="button" class="offence-jump" data-jump="s.144"><b>s.144</b>False statement to notice</button>
+          <button type="button" class="offence-jump" data-jump="s.148"><b>s.148</b>Destroying/falsifying notice info</button>
+          <button type="button" class="offence-jump" data-jump="s.170"><b>s.170</b>Unlawful obtaining/selling</button>
+          <button type="button" class="offence-jump" data-jump="s.171"><b>s.171</b>Re-identification</button>
+          <button type="button" class="offence-jump" data-jump="s.173"><b>s.173</b>Altering data to defeat SAR</button>
+          <button type="button" class="offence-jump" data-jump="s.184"><b>s.184</b>Enforced subject access</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls" aria-label="Search and Filters">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="Search section, schedule, heading, summary, UK example, or DUAA 2025 note..."
+          />
+          <button id="clear-search-btn" type="button" class="clear-btn" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="controls-right">
+          <span id="showing-label" class="showing-label">Showing 0 of 0</span>
+          <button type="button" class="action-btn" onclick="window.print()">Print</button>
+        </div>
+      </div>
+
+      <!-- Part / Schedule Filter Pills -->
+      <div class="pills-group" id="part-pills">
+        <button type="button" class="pill active" data-part="all">All</button>
+        <button type="button" class="pill" data-part="Part 1">Part 1</button>
+        <button type="button" class="pill" data-part="Part 2">Part 2</button>
+        <button type="button" class="pill" data-part="Part 3">Part 3</button>
+        <button type="button" class="pill" data-part="Part 4">Part 4</button>
+        <button type="button" class="pill" data-part="Part 5">Part 5</button>
+        <button type="button" class="pill" data-part="Part 6">Part 6</button>
+        <button type="button" class="pill" data-part="Part 7">Part 7</button>
+        <button type="button" class="pill" data-part="Schedules">Schedules</button>
+      </div>
+
+      <!-- Quick Status Filter Pills -->
+      <div class="pills-group" id="status-pills">
+        <button type="button" class="pill active" data-status="all">All Items</button>
+        <button type="button" class="pill pill-amber" data-status="duaa">DUAA 2025 Updated</button>
+        <button type="button" class="pill pill-rose" data-status="offence">Criminal Offences</button>
+        <button type="button" class="pill" data-status="unstudied">Unstudied</button>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state">
+      <h3>No matching sections or schedules</h3>
+      <p>Try clearing your search or resetting your Part/status filters.</p>
+      <button id="reset-filters-btn" type="button" class="primary-btn">Reset All Filters</button>
+    </div>
+
+    <!-- Dynamic Sections & Cards -->
+    <div id="sections-container" class="sections-stack"></div>
+  </main>
+
+  <!-- Reset Progress Modal -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title">Reset Study Progress?</h3>
+      <p>This will clear all studied checkboxes saved in your browser for this DPA 2018 guide.</p>
+      <div class="modal-actions">
+        <button id="cancel-reset-btn" type="button" class="action-btn">Cancel</button>
+        <button id="confirm-reset-btn" type="button" class="danger-btn">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>Data Protection Act 2018 — High-Yield Study Guide (incl. Data (Use and Access) Act 2025 updates as of January 2027).</div>
+      <div>Fully self-contained • Progress saved automatically in localStorage.</div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-top" type="button" class="back-top" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // DATA: Groups & High-Yield Sections Across Parts 1–7 + Schedules A1, 1–4
+      // =======================================================================
+      const GROUPS = [
+        {
+          id: 'Part 1',
+          title: 'Part 1 — Preliminary',
+          subtitle: 'Overview, core purpose, and foundational definitions linking the DPA 2018 to UK GDPR.',
+          range: 's.1–3'
+        },
+        {
+          id: 'Part 2',
+          title: 'Part 2 — General Processing (UK GDPR Supplement)',
+          subtitle: 'Highest-yield UK rules supplementing the UK GDPR: age of consent, Schedule 1 conditions, exemptions, and research.',
+          range: 's.4–28'
+        },
+        {
+          id: 'Part 3',
+          title: 'Part 3 — Law Enforcement Processing',
+          subtitle: 'Dedicated regime for police, CPS, and competent authorities processing personal data for criminal law enforcement.',
+          range: 's.29–81'
+        },
+        {
+          id: 'Part 4',
+          title: 'Part 4 — Intelligence Services Processing',
+          subtitle: 'Dedicated regime for MI5, MI6, and GCHQ, including joint working designation notices with Counter Terrorism Policing.',
+          range: 's.82–113'
+        },
+        {
+          id: 'Part 5',
+          title: 'Part 5 — The Information Commissioner / Information Commission',
+          subtitle: 'The UK regulator’s governance, statutory codes of practice, data protection fees, and transition to the Information Commission.',
+          range: 's.114–141'
+        },
+        {
+          id: 'Part 6',
+          title: 'Part 6 — Enforcement, Complaints & Criminal Offences',
+          subtitle: 'Regulator notices, penalty fines, the new controller complaints duty (s.164A), compensation, and key criminal offences.',
+          range: 's.142–181'
+        },
+        {
+          id: 'Part 7',
+          title: 'Part 7 — Supplementary & Final Provisions',
+          subtitle: 'Enforced subject access ban (s.184), anti-contracting-out rule, director liability, and key interpretations.',
+          range: 's.182–215'
+        },
+        {
+          id: 'Schedules',
+          title: 'Schedules A1 & 1 to 4 — Crucial Exam Schedules',
+          subtitle: 'Essential schedules covering international law, special category/criminal conditions, UK GDPR exemptions, and disclosure bars.',
+          range: 'Sch. A1, 1–4'
+        }
+      ];
+
+      const ITEMS = [
+        // ================= PART 1 =================
+        {
+          id: 's.1', part: 'Part 1', badge: 's.1',
+          title: 'Overview of the Act',
+          summary: 'Sets out the roadmap of the DPA 2018 across 7 Parts: general processing (UK GDPR supplement), law enforcement, intelligence services, the regulator, enforcement, and supplementary provisions.',
+          example: 'When checking whether a London CCTV operator or the Met Police is covered, s.1 points you to Part 2 for private CCTV and Part 3 for police criminal investigations.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.2', part: 'Part 1', badge: 's.2',
+          title: 'Protection of personal data',
+          summary: 'Confirms the Act’s core purpose: protecting individuals’ personal data across all three regimes (UK GDPR general processing, law enforcement, and intelligence services).',
+          example: 'An NHS Trust, the Crown Prosecution Service, and MI5 all fall under distinct regimes that stem from the overarching protection goal in s.2.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.3', part: 'Part 1', badge: 's.3',
+          title: 'Terms relating to the processing of personal data',
+          summary: 'Defines core terms used throughout the Act, including personal data, processing, controller, processor, data subject, and "the Commissioner".',
+          example: 'When checking who counts as a "data subject" in an HR dispute, s.3 confirms it means an identified or identifiable living individual—not a deceased person.',
+          offence: false,
+          duaa: 'References to "the Commissioner" are now read in the context of the new corporate Information Commission established under s.114 from 30 September 2026.'
+        },
+
+        // ================= PART 2 =================
+        {
+          id: 's.4', part: 'Part 2', badge: 's.4',
+          title: 'Processing to which Part 2 applies',
+          summary: 'Bridges the UK GDPR into UK domestic law, setting out how Part 2 supplements and sits alongside the UK GDPR for general personal data processing.',
+          example: 'An online retailer in Manchester reads Part 2 together with UK GDPR Articles 5–6 whenever it handles customer accounts and delivery addresses.',
+          offence: false,
+          duaa: 'Updated alongside DUAA 2025 to align Part 2 definitions and cross-references with the reformed UK GDPR framework.'
+        },
+        {
+          id: 's.6', part: 'Part 2', badge: 's.6',
+          title: 'Meaning of "controller"',
+          summary: 'Clarifies who is the controller when the purposes and means of processing are determined by UK law—for example, a public body carrying out a statutory duty.',
+          example: 'A local council processing Council Tax records required by statute is the controller because the law specifies why and how it must collect that data.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.7', part: 'Part 2', badge: 's.7',
+          title: 'Meaning of "public authority" and "public body"',
+          summary: 'Defines public authorities by linking directly to the Freedom of Information Act 2000 (FOIA) and Freedom of Information (Scotland) Act 2002 (FOISA). This matters for appointing a DPO and relying on public task rather than legitimate interests.',
+          example: 'An NHS Foundation Trust is a public authority under s.7, so it must appoint a DPO and generally uses UK GDPR Art. 6(1)(e) (public task) for core healthcare delivery.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.8', part: 'Part 2', badge: 's.8',
+          title: 'Lawfulness of processing: public interest etc.',
+          summary: 'Provides an illustrative list of activities supporting UK GDPR Art. 6(1)(e) (public task), including administration of justice, Parliament, statutory functions, and Crown duties.',
+          example: 'A government agency running a statutory licensing scheme relies on Art. 6(1)(e) supported by s.8 without needing customer consent.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.9', part: 'Part 2', badge: 's.9',
+          title: 'Child’s consent in relation to information society services',
+          summary: 'Sets the UK age of digital consent at 13 years old (instead of the EU default of 16) for online services relying on consent. It excludes preventative or counselling services.',
+          example: 'A UK gaming app relying on consent for optional profiling needs parental consent for a 12-year-old, but a free online child-counselling helpline does not.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.10', part: 'Part 2', badge: 's.10',
+          title: 'Special categories of personal data and criminal convictions data',
+          summary: 'Links UK GDPR Art. 9 (special category data) and Art. 10 (criminal convictions/offences) directly to the UK-specific conditions set out in Schedule 1.',
+          example: 'An employer running DBS checks on new staff under UK GDPR Art. 10 must identify a matching condition in Schedule 1 (such as safeguarding or statutory requirements).',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.11', part: 'Part 2', badge: 's.11',
+          title: 'Special categories: supplementary',
+          summary: 'Sets supplementary rules for special category and criminal offence data, including the meaning of criminal convictions/offences and the requirement to hold an Appropriate Policy Document (APD) under Schedule 1.',
+          example: 'An HR team processing employee disability records for reasonable adjustments keeps an APD explaining how it complies with Art. 5 principles and retention schedules.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.14', part: 'Part 2', badge: 's.14',
+          title: 'Automated decision-making authorised by law: safeguards',
+          summary: 'Sets statutory safeguards whenever solely automated decision-making (ADM) with significant legal or similar effects is authorised by UK law.',
+          example: 'A local authority using an automated benefits-eligibility tool must inform the applicant, allow representations, and offer a meaningful human review.',
+          offence: false,
+          duaa: 'Amended by DUAA 2025 s.80 / Sch. 6 (effective 5 Feb 2026), aligning domestic ADM safeguards with the reformed UK GDPR Art. 22A–22D framework.'
+        },
+        {
+          id: 's.15', part: 'Part 2', badge: 's.15',
+          title: 'Exemptions etc.',
+          summary: 'Gives legal effect to Schedules 2, 3, and 4, allowing controllers to disapply certain UK GDPR rights/principles on a strict, case-by-case basis—never as a blanket rule.',
+          example: 'An employer withholding part of a confidential reference from a SAR uses s.15 + Schedule 2 only after checking whether the exemption genuinely applies to that document.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.16', part: 'Part 2', badge: 's.16',
+          title: 'Power to make further exemptions by regulations',
+          summary: 'Allows the Secretary of State to make secondary legislation (regulations) creating, amending, or removing UK GDPR exemptions in line with Art. 23.',
+          example: 'Parliament can introduce tailored privacy exemptions for newly created public inquiries or regulatory watchdogs through s.16 regulations.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.19', part: 'Part 2', badge: 's.19',
+          title: 'Processing for archiving, scientific or historical research, or statistical purposes: safeguards',
+          summary: 'Sets the required safeguards (like pseudonymisation and non-identification) when relying on research, archiving, or statistical exemptions under UK GDPR.',
+          example: 'A UK university researching long-term NHS heart disease outcomes pseudonymises patient NHS numbers so researchers cannot identify individuals.',
+          offence: false,
+          duaa: 'Clarified by DUAA 2025 (effective 5 Feb 2026) aligning research, archiving, and statistical safeguards with the new UK GDPR Art. 84A–84D provisions.'
+        },
+        {
+          id: 's.24–27', part: 'Part 2', badge: 's.24–27',
+          title: 'Exemptions for National Security & Defence',
+          summary: 'Allows necessary exemptions from UK GDPR obligations to safeguard national security or defence. Under s.27, a Ministerial certificate acts as conclusive evidence that the exemption is required.',
+          example: 'A government defence contractor redacts personnel records from a SAR where disclosure would expose sensitive security arrangements, backed by a s.27 certificate if challenged.',
+          offence: false,
+          duaa: 'Updated by DUAA 2025 to align national security provisions and certificate mechanics across the reformed framework.'
+        },
+
+        // ================= PART 3 =================
+        {
+          id: 's.29–30', part: 'Part 3', badge: 's.29–30',
+          title: 'Scope & "competent authority"',
+          summary: 'Defines what counts as law enforcement processing and who is a "competent authority"—such as police forces, the CPS, HMRC criminal teams, and bodies listed in Schedule 7.',
+          example: 'The Metropolitan Police investigating a burglary falls under Part 3, whereas the same force handling HR payroll for civilian staff falls under Part 2 (UK GDPR).',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.35–40', part: 'Part 3', badge: 's.35–40',
+          title: 'The 6 Law Enforcement Data Protection Principles',
+          summary: 'Sets out the 6 core Part 3 principles: (1) Lawfulness & fairness, (2) Purpose limitation, (3) Data minimisation, (4) Accuracy, (5) Storage limitation, and (6) Security.',
+          example: 'A police force collects CCTV footage only relevant to the assault under investigation (minimisation) and reviews retention dates so old witness videos are not kept forever.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.44–48', part: 'Part 3', badge: 's.44–48',
+          title: 'Data subject rights in law enforcement',
+          summary: 'Grants individuals rights to information, access, rectification, and erasure/restriction in law enforcement contexts—subject to strict exemptions to avoid prejudicing investigations.',
+          example: 'A suspect requests their arrest record, but police restrict disclosure of ongoing witness statements so the criminal trial is not prejudiced.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.49–50', part: 'Part 3', badge: 's.49–50',
+          title: 'Automated decision-making in law enforcement',
+          summary: 'Restricts significant solely automated decisions by competent authorities unless authorised by law and backed by strong notification and human-review safeguards.',
+          example: 'If an automated flagging tool scores a case for urgent enforcement action, the authority must tell the individual and allow them to request a human officer’s review.',
+          offence: false,
+          duaa: 'Updated by DUAA 2025 (effective 5 Feb 2026) to align law enforcement automated decision-making safeguards with the Part 2 / UK GDPR reforms.'
+        },
+        {
+          id: 's.64, s.67–68', part: 'Part 3', badge: 's.64 / s.67–68',
+          title: 'Security of processing & Personal data breach notification',
+          summary: 'Requires appropriate technical/organisational security (s.64), reporting breaches to the regulator within 72 hours unless low risk (s.67), and notifying affected individuals if there is a high risk (s.68).',
+          example: 'A police force loses an unencrypted memory stick containing witness contact details and notifies the ICO within 72 hours and warns witnesses at high risk of harm.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.73–78', part: 'Part 3', badge: 's.73–78',
+          title: 'International transfers for law enforcement purposes',
+          summary: 'Governs when UK competent authorities can transfer personal data to third countries or international organisations for criminal law enforcement purposes.',
+          example: 'A UK force shares suspect DNA profiles with a partner agency overseas only after verifying adequacy regulations or appropriate transfer safeguards apply.',
+          offence: false,
+          duaa: 'Updated by DUAA 2025 introducing a reformed transfer test aligned with the modernised international data transfer framework.'
+        },
+
+        // ================= PART 4 =================
+        {
+          id: 's.82', part: 'Part 4', badge: 's.82',
+          title: 'Processing to which Part 4 applies',
+          summary: 'Applies the dedicated Part 4 regime to the UK intelligence services: MI5 (Security Service), MI6 (Secret Intelligence Service), and GCHQ.',
+          example: 'Counter-espionage intelligence collected by MI5 is governed by Part 4 rather than the UK GDPR or Part 3 law enforcement rules.',
+          offence: false,
+          duaa: 'DUAA 2025 (s.89–90, effective 17 Nov 2025) introduced joint working designation notices allowing joint controllership between intelligence services and qualifying law enforcement such as Counter Terrorism Policing.'
+        },
+        {
+          id: 's.86–91', part: 'Part 4', badge: 's.86–91',
+          title: 'The 6 Intelligence Services Data Protection Principles',
+          summary: 'Mirrors the 6-principle structure of Part 3—lawfulness/fairness, purpose limitation, data minimisation, accuracy, storage limitation, and security—tailored to intelligence operations.',
+          example: 'An intelligence agency must verify the reliability of intelligence records (accuracy) and protect operational databases with strict access controls (security).',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.110–111', part: 'Part 4', badge: 's.110–111',
+          title: 'National security exemption & Ministerial certificates',
+          summary: 'The Part 4 equivalent of s.26–27: permits exemptions from principles and rights where required to safeguard national security, with a Ministerial certificate acting as conclusive evidence.',
+          example: 'A Minister signs a certificate confirming that refusing an access request from an intelligence database is necessary to protect covert sources.',
+          offence: false, duaa: null
+        },
+
+        // ================= PART 5 =================
+        {
+          id: 's.114', part: 'Part 5', badge: 's.114',
+          title: 'The regulator (Information Commission)',
+          summary: 'Establishes the UK’s independent data protection regulator responsible for overseeing UK GDPR and DPA 2018 compliance, retaining the familiar ICO brand and enforcement powers.',
+          example: 'A consumer reporting unlawful marketing texts or a mishandled NHS SAR still complains to the ICO under the reformed corporate regulator structure.',
+          offence: false,
+          duaa: 'MAJOR UPDATE: Under DUAA 2025 (Commencement No. 9 Regs, SI 2026/1015), the Office of the Information Commissioner was abolished and its functions transferred to the new corporate Information Commission on 30 September 2026.'
+        },
+        {
+          id: 's.115–116', part: 'Part 5', badge: 's.115–116',
+          title: 'General functions & international role',
+          summary: 'Sets out the regulator’s core functions, guidance duties, and international cooperation role with overseas data protection authorities.',
+          example: 'The ICO works with overseas regulators to coordinate investigations into cross-border data scraping affecting UK users.',
+          offence: false,
+          duaa: 'DUAA 2025 introduced new statutory objectives for the regulator (effective 20 Aug 2025), balancing data protection with innovation, economic growth, and public trust.'
+        },
+        {
+          id: 's.121–125', part: 'Part 5', badge: 's.121–125',
+          title: 'Statutory Codes of Practice',
+          summary: 'Requires the regulator to prepare statutory codes of practice, including the Data Sharing Code, Age Appropriate Design Code (Children’s Code), and Direct Marketing Code.',
+          example: 'A UK video-streaming app likely to be accessed by children designs its privacy settings to be "high privacy by default" under the Children’s Code.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.134–137', part: 'Part 5', badge: 's.134–137',
+          title: 'Fees and charges (Data Protection Fee)',
+          summary: 'Empowers the Secretary of State to require controllers to pay an annual data protection fee to fund the regulator (unless exempt).',
+          example: 'A small London consultancy pays the annual Tier 1 fee (£52), a mid-sized firm pays Tier 2 (£78), and a major PLC pays Tier 3 (£3,763) — updated fee tiers effective from 17 Feb 2025.',
+          offence: false, duaa: null
+        },
+
+        // ================= PART 6 =================
+        {
+          id: 's.142', part: 'Part 6', badge: 's.142',
+          title: 'Information notices',
+          summary: 'Gives the regulator formal power to demand specified documents or information within a set deadline to check compliance with data protection law.',
+          example: 'Following a ransomware attack, the ICO serves an information notice giving a retailer 30 days to send its encryption logs and incident timeline.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.144', part: 'Part 6', badge: 's.144',
+          title: 'Offence: False statements made in response to an information notice',
+          summary: 'Makes it a criminal offence to knowingly or recklessly make a false or misleading statement when responding to a statutory information notice.',
+          example: 'An IT manager deliberately lies to the ICO in writing claiming a hacked database was encrypted when it was actually stored in plain text.',
+          offence: true, duaa: null
+        },
+        {
+          id: 's.146', part: 'Part 6', badge: 's.146',
+          title: 'Assessment notices',
+          summary: 'Empowers the regulator to enter premises, inspect equipment/systems, examine documents, and interview staff to carry out compulsory compliance audits.',
+          example: 'The ICO serves an assessment notice on a council after repeated email breaches to audit its staff training and access controls on-site.',
+          offence: false,
+          duaa: 'DUAA 2025 added power for the regulator to require controllers/processors to commission and pay for an independent technical report.'
+        },
+        {
+          id: 's.148', part: 'Part 6', badge: 's.148',
+          title: 'Offence: Destroying or falsifying information sought by a notice',
+          summary: 'Makes it a criminal offence to destroy, conceal, block, or falsify documents or data that the regulator has formally requested under an information or assessment notice.',
+          example: 'A director deletes CCTV retention spreadsheets after receiving an ICO assessment notice so inspectors cannot see unlawful retention periods.',
+          offence: true, duaa: null
+        },
+        {
+          id: 's.149', part: 'Part 6', badge: 's.149',
+          title: 'Enforcement notices',
+          summary: 'Orders an organisation to take specified remedial steps—or stop processing personal data in a particular way—to bring it back into compliance.',
+          example: 'The ICO issues an enforcement notice ordering a gym chain to stop collecting mandatory customer fingerprints at turnstiles.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.155', part: 'Part 6', badge: 's.155',
+          title: 'Penalty notices (administrative fines)',
+          summary: 'Empowers the regulator to issue monetary penalty notices for serious infringements: up to £17.5 million or 4% of global annual turnover for the higher tier (£8.7m / 2% lower tier).',
+          example: 'After failing to patch a known vulnerability that exposed millions of UK payment cards, an online retailer receives a multi-million-pound penalty notice.',
+          offence: false,
+          duaa: 'Amended penalty notice provisions under DUAA 2025 took effect on 5 Feb 2026.'
+        },
+        {
+          id: 's.164A', part: 'Part 6', badge: 's.164A',
+          title: 'Controller complaints handling duty',
+          summary: 'Requires every controller to facilitate data protection complaints (e.g. an accessible complaint form), acknowledge receipt within 30 days, and take appropriate steps to respond without undue delay.',
+          example: 'A UK online store adds a dedicated "Privacy Complaint" link to its privacy notice and sends an automated acknowledgement confirming it will investigate within 30 days.',
+          offence: false,
+          duaa: 'NEW IN DUAA 2025 — effective 19 June 2026: complainants must normally raise concerns with the controller first before the ICO investigates.'
+        },
+        {
+          id: 's.165', part: 'Part 6', badge: 's.165',
+          title: 'Complaints by data subjects to the regulator',
+          summary: 'Gives individuals the right to lodge a formal complaint with the ICO if they believe their personal data has been infringed under UK GDPR or DPA 2018.',
+          example: 'After receiving an unsatisfactory response from a bank about a mishandled SAR, the customer submits a s.165 complaint to the ICO.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.167–168', part: 'Part 6', badge: 's.167–168',
+          title: 'Compliance orders & Compensation for contravention',
+          summary: 'Allows data subjects to seek a court compliance order (s.167) and claim compensation for both material (financial) and non-material (distress) damage caused by a breach (s.168).',
+          example: 'A patient whose private mental health notes were emailed to the wrong address claims compensation for distress under s.168.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.170', part: 'Part 6', badge: 's.170',
+          title: 'Offence: Unlawful obtaining, disclosing, procuring, or selling of personal data',
+          summary: 'Criminalises knowingly or recklessly obtaining, disclosing, or selling personal data without the controller’s consent (unless a statutory defence like public interest applies).',
+          example: 'A departing sales rep secretly downloads their employer’s customer database onto a personal USB stick to take to a rival London firm.',
+          offence: true, duaa: null
+        },
+        {
+          id: 's.171', part: 'Part 6', badge: 's.171',
+          title: 'Offence: Re-identification of de-identified personal data',
+          summary: 'Makes it a criminal offence to knowingly or recklessly re-identify personal data that has been de-identified/pseudonymised without the controller’s consent.',
+          example: 'An analyst combines an anonymised NHS research dataset with public voter records to try to expose a named patient’s identity.',
+          offence: true, duaa: null
+        },
+        {
+          id: 's.173', part: 'Part 6', badge: 's.173',
+          title: 'Offence: Alteration etc. of personal data to prevent disclosure',
+          summary: 'Criminalises altering, defacing, blocking, erasing, destroying, or concealing personal data with the intention of preventing disclosure in response to a SAR or portability request.',
+          example: 'A manager deletes an embarrassing email thread about a job applicant right after HR receives the applicant’s Subject Access Request.',
+          offence: true, duaa: null
+        },
+
+        // ================= PART 7 =================
+        {
+          id: 's.182', part: 'Part 7', badge: 's.182',
+          title: 'Regulations and consultation requirements',
+          summary: 'Sets out procedural rules for making secondary legislation under the Act, including the duty to consult the regulator and relevant stakeholders.',
+          example: 'Before updating annual data protection fee tiers or statutory codes, the government follows s.182 consultation procedures.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.184', part: 'Part 7', badge: 's.184',
+          title: 'Offence: Prohibition of requirement to produce relevant records',
+          summary: 'Prohibits "enforced subject access"—making it a criminal offence for an employer or insurer to force someone to use a SAR to hand over medical, health, or criminal records.',
+          example: 'A UK employer tells a job applicant to submit a SAR to the police for their criminal history instead of using an official DBS check.',
+          offence: true, duaa: null
+        },
+        {
+          id: 's.186', part: 'Part 7', badge: 's.186',
+          title: 'Data subject’s rights and other prohibitions and restrictions',
+          summary: 'Prevents organisations from using contract terms to strip away statutory data subject rights ("cannot contract out" of UK GDPR or DPA 2018 rights).',
+          example: 'A clause in an employment contract stating "you waive your right to submit a Subject Access Request" is legally void under s.186.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.198', part: 'Part 7', badge: 's.198',
+          title: 'Liability of directors etc.',
+          summary: 'Holds senior officers (directors, managers, secretaries) personally liable if a corporate data protection offence was committed with their consent, connivance, or neglect.',
+          example: 'If a company systematically commits s.170 data-selling offences and the managing director turned a blind eye, they can be prosecuted personally.',
+          offence: false, duaa: null
+        },
+        {
+          id: 's.204–206', part: 'Part 7', badge: 's.204–206',
+          title: 'Meaning of "health professional", "social work professional", and interpretation',
+          summary: 'Defines key professional roles referenced in exemptions (especially Schedule 3 serious harm tests) and provides general interpretation rules across the Act.',
+          example: 'A GP or registered nurse qualifies as a "health professional" under s.204 when assessing whether disclosing a medical file would cause serious harm.',
+          offence: false, duaa: null
+        },
+
+        // ================= SCHEDULES A1 & 1–4 =================
+        {
+          id: 'Sch. A1', part: 'Schedules', badge: 'Sch. A1',
+          title: 'Relevant International Law',
+          summary: 'Lists relevant international law sources supporting public-interest processing relied upon under UK GDPR Art. 6(3).',
+          example: 'A UK public body cites an international treaty recognised in Schedule A1 when establishing a lawful public-interest basis for data processing.',
+          offence: false,
+          duaa: 'NEW IN DUAA 2025: Inserted directly before Schedule 1 to clarify when international law can underpin UK GDPR public-interest processing.'
+        },
+        {
+          id: 'Sch. 1', part: 'Schedules', badge: 'Sch. 1 (Pts 1–4)',
+          title: 'Special Categories of Personal Data & Criminal Convictions Conditions',
+          summary: 'The crucial UK condition menu for Art. 9 & Art. 10 data: Part 1 (employment, health, social care, public health, research); Part 2 (23 substantial public interest conditions like safeguarding, fraud prevention, statutory functions, insurance); Part 3 (criminal convictions); Part 4 (Appropriate Policy Document rule).',
+          example: 'A UK bank sharing suspected fraudster details relies on Schedule 1 Part 2 (preventing/detecting unlawful acts) and maintains a Part 4 Appropriate Policy Document.',
+          offence: false, duaa: null
+        },
+        {
+          id: 'Sch. 2', part: 'Schedules', badge: 'Sch. 2',
+          title: 'Exemptions from the UK GDPR',
+          summary: 'Lists everyday exam-favourite exemptions from UK GDPR rights: crime & taxation, immigration, legal professional privilege, confidential references (given or received), management forecasting, exam scripts/marks, journalism/academic/artistic/literary purposes, and protection of rights of others.',
+          example: 'An HR team redacts a former manager’s confidential reference when responding to a SAR, applying Schedule 2 on a case-by-case basis.',
+          offence: false, duaa: null
+        },
+        {
+          id: 'Sch. 3', part: 'Schedules', badge: 'Sch. 3',
+          title: 'Exemptions: Health, Social Work, Education & Child Abuse Data',
+          summary: 'Provides tailored exemptions—most notably the "serious harm test"—allowing controllers to withhold health, social work, or education data if disclosure would seriously harm the physical or mental health of the data subject or another person.',
+          example: 'Before releasing a patient’s psychiatric notes in a SAR, an NHS Trust checks with the clinician under Schedule 3 to ensure disclosure will not cause serious harm.',
+          offence: false, duaa: null
+        },
+        {
+          id: 'Sch. 4', part: 'Schedules', badge: 'Sch. 4',
+          title: 'Exemptions: Disclosures Required by Law or Legal Proceedings',
+          summary: 'Exempts UK GDPR rules where disclosure is required by law or needed for legal proceedings, and preserves statutory prohibitions on disclosure (e.g. secrecy bars).',
+          example: 'A business facing a valid High Court witness summons discloses relevant personal data under Schedule 4 without breaching UK GDPR confidentiality restrictions.',
+          offence: false, duaa: null
+        }
+      ];
+
+      // =======================================================================
+      // STATE & PERSISTENCE
+      // =======================================================================
+      const STORAGE_KEY = 'dpa_2018_high_yield_studied_v1';
+      let studiedSet = new Set();
+      let activePart = 'all';
+      let activeStatus = 'all';
+      let searchQuery = '';
+
+      function loadProgress() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) studiedSet = new Set(parsed);
+          }
+        } catch (err) {
+          studiedSet = new Set();
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(studiedSet)));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function updateProgressUI() {
+        const total = ITEMS.length;
+        const done = studiedSet.size;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('progress-count').textContent = done + ' / ' + total + ' Studied';
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('progress-fill').style.width = pct + '%';
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =======================================================================
+      // FILTERING & RENDERING
+      // =======================================================================
+      function matchesFilters(item) {
+        if (activePart !== 'all' && item.part !== activePart) return false;
+
+        if (activeStatus === 'duaa' && !item.duaa) return false;
+        if (activeStatus === 'offence' && !item.offence) return false;
+        if (activeStatus === 'unstudied' && studiedSet.has(item.id)) return false;
+
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.toLowerCase().trim();
+          const haystack = [
+            item.id,
+            item.badge,
+            item.part,
+            item.title,
+            item.summary,
+            item.example,
+            item.duaa || '',
+            item.offence ? 'criminal offence' : ''
+          ].join(' ').toLowerCase();
+          if (haystack.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function render() {
+        const container = document.getElementById('sections-container');
+        const emptyState = document.getElementById('empty-state');
+        const filtered = ITEMS.filter(matchesFilters);
+
+        document.getElementById('showing-label').textContent = 'Showing ' + filtered.length + ' of ' + ITEMS.length;
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          emptyState.classList.add('visible');
+          return;
+        }
+        emptyState.classList.remove('visible');
+
+        const grouped = new Map();
+        for (let i = 0; i < filtered.length; i++) {
+          const it = filtered[i];
+          if (!grouped.has(it.part)) grouped.set(it.part, []);
+          grouped.get(it.part).push(it);
+        }
+
+        let html = '';
+        for (let g = 0; g < GROUPS.length; g++) {
+          const grp = GROUPS[g];
+          if (!grouped.has(grp.id)) continue;
+          const cards = grouped.get(grp.id);
+
+          html += '<section>';
+          html += '  <div class="part-header">';
+          html += '    <div>';
+          html += '      <h2>' + escapeHTML(grp.title) + '</h2>';
+          html += '      <p>' + escapeHTML(grp.subtitle) + '</p>';
+          html += '    </div>';
+          html += '    <span class="part-range">' + escapeHTML(grp.range) + '</span>';
+          html += '  </div>';
+          html += '  <div class="cards-grid">';
+
+          for (let c = 0; c < cards.length; c++) {
+            const item = cards[c];
+            const isStudied = studiedSet.has(item.id);
+            const cardClasses = 'card' + (isStudied ? ' is-studied' : '') + (item.offence ? ' is-offence' : '');
+
+            html += '<article class="' + cardClasses + '" data-card-id="' + escapeHTML(item.id) + '">';
+            html += '  <div class="card-top">';
+            html += '    <div class="badges">';
+            html += '      <span class="badge badge-sec">' + escapeHTML(item.badge) + '</span>';
+            html += '      <span class="badge badge-hy">High-Yield</span>';
+            if (item.offence) {
+              html += '  <span class="badge badge-offence">Criminal Offence</span>';
+            }
+            if (item.duaa) {
+              html += '  <span class="badge badge-duaa">★ DUAA 2025</span>';
+            }
+            html += '    </div>';
+            html += '    <button type="button" class="study-btn' + (isStudied ? ' studied' : '') + '" data-study-id="' + escapeHTML(item.id) + '" aria-pressed="' + isStudied + '">';
+            html += isStudied
+              ? '<span>✓</span><span>Studied</span>'
+              : '<span class="study-circle"></span><span>Mark studied</span>';
+            html += '    </button>';
+            html += '  </div>';
+
+            html += '  <h3 class="card-title">' + escapeHTML(item.title) + '</h3>';
+            html += '  <p class="card-summary"><strong>Plain-English Summary:</strong> ' + escapeHTML(item.summary) + '</p>';
+            html += '  <div class="example-box"><strong>UK Example:</strong> ' + escapeHTML(item.example) + '</div>';
+
+            if (item.duaa) {
+              html += '  <div class="duaa-box"><strong>DUAA 2025 Update:</strong> ' + escapeHTML(item.duaa) + '</div>';
+            }
+
+            html += '</article>';
+          }
+
+          html += '  </div>';
+          html += '</section>';
+        }
+
+        container.innerHTML = html;
+
+        // Bind Studied buttons
+        const studyButtons = container.querySelectorAll('[data-study-id]');
+        for (let i = 0; i < studyButtons.length; i++) {
+          studyButtons[i].addEventListener('click', function () {
+            const id = this.getAttribute('data-study-id');
+            const card = this.closest('.card');
+            if (studiedSet.has(id)) {
+              studiedSet.delete(id);
+            } else {
+              studiedSet.add(id);
+            }
+            saveProgress();
+            updateProgressUI();
+
+            const nowStudied = studiedSet.has(id);
+            this.classList.toggle('studied', nowStudied);
+            this.setAttribute('aria-pressed', String(nowStudied));
+            this.innerHTML = nowStudied
+              ? '<span>✓</span><span>Studied</span>'
+              : '<span class="study-circle"></span><span>Mark studied</span>';
+            if (card) card.classList.toggle('is-studied', nowStudied);
+
+            if (activeStatus === 'unstudied' && nowStudied) {
+              render();
+            }
+          });
+        }
+      }
+
+      function resetFilters() {
+        activePart = 'all';
+        activeStatus = 'all';
+        searchQuery = '';
+        const input = document.getElementById('search-input');
+        input.value = '';
+        document.getElementById('clear-search-btn').classList.remove('visible');
+
+        document.querySelectorAll('#part-pills .pill').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-part') === 'all');
+        });
+        document.querySelectorAll('#status-pills .pill').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-status') === 'all');
+        });
+        render();
+      }
+
+      // =======================================================================
+      // INIT
+      // =======================================================================
+      function init() {
+        loadProgress();
+        updateProgressUI();
+        render();
+
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-search-btn');
+
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = e.target.value;
+          clearBtn.classList.toggle('visible', searchQuery.length > 0);
+          render();
+        });
+
+        clearBtn.addEventListener('click', function () {
+          searchQuery = '';
+          searchInput.value = '';
+          clearBtn.classList.remove('visible');
+          searchInput.focus();
+          render();
+        });
+
+        // Part pills
+        document.querySelectorAll('#part-pills .pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            document.querySelectorAll('#part-pills .pill').forEach(function (p) {
+              p.classList.remove('active');
+            });
+            this.classList.add('active');
+            activePart = this.getAttribute('data-part');
+            render();
+          });
+        });
+
+        // Status pills
+        document.querySelectorAll('#status-pills .pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            document.querySelectorAll('#status-pills .pill').forEach(function (p) {
+              p.classList.remove('active');
+            });
+            this.classList.add('active');
+            activeStatus = this.getAttribute('data-status');
+            render();
+          });
+        });
+
+        // Jump to Criminal Offence chips
+        document.querySelectorAll('.offence-jump').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetId = this.getAttribute('data-jump');
+            resetFilters();
+            const el = document.querySelector('[data-card-id="' + targetId + '"]');
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              el.classList.remove('flash');
+              void el.offsetWidth;
+              el.classList.add('flash');
+            }
+          });
+        });
+
+        // Empty-state reset filters
+        document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+        // Reset progress modal
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('reset-progress-btn').addEventListener('click', function () {
+          modal.classList.add('visible');
+        });
+        document.getElementById('cancel-reset-btn').addEventListener('click', function () {
+          modal.classList.remove('visible');
+        });
+        document.getElementById('confirm-reset-btn').addEventListener('click', function () {
+          studiedSet.clear();
+          saveProgress();
+          updateProgressUI();
+          modal.classList.remove('visible');
+          render();
+        });
+
+        // Close modal on backdrop click
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.remove('visible');
+        });
+
+        // Back to top
+        const backTop = document.getElementById('back-top');
+        window.addEventListener('scroll', function () {
+          backTop.classList.toggle('visible', window.scrollY > 400);
+        });
+        backTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

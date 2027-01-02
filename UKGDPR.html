@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK GDPR — Complete 99 Articles Study Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0a1120',
+              900: '#0f172a',
+              850: '#131f38',
+              800: '#172554',
+              border: '#1e3a5f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a1120;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a5f;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    /* Hide scrollbar on horizontal filter pill strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth card hover */
+    .article-card {
+      background-color: #131f38;
+      border: 1px solid #1e3a5f;
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .article-card:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 8px 24px -10px rgba(56, 189, 248, 0.18);
+      transform: translateY(-1px);
+    }
+    .article-card.is-omitted {
+      background-color: #0e1628;
+      border-color: #192a44;
+    }
+    .article-card.is-omitted:hover {
+      border-color: #475569;
+      box-shadow: none;
+    }
+    .article-card.is-studied {
+      border-color: rgba(52, 211, 153, 0.45);
+      background-color: #112233;
+    }
+
+    /* Active pill styling */
+    .filter-pill.active {
+      background-color: #38bdf8;
+      color: #0a1120;
+      border-color: #38bdf8;
+      font-weight: 600;
+    }
+    .part-btn.active {
+      background-color: #1e3a5f;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, .sticky-controls, .no-print {
+        display: none !important;
+      }
+      .article-card, .article-card.is-omitted, .article-card.is-studied {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .text-slate-200, .text-slate-300, .text-white {
+        color: #0f172a !important;
+      }
+      .text-slate-400, .text-slate-500 {
+        color: #475569 !important;
+      }
+      .text-sky-400, .text-emerald-400, .text-amber-300 {
+        color: #0f172a !important;
+      }
+      .chapter-header {
+        background: #f1f5f9 !important;
+        border-color: #94a3b8 !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Hero Header -->
+  <header class="bg-[#0f172a] border-b border-[#1e3a5f] pt-6 pb-5 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#172554] border border-[#1e3a5f] text-xs font-medium text-sky-400 mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            UK GDPR • All 99 Articles • Includes DUAA 2025 Notes
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            UK GDPR — Complete 99 Articles Study Guide
+          </h1>
+          <p class="mt-1 text-sm sm:text-base text-slate-400 max-w-2xl">
+            Every article from <span class="text-slate-200 font-medium">Article 1 to Article 99</span> across all 11 official chapters, with plain-English summaries, practical UK examples, and Data (Use and Access) Act 2025 updates.
+          </p>
+        </div>
+
+        <!-- Study Progress Card -->
+        <div class="bg-[#131f38] border border-[#1e3a5f] rounded-xl p-4 min-w-[260px] sm:min-w-[300px]">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            <span>Study Progress</span>
+            <span id="progress-percent" class="text-emerald-400">0%</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-2">
+            <span id="progress-text" class="text-lg font-bold text-white">0 / 99 Articles Studied</span>
+            <button
+              id="reset-progress-btn"
+              type="button"
+              class="text-xs text-slate-400 hover:text-rose-400 transition underline underline-offset-2 cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+          <div class="w-full h-2.5 bg-[#0a1120] rounded-full overflow-hidden border border-[#1e3a5f]">
+            <div
+              id="progress-bar"
+              class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Interactive Controls Toolbar -->
+  <div class="sticky-controls sticky top-0 z-30 bg-[#0a1120]/95 backdrop-blur-md border-b border-[#1e3a5f] px-4 sm:px-6 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto space-y-3">
+      <!-- Top Row: Search + Part Toggle + Chapter Dropdown + Result Count -->
+      <div class="flex flex-col md:flex-row gap-2.5 md:items-center">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search article number, title, summary, or example (e.g. 'CCTV', '15', 'DUAA', 'NHS')..."
+            class="w-full bg-[#131f38] border border-[#1e3a5f] focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg pl-10 pr-9 py-2 text-sm text-slate-100 placeholder-slate-400 outline-none transition"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Part Toggle Buttons -->
+        <div class="inline-flex rounded-lg bg-[#131f38] border border-[#1e3a5f] p-0.5 shrink-0">
+          <button type="button" data-part="all" class="part-btn active px-3 py-1.5 text-xs font-medium rounded-md border border-transparent text-slate-300 hover:text-white transition cursor-pointer">
+            All 99
+          </button>
+          <button type="button" data-part="part1" class="part-btn px-3 py-1.5 text-xs font-medium rounded-md border border-transparent text-slate-300 hover:text-white transition cursor-pointer">
+            Part 1 (1–50)
+          </button>
+          <button type="button" data-part="part2" class="part-btn px-3 py-1.5 text-xs font-medium rounded-md border border-transparent text-slate-300 hover:text-white transition cursor-pointer">
+            Part 2 (51–99)
+          </button>
+        </div>
+
+        <!-- Showing Counter & Print Button -->
+        <div class="flex items-center justify-between md:justify-end gap-2 shrink-0">
+          <span id="showing-count" class="text-xs text-slate-400 whitespace-nowrap">Showing 99 of 99</span>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3 py-1.5 rounded-lg bg-[#131f38] hover:bg-[#172554] border border-[#1e3a5f] text-xs font-medium text-slate-300 hover:text-sky-400 transition cursor-pointer"
+            title="Print study guide"
+          >
+            Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Filter Pills (horizontal scroll on mobile) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filter-pills">
+        <button type="button" data-filter="all" class="filter-pill active shrink-0 px-3 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">All Chapters</button>
+        <button type="button" data-filter="status:active" class="filter-pill shrink-0 px-3 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-emerald-300 hover:border-emerald-400 transition cursor-pointer">Active UK Only</button>
+        <button type="button" data-filter="status:omitted" class="filter-pill shrink-0 px-3 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-400 hover:border-slate-400 transition cursor-pointer">Omitted EU Only</button>
+        <button type="button" data-filter="duaa" class="filter-pill shrink-0 px-3 py-1 rounded-full border border-amber-500/40 bg-amber-500/10 text-xs text-amber-300 hover:border-amber-400 transition cursor-pointer">★ DUAA 2025 Updated</button>
+        <span class="h-4 w-px bg-[#1e3a5f] mx-1 shrink-0"></span>
+        <button type="button" data-filter="ch:I" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. I</button>
+        <button type="button" data-filter="ch:II" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. II</button>
+        <button type="button" data-filter="ch:III" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. III</button>
+        <button type="button" data-filter="ch:IV" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. IV</button>
+        <button type="button" data-filter="ch:V" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. V</button>
+        <button type="button" data-filter="ch:VI" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. VI</button>
+        <button type="button" data-filter="ch:VII" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. VII</button>
+        <button type="button" data-filter="ch:VIII" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. VIII</button>
+        <button type="button" data-filter="ch:IX" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. IX</button>
+        <button type="button" data-filter="ch:X" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. X</button>
+        <button type="button" data-filter="ch:XI" class="filter-pill shrink-0 px-2.5 py-1 rounded-full border border-[#1e3a5f] bg-[#131f38] text-xs text-slate-300 hover:border-sky-400 transition cursor-pointer">Ch. XI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-[#131f38] border border-[#1e3a5f] rounded-2xl">
+      <div class="text-4xl mb-3">🔍</div>
+      <h2 class="text-lg font-bold text-white">No matching articles found</h2>
+      <p class="text-sm text-slate-400 mt-1 mb-4">Try clearing your search or switching back to "All Chapters" and "All 99".</p>
+      <button id="reset-filters-btn" type="button" class="px-4 py-2 rounded-lg bg-sky-400 text-[#0a1120] font-semibold text-sm hover:bg-sky-300 transition cursor-pointer">
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Chapters & Articles Rendered Here -->
+    <div id="articles-container" class="space-y-10"></div>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-[#131f38] border border-[#1e3a5f] rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-white">Reset Study Progress?</h3>
+      <p class="text-sm text-slate-400 mt-2">
+        This will uncheck all studied articles saved in your browser. This cannot be undone.
+      </p>
+      <div class="flex items-center justify-end gap-3 mt-6">
+        <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-lg bg-[#0f172a] border border-[#1e3a5f] text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-reset-btn" type="button" class="px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-sm font-semibold text-white transition cursor-pointer">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="no-print bg-[#0f172a] border-t border-[#1e3a5f] py-6 px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div>
+        UK GDPR Study Guide (Assimilated Regulation (EU) 2016/679 as amended by the UK Data Protection Act 2018 &amp; Data (Use and Access) Act 2025).
+      </div>
+      <div>
+        Progress saves automatically in your browser.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button
+    id="back-to-top"
+    type="button"
+    class="no-print hidden fixed bottom-5 right-5 z-40 p-3 rounded-full bg-sky-400 text-[#0a1120] shadow-lg hover:bg-sky-300 transition cursor-pointer"
+    aria-label="Back to top"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    // =========================================================================
+    // DATA: All 11 Official UK GDPR Chapters & All 99 Numbered Articles
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'I',
+        title: 'Chapter I: General Provisions',
+        range: 'Articles 1–4',
+        note: 'DUAA 2025 Note: Inserted Article 4A ("Further provisions about references to processing"), clarifying how references to processing and definitions align with the updated UK framework.'
+      },
+      {
+        id: 'II',
+        title: 'Chapter II: Principles',
+        range: 'Articles 5–11',
+        note: 'DUAA 2025 Note: Adds "recognised legitimate interests" under Article 6(1)(ea) (Annex 1) so organisations do not need to run a balancing test for specified public-interest purposes.'
+      },
+      {
+        id: 'III',
+        title: 'Chapter III: Rights of the Data Subject',
+        range: 'Articles 12–23',
+        note: 'DUAA 2025 Note: Adds Article 12A ("stop the clock" rules when seeking clarification/ID), clarifies reasonable and proportionate searches under Article 15, and replaces the strict Article 22 rule with Articles 22A–22D on automated decision-making.'
+      },
+      {
+        id: 'IV',
+        title: 'Chapter IV: Controller and Processor',
+        range: 'Articles 24–43',
+        note: 'Sets out accountability, security, data breach reporting, DPIAs, Data Protection Officers, codes of conduct, and certification.'
+      },
+      {
+        id: 'V',
+        title: 'Chapter V: Transfers of Personal Data to Third Countries or International Organisations',
+        range: 'Articles 44–50',
+        note: 'DUAA 2025 Note: Modernises international data transfers with a new "data protection test" (standards not materially lower than the UK) for adequacy regulations and transfer mechanisms.'
+      },
+      {
+        id: 'VI',
+        title: 'Chapter VI: The Commissioner (ICO)',
+        range: 'Articles 51–59',
+        note: 'Establishes the Information Commissioner’s Office (ICO) as the UK supervisory authority. EU-specific cross-border articles (54–56) are omitted in the UK GDPR.'
+      },
+      {
+        id: 'VII',
+        title: 'Chapter VII: Cooperation and Consistency',
+        range: 'Articles 60–76',
+        note: 'All articles in Chapter VII are omitted / not used in the UK GDPR because the UK is no longer part of the EU’s One-Stop-Shop or European Data Protection Board (EDPB).'
+      },
+      {
+        id: 'VIII',
+        title: 'Chapter VIII: Remedies, Liability and Penalties',
+        range: 'Articles 77–84',
+        note: 'Covers complaints to the ICO, judicial remedies, compensation, and administrative fines (up to £17.5m or 4% of global annual turnover).'
+      },
+      {
+        id: 'IX',
+        title: 'Chapter IX: Provisions Relating to Specific Processing Situations',
+        range: 'Articles 85–91',
+        note: 'Balances data protection with journalism, official documents, national IDs, employment, research/archiving, and professional secrecy.'
+      },
+      {
+        id: 'X',
+        title: 'Chapter X: Delegated Acts and Implementing Acts',
+        range: 'Articles 92–93',
+        note: 'Omitted / not used in the UK GDPR as these governed EU Commission procedural powers.'
+      },
+      {
+        id: 'XI',
+        title: 'Chapter XI: Final Provisions',
+        range: 'Articles 94–99',
+        note: 'Handles the transition from the old 1995 Directive, relationship with other laws, and entry into force.'
+      }
+    ];
+
+    const ARTICLES = [
+      // CHAPTER I (1–4)
+      {
+        num: 1, chapter: 'I', status: 'active',
+        title: 'Subject-matter and objectives',
+        summary: 'Defines what the UK GDPR is for: protecting individuals’ personal data while allowing that data to be used and moved responsibly in the UK.',
+        example: 'An NHS Trust uses patient records to deliver care safely while ensuring strict privacy safeguards are in place.'
+      },
+      {
+        num: 2, chapter: 'I', status: 'active',
+        title: 'Material scope',
+        summary: 'Explains what types of processing are covered—automated processing and organised paper filing systems—and excludes purely personal household activities.',
+        example: 'Keeping friends’ birthdays in your personal phone contacts is outside UK GDPR, whereas a London estate agent’s client CRM is covered.'
+      },
+      {
+        num: 3, chapter: 'I', status: 'active',
+        title: 'Territorial scope',
+        summary: 'Applies to organisations established in the UK, and also to overseas organisations offering goods/services to or monitoring people in the UK.',
+        example: 'A US-based fitness app that charges UK customers in GBP and tracks their UK running routes must comply with UK GDPR.'
+      },
+      {
+        num: 4, chapter: 'I', status: 'active',
+        title: 'Definitions',
+        summary: 'Defines key legal terms such as personal data, processing, controller, processor, consent, pseudonymisation, and personal data breach.',
+        example: 'A work email address (jane.smith@company.co.uk) and an IP address both count as "personal data" under Article 4.',
+        duaa: 'DUAA 2025: Inserted Art. 4A clarifying provisions on references to processing and related definitions.'
+      },
+
+      // CHAPTER II (5–11)
+      {
+        num: 5, chapter: 'II', status: 'active',
+        title: 'Principles relating to processing of personal data',
+        summary: 'Sets out the 7 core principles: lawfulness/fairness/transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity/confidentiality, and accountability.',
+        example: 'A Manchester retailer deletes unsuccessful job applicants’ CVs after 6 months rather than keeping them indefinitely.'
+      },
+      {
+        num: 6, chapter: 'II', status: 'active',
+        title: 'Lawfulness of processing',
+        summary: 'Requires at least one valid lawful basis before processing personal data: consent, contract, legal obligation, vital interests, public task, or legitimate interests.',
+        example: 'An online shop processes your delivery address under "contract" so it can send the parcel you bought.',
+        duaa: 'DUAA 2025: Adds "recognised legitimate interests" (Art. 6(1)(ea)), removing the balancing test for specified purposes like crime prevention, safeguarding, and emergencies.'
+      },
+      {
+        num: 7, chapter: 'II', status: 'active',
+        title: 'Conditions for consent',
+        summary: 'Where consent is used, it must be freely given, specific, informed, easy to prove, and just as easy to withdraw as it was to give.',
+        example: 'A UK newsletter uses an unticked opt-in box and puts a clear one-click "Unsubscribe" link in every email.'
+      },
+      {
+        num: 8, chapter: 'II', status: 'active',
+        title: 'Conditions applicable to child’s consent in relation to information society services',
+        summary: 'Sets the UK age of digital consent at 13 years old for online services relying on consent; below 13 requires parental authorisation.',
+        example: 'A gaming platform offering optional marketing to a 12-year-old in Leeds must obtain verified parental consent first.'
+      },
+      {
+        num: 9, chapter: 'II', status: 'active',
+        title: 'Processing of special categories of personal data',
+        summary: 'Prohibits processing sensitive data (health, race, religion, biometrics, sexual orientation, etc.) unless a specific exemption applies alongside an Article 6 basis.',
+        example: 'An employer records an employee’s allergy information to keep them safe at work using the employment/health condition.'
+      },
+      {
+        num: 10, chapter: 'II', status: 'active',
+        title: 'Processing of personal data relating to criminal convictions and offences',
+        summary: 'Restricts processing of criminal offence data so it can only happen under official authority or when specifically authorised by UK law (DPA 2018).',
+        example: 'A UK school runs enhanced DBS checks on new teachers because UK safeguarding law requires it.'
+      },
+      {
+        num: 11, chapter: 'II', status: 'active',
+        title: 'Processing which does not require identification',
+        summary: 'States that controllers do not have to collect extra information just to identify someone if the purpose no longer requires identification.',
+        example: 'A transport analytics firm holds anonymised/de-identified oyster card flow stats and does not need to collect extra names to comply.'
+      },
+
+      // CHAPTER III (12–23)
+      {
+        num: 12, chapter: 'III', status: 'active',
+        title: 'Transparent information, communication and modalities for the exercise of rights',
+        summary: 'Requires privacy notices and responses to rights requests to be clear, concise, accessible, free of charge, and usually answered within one month.',
+        example: 'A London gym answers a member’s data request within 30 days in plain English instead of burying it in legal jargon.',
+        duaa: 'DUAA 2025: Clarifies the "stop the clock" mechanism (Art. 12A) pausing the 1-month deadline while waiting for ID or clarification.'
+      },
+      {
+        num: 13, chapter: 'III', status: 'active',
+        title: 'Information to be provided where personal data are collected from the data subject',
+        summary: 'Lists what you must tell people when collecting their data directly (who you are, why you need it, lawful basis, retention, and their rights).',
+        example: 'A hotel reception check-in form includes a short privacy notice linking to the full policy on their website.'
+      },
+      {
+        num: 14, chapter: 'III', status: 'active',
+        title: 'Information to be provided where personal data have not been obtained from the data subject',
+        summary: 'Requires telling individuals what data you hold and where you got it from (usually within a month) when obtained from a third party.',
+        example: 'A recruitment agency adds a candidate’s profile sourced from a public LinkedIn job board and sends them a privacy notice promptly.'
+      },
+      {
+        num: 15, chapter: 'III', status: 'active',
+        title: 'Right of access by the data subject',
+        summary: 'Gives individuals the right to ask for a copy of their personal data and key details about how it is being used (Subject Access Request / SAR).',
+        example: 'A former employee submits a SAR to their HR department asking for copies of their appraisal emails and payroll records.',
+        duaa: 'DUAA 2025: Codifies that controllers only need to perform a "reasonable and proportionate" search when responding to a SAR.'
+      },
+      {
+        num: 16, chapter: 'III', status: 'active',
+        title: 'Right to rectification',
+        summary: 'Gives individuals the right to have inaccurate personal data corrected and incomplete data completed without undue delay.',
+        example: 'A bank customer notices their surname is misspelled on their mortgage account and asks the bank to fix it immediately.'
+      },
+      {
+        num: 17, chapter: 'III', status: 'active',
+        title: 'Right to erasure (‘right to be forgotten’)',
+        summary: 'Allows individuals to ask for their data to be deleted in certain cases, such as when it is no longer needed or consent is withdrawn.',
+        example: 'A shopper closes their account with an online clothing brand and asks them to erase their order profile (except tax records required by HMRC).'
+      },
+      {
+        num: 18, chapter: 'III', status: 'active',
+        title: 'Right to restriction of processing',
+        summary: 'Allows people to temporarily "freeze" how their data is used while a dispute over accuracy or lawful basis is resolved.',
+        example: 'While an insurer investigates a contested medical note on a claim, it restricts the file so it isn’t used for marketing or pricing.'
+      },
+      {
+        num: 19, chapter: 'III', status: 'active',
+        title: 'Notification obligation regarding rectification or erasure of personal data or restriction',
+        summary: 'Requires telling any third-party recipients if you rectify, erase, or restrict someone’s data, unless doing so is impossible or disproportionate.',
+        example: 'After fixing a customer’s wrong home address, a utility company notifies its contracted postal fulfilment provider.'
+      },
+      {
+        num: 20, chapter: 'III', status: 'active',
+        title: 'Right to data portability',
+        summary: 'Lets individuals obtain and reuse their personal data across different services in a structured, machine-readable format (for consent/contract automated data).',
+        example: 'A customer downloads a CSV of their broadband usage or music playlists to move to a competing UK provider.'
+      },
+      {
+        num: 21, chapter: 'III', status: 'active',
+        title: 'Right to object',
+        summary: 'Gives individuals the right to object to processing based on legitimate interests or public task, and an absolute right to stop direct marketing.',
+        example: 'A homeowner clicks "opt out" to stop a local estate agent from sending further legitimate-interest marketing letters.'
+      },
+      {
+        num: 22, chapter: 'III', status: 'active',
+        title: 'Automated individual decision-making, including profiling',
+        summary: 'Protects individuals from solely automated decisions producing legal or similarly significant effects, requiring human review and explanation safeguards.',
+        example: 'An applicant automatically rejected by an AI loan-scoring tool can request a human underwriter to review the decision.',
+        duaa: 'DUAA 2025: Replaced by Art. 22A–22D, loosening restrictions on non-special-category ADM while keeping strict safeguards and transparency rights.'
+      },
+      {
+        num: 23, chapter: 'III', status: 'active',
+        title: 'Restrictions',
+        summary: 'Allows UK law (via DPA 2018 exemptions) to restrict certain rights where necessary for national security, crime prevention, legal privilege, or regulatory functions.',
+        example: 'Police investigating a fraud suspect do not have to disclose evidence files under a Subject Access Request if it would prejudice the investigation.'
+      },
+
+      // CHAPTER IV (24–43)
+      {
+        num: 24, chapter: 'IV', status: 'active',
+        title: 'Responsibility of the controller',
+        summary: 'Requires controllers to put in place appropriate technical and organisational measures—and be able to prove—that they comply with UK GDPR.',
+        example: 'A Bristol SaaS firm maintains written privacy policies, staff training logs, and regular compliance audits.'
+      },
+      {
+        num: 25, chapter: 'IV', status: 'active',
+        title: 'Data protection by design and by default',
+        summary: 'Requires building privacy into systems from the start and ensuring default settings only collect and share the minimum data needed.',
+        example: 'A new social networking app sets newly created user profiles to "Private" by default instead of "Public".'
+      },
+      {
+        num: 26, chapter: 'IV', status: 'active',
+        title: 'Joint controllers',
+        summary: 'Where two or more controllers jointly decide why and how to process data, they must agree and document their respective responsibilities transparently.',
+        example: 'Two UK universities running a shared clinical research database sign a joint controller agreement clarifying who handles SARs.'
+      },
+      {
+        num: 27, chapter: 'IV', status: 'active',
+        title: 'Representatives of controllers or processors not established in the United Kingdom',
+        summary: 'Overseas organisations subject to UK GDPR with no UK office must generally appoint a UK representative as a local contact point.',
+        example: 'A Canadian ed-tech platform selling courses to UK schools appoints a London-based privacy consultancy as its UK Representative.'
+      },
+      {
+        num: 28, chapter: 'IV', status: 'active',
+        title: 'Processor',
+        summary: 'Requires controllers to only use processors offering strong security guarantees and to bind them with a written data processing contract.',
+        example: 'A UK retailer signs a Data Processing Agreement (DPA) with its cloud payroll provider detailing security duties and breach notice rules.'
+      },
+      {
+        num: 29, chapter: 'IV', status: 'active',
+        title: 'Processing under the authority of the controller or processor',
+        summary: 'Ensures anyone acting under a controller or processor (like employees) only processes personal data according to clear instructions.',
+        example: 'A receptionist at a dental clinic may only look up patient files needed to book appointments, not browse celebrities’ records.'
+      },
+      {
+        num: 30, chapter: 'IV', status: 'active',
+        title: 'Records of processing activities (RoPA)',
+        summary: 'Requires most organisations (especially 250+ staff or regular/high-risk processing) to keep an internal inventory of what data they process and why.',
+        example: 'An HR team keeps a spreadsheet logging payroll, recruitment, and CCTV systems along with retention periods and security controls.'
+      },
+      {
+        num: 31, chapter: 'IV', status: 'active',
+        title: 'Cooperation with the Commissioner',
+        summary: 'Requires controllers, processors, and their representatives to cooperate with the ICO whenever requested in carrying out its duties.',
+        example: 'A company promptly responds to an ICO information notice asking how it stores customer payment tokens.'
+      },
+      {
+        num: 32, chapter: 'IV', status: 'active',
+        title: 'Security of processing',
+        summary: 'Requires appropriate technical and organisational security (encryption, access controls, backups, testing) matching the level of risk.',
+        example: 'A physical security team protects office CCTV footage with strong encryption, role-based access, and multi-factor authentication.'
+      },
+      {
+        num: 33, chapter: 'IV', status: 'active',
+        title: 'Notification of a personal data breach to the Commissioner',
+        summary: 'Requires reporting a personal data breach to the ICO without undue delay and within 72 hours unless it is unlikely to risk people’s rights.',
+        example: 'A courier loses an unencrypted laptop containing 5,000 customer addresses and notifies the ICO within 72 hours via the online portal.'
+      },
+      {
+        num: 34, chapter: 'IV', status: 'active',
+        title: 'Communication of a personal data breach to the data subject',
+        summary: 'Requires directly notifying affected individuals without undue delay whenever a breach is likely to result in a high risk to them.',
+        example: 'After a cyber-attack exposes bank account details and passwords, a UK fintech emails all affected users urging them to reset credentials.'
+      },
+      {
+        num: 35, chapter: 'IV', status: 'active',
+        title: 'Data protection impact assessment (DPIA)',
+        summary: 'Requires assessing and mitigating privacy risks before starting processing likely to create a high risk (e.g. large-scale monitoring or new tech).',
+        example: 'Before installing facial recognition CCTV cameras at a busy shopping centre, the operator completes a detailed DPIA.'
+      },
+      {
+        num: 36, chapter: 'IV', status: 'active',
+        title: 'Prior consultation',
+        summary: 'Requires consulting the ICO before starting processing if a DPIA shows high risk remains that the organisation cannot sufficiently reduce.',
+        example: 'A council planning a novel automated fraud-detection tool asks the ICO for formal feedback when residual risks stay high.'
+      },
+      {
+        num: 37, chapter: 'IV', status: 'active',
+        title: 'Designation of the data protection officer (DPO)',
+        summary: 'Requires public bodies and organisations doing large-scale monitoring or special-category processing to appoint a qualified DPO.',
+        example: 'An NHS Foundation Trust appoints a dedicated DPO to oversee clinical and staff data protection compliance.'
+      },
+      {
+        num: 38, chapter: 'IV', status: 'active',
+        title: 'Position of the data protection officer',
+        summary: 'Protects the DPO’s independence: they must be involved early, given resources, report to top management, and never be penalised for doing their job.',
+        example: 'The DPO reports directly to the Board of Directors and cannot be dismissed for advising against a risky marketing campaign.'
+      },
+      {
+        num: 39, chapter: 'IV', status: 'active',
+        title: 'Tasks of the data protection officer',
+        summary: 'Outlines the DPO’s core duties: advising staff, monitoring compliance, training, advising on DPIAs, and acting as the ICO contact point.',
+        example: 'The DPO reviews a vendor contract, runs annual phishing/GDPR training, and leads communications during an ICO inquiry.'
+      },
+      {
+        num: 40, chapter: 'IV', status: 'active',
+        title: 'Codes of conduct',
+        summary: 'Encourages industry associations to create sector-specific codes of conduct approved by the ICO to demonstrate tailored compliance.',
+        example: 'A UK trade body for market research firms publishes an ICO-approved code covering anonymisation standards.'
+      },
+      {
+        num: 41, chapter: 'IV', status: 'active',
+        title: 'Monitoring of approved codes of conduct',
+        summary: 'Sets out how accredited independent bodies monitor organisations’ compliance with an approved code of conduct.',
+        example: 'An independent monitoring body audits member clinics each year to verify they follow the approved healthcare code.'
+      },
+      {
+        num: 42, chapter: 'IV', status: 'active',
+        title: 'Certification',
+        summary: 'Establishes voluntary UK GDPR certification schemes and privacy seals to help organisations prove compliance to customers.',
+        example: 'A UK cloud backup provider earns an ICO-approved certification seal showing its security processes meet strict standards.'
+      },
+      {
+        num: 43, chapter: 'IV', status: 'active',
+        title: 'Certification bodies',
+        summary: 'Specifies how certification bodies must be accredited (e.g. by UKAS) to issue and renew data protection certifications.',
+        example: 'UKAS accredits an auditing firm to inspect and certify software vendors against a UK privacy scheme.'
+      },
+
+      // CHAPTER V (44–50)
+      {
+        num: 44, chapter: 'V', status: 'active',
+        title: 'General principle for transfers',
+        summary: 'States that personal data may only be transferred outside the UK if the protection guaranteed by UK GDPR is not undermined.',
+        example: 'Before hosting UK employee HR files on a server in a non-adequate country, a firm checks Chapter V rules apply.',
+        duaa: 'DUAA 2025: Replaces the old strict equivalence wording with the flexible "data protection test" across international transfer provisions.'
+      },
+      {
+        num: 45, chapter: 'V', status: 'active',
+        title: 'Transfers on the basis of adequacy regulations',
+        summary: 'Allows free data flows to countries or territories covered by UK adequacy regulations (e.g. EEA, Japan, UK-US Data Bridge).',
+        example: 'A London agency transfers client analytics data to a partner in Dublin, Ireland without extra contracts due to adequacy.',
+        duaa: 'DUAA 2025: Updates adequacy assessments to use the "not materially lower" data protection test (Art. 45A–45C).'
+      },
+      {
+        num: 46, chapter: 'V', status: 'active',
+        title: 'Transfers subject to appropriate safeguards',
+        summary: 'Where no adequacy regulation exists, allows transfers using approved safeguards such as the UK IDTA, Addendum, or Binding Corporate Rules.',
+        example: 'A UK retailer signs the UK International Data Transfer Agreement (IDTA) before sending support tickets to a helpdesk in India.',
+        duaa: 'DUAA 2025: Clarifies the "data protection test" when controllers evaluate safeguards for restricted transfers.'
+      },
+      {
+        num: 47, chapter: 'V', status: 'active',
+        title: 'Binding corporate rules (BCRs)',
+        summary: 'Allows multinational corporate groups to move personal data internally worldwide under strict ICO-approved internal privacy rules.',
+        example: 'A global bank headquartered in Canary Wharf uses UK BCRs to share staff records safely with its offices in Singapore and Brazil.'
+      },
+      {
+        num: 48, chapter: 'V', status: 'active',
+        title: 'Transfers or disclosures not authorised by law',
+        summary: 'Foreign court orders demanding UK personal data cannot be recognised unless backed by an international agreement (like a Mutual Legal Assistance Treaty).',
+        example: 'A UK hosting company refuses an informal overseas court subpoena unless properly routed through UK legal assistance channels.'
+      },
+      {
+        num: 49, chapter: 'V', status: 'active',
+        title: 'Derogations for specific situations',
+        summary: 'Provides narrow one-off exceptions (like explicit consent, performing a contract, or legal claims) when neither adequacy nor safeguards apply.',
+        example: 'A UK travel agent sends a holidaymaker’s passport details to a remote resort abroad to fulfil their requested hotel booking.'
+      },
+      {
+        num: 50, chapter: 'V', status: 'active',
+        title: 'International cooperation for the protection of personal data',
+        summary: 'Encourages the UK government and ICO to cooperate with overseas data protection regulators to share best practices and enforce laws.',
+        example: 'The ICO works alongside regulators in Australia and Canada to investigate a global social media data scraping incident.'
+      },
+
+      // CHAPTER VI (51–59)
+      {
+        num: 51, chapter: 'VI', status: 'active',
+        title: 'Supervisory authority (the Commissioner)',
+        summary: 'Designates the Information Commissioner (ICO) as the UK’s independent supervisory authority responsible for monitoring and enforcing UK GDPR.',
+        example: 'A citizen worried about unlawful spam calls or mishandled CCTV reports the business directly to the ICO.'
+      },
+      {
+        num: 52, chapter: 'VI', status: 'active',
+        title: 'Independence',
+        summary: 'Guarantees that the Commissioner acts with complete independence and is free from external political or commercial influence.',
+        example: 'The ICO can independently investigate a UK government department over a data breach without ministerial interference.'
+      },
+      {
+        num: 53, chapter: 'VI', status: 'active',
+        title: 'General conditions for the members of the supervisory authority',
+        summary: 'Sets out requirements for how the Commissioner is appointed in the UK (referencing the Data Protection Act 2018).',
+        example: 'The Information Commissioner is appointed through a transparent public recruitment process under UK statutory rules.'
+      },
+      {
+        num: 54, chapter: 'VI', status: 'omitted',
+        title: 'Rules on the establishment of the supervisory authority',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this governed Member State laws setting up national supervisory authorities; UK equivalents sit in DPA 2018.',
+        example: 'Not applicable in UK GDPR — see Data Protection Act 2018 Part 5 for ICO establishment provisions.'
+      },
+      {
+        num: 55, chapter: 'VI', status: 'omitted',
+        title: 'Competence',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this divided jurisdiction between multiple EU national regulators.',
+        example: 'Not applicable in UK GDPR — the ICO is the sole UK supervisory authority.'
+      },
+      {
+        num: 56, chapter: 'VI', status: 'omitted',
+        title: 'Competence of the lead supervisory authority',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this created the "One-Stop-Shop" lead regulator rule for cross-border EU processing.',
+        example: 'Not applicable in UK GDPR — organisations operating in both the UK and EU deal with the ICO and EU regulators separately.'
+      },
+      {
+        num: 57, chapter: 'VI', status: 'active',
+        title: 'Tasks',
+        summary: 'Lists the ICO’s core tasks: enforcing compliance, raising public awareness, handling complaints, advising Parliament, and approving codes/clauses.',
+        example: 'The ICO publishes free plain-English guidance on CCTV signage and handles tens of thousands of public complaints every year.'
+      },
+      {
+        num: 58, chapter: 'VI', status: 'active',
+        title: 'Powers',
+        summary: 'Gives the ICO investigative powers (audits, information notices), corrective powers (warnings, bans, fines), and advisory/authorisation powers.',
+        example: 'The ICO issues an enforcement notice ordering a company to stop using unlawful biometric time-clock scanning on staff.'
+      },
+      {
+        num: 59, chapter: 'VI', status: 'active',
+        title: 'Activity reports',
+        summary: 'Requires the Commissioner to publish an annual report detailing activities, enforcement actions, and breaches handled.',
+        example: 'The ICO lays its Annual Report before the UK Parliament each summer summarising fines issued and complaint trends.'
+      },
+
+      // CHAPTER VII (60–76) — ALL OMITTED IN UK GDPR
+      {
+        num: 60, chapter: 'VII', status: 'omitted',
+        title: 'Cooperation between the lead supervisory authority and the other supervisory authorities concerned',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this governed cooperation between EU national regulators under the One-Stop-Shop.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 61, chapter: 'VII', status: 'omitted',
+        title: 'Mutual assistance',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this required EU regulators to share information and conduct joint inquiries.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 62, chapter: 'VII', status: 'omitted',
+        title: 'Joint operations of supervisory authorities',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this allowed joint investigations across multiple EU Member States.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 63, chapter: 'VII', status: 'omitted',
+        title: 'Consistency mechanism',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this ensured consistent application of GDPR across all EU countries.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 64, chapter: 'VII', status: 'omitted',
+        title: 'Opinion of the Board',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this covered opinions issued by the European Data Protection Board (EDPB).',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 65, chapter: 'VII', status: 'omitted',
+        title: 'Dispute resolution by the Board',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this gave the EDPB power to issue binding decisions resolving regulator disputes.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 66, chapter: 'VII', status: 'omitted',
+        title: 'Urgency procedure',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this let regulators take urgent temporary measures outside the normal consistency process.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 67, chapter: 'VII', status: 'omitted',
+        title: 'Exchange of information',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this governed standardised electronic info sharing among EU regulators.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 68, chapter: 'VII', status: 'omitted',
+        title: 'European Data Protection Board',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this formally established the EDPB as an EU body.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 69, chapter: 'VII', status: 'omitted',
+        title: 'Independence (EDPB)',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this guaranteed the independence of the European Data Protection Board.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 70, chapter: 'VII', status: 'omitted',
+        title: 'Tasks of the Board',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this listed the EDPB’s duties such as publishing EU-wide guidance.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 71, chapter: 'VII', status: 'omitted',
+        title: 'Reports (EDPB)',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this required the EDPB to publish an annual activity report.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 72, chapter: 'VII', status: 'omitted',
+        title: 'Procedure (EDPB)',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this set EDPB voting rules and rules of procedure.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 73, chapter: 'VII', status: 'omitted',
+        title: 'Chair (EDPB)',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this covered electing the Chair and deputy chairs of the EDPB.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 74, chapter: 'VII', status: 'omitted',
+        title: 'Tasks of the Chair',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this described the responsibilities of the EDPB Chair.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 75, chapter: 'VII', status: 'omitted',
+        title: 'Secretariat (EDPB)',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this provided a secretariat to support the EDPB.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 76, chapter: 'VII', status: 'omitted',
+        title: 'Confidentiality (EDPB)',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this governed confidentiality of EDPB discussions.',
+        example: 'Not applicable in UK GDPR.'
+      },
+
+      // CHAPTER VIII (77–84)
+      {
+        num: 77, chapter: 'VIII', status: 'active',
+        title: 'Right to lodge a complaint with the Commissioner',
+        summary: 'Gives individuals the right to complain directly to the ICO if they believe their personal data has been mishandled.',
+        example: 'A customer who never received a response to their SAR files a free complaint on the ICO website.'
+      },
+      {
+        num: 78, chapter: 'VIII', status: 'active',
+        title: 'Right to an effective judicial remedy against the Commissioner',
+        summary: 'Allows individuals and organisations to challenge legally binding decisions of the ICO (or its failure to act) before a UK court/tribunal.',
+        example: 'A business fined by the ICO appeals the penalty notice to the First-tier Tribunal (Information Rights).'
+      },
+      {
+        num: 79, chapter: 'VIII', status: 'active',
+        title: 'Right to an effective judicial remedy against a controller or processor',
+        summary: 'Gives individuals the right to take a controller or processor to court if they believe their UK GDPR rights were infringed.',
+        example: 'An individual asks a UK court for a compliance order forcing an employer to honour an unlawfully refused erasure request.'
+      },
+      {
+        num: 80, chapter: 'VIII', status: 'active',
+        title: 'Representation of data subjects',
+        summary: 'Allows individuals to mandate a non-profit privacy body or organisation to lodge complaints or exercise rights on their behalf.',
+        example: 'A consumer rights charity represents a group of affected UK customers in a collective data protection complaint.'
+      },
+      {
+        num: 81, chapter: 'VIII', status: 'omitted',
+        title: 'Suspension of proceedings',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this coordinated parallel court cases across different EU Member States.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 82, chapter: 'VIII', status: 'active',
+        title: 'Right to compensation and liability',
+        summary: 'Gives anyone who suffers material (financial) or non-material (distress) damage from an infringement the right to claim compensation.',
+        example: 'A clinic accidentally emails a patient’s private therapy notes to the wrong recipient, who claims compensation for distress.'
+      },
+      {
+        num: 83, chapter: 'VIII', status: 'active',
+        title: 'General conditions for imposing administrative fines',
+        summary: 'Sets the two-tier UK GDPR fine limits: up to £8.7m / 2% global turnover for lower infringements, and up to £17.5m / 4% for serious infringements.',
+        example: 'A major airline suffers a preventable payment breach affecting millions of cards and faces a multi-million-pound ICO fine.'
+      },
+      {
+        num: 84, chapter: 'VIII', status: 'active',
+        title: 'Penalties',
+        summary: 'Allows the UK to set additional criminal or civil penalties in national law (e.g. DPA 2018 offences like unlawfully obtaining personal data).',
+        example: 'An employee illegally downloads a client database before quitting and is prosecuted under Section 170 of the Data Protection Act 2018.'
+      },
+
+      // CHAPTER IX (85–91)
+      {
+        num: 85, chapter: 'IX', status: 'active',
+        title: 'Processing and freedom of expression and information',
+        summary: 'Balances data protection with freedom of speech—providing special exemptions for journalism, academic, artistic, and literary work.',
+        example: 'A UK investigative journalist does not have to notify a politician before publishing an article in the public interest.'
+      },
+      {
+        num: 86, chapter: 'IX', status: 'active',
+        title: 'Processing and public access to official documents',
+        summary: 'Allows public authorities to disclose official documents containing personal data when required under laws like the Freedom of Information Act.',
+        example: 'A local council releases minutes of a public planning committee meeting following a lawful FOI request.'
+      },
+      {
+        num: 87, chapter: 'IX', status: 'omitted',
+        title: 'Processing of the national identification number',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this let EU countries set special rules for national ID card numbers.',
+        example: 'Not applicable in UK GDPR — UK does not use a single national ID card scheme.'
+      },
+      {
+        num: 88, chapter: 'IX', status: 'omitted',
+        title: 'Processing in the context of employment',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this allowed Member States to set specific workplace data rules; UK employment rules sit in general UK GDPR + DPA 2018.',
+        example: 'Not applicable as a standalone UK GDPR article — employers follow core Articles 5–6 and ICO employment guidance.'
+      },
+      {
+        num: 89, chapter: 'IX', status: 'active',
+        title: 'Safeguards and derogations relating to processing for archiving, research or statistical purposes',
+        summary: 'Allows limited flexibility for scientific research, historical archiving, and statistics when proper safeguards (like pseudonymisation) are applied.',
+        example: 'A UK university analyses pseudonymised NHS cancer statistics to improve future screening programmes.'
+      },
+      {
+        num: 90, chapter: 'IX', status: 'omitted',
+        title: 'Obligations of secrecy',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this let Member States regulate supervisory access to data bound by professional secrecy.',
+        example: 'Not applicable in UK GDPR — legal professional privilege and secrecy exemptions are set in DPA 2018.'
+      },
+      {
+        num: 91, chapter: 'IX', status: 'omitted',
+        title: 'Existing data protection rules of churches and religious associations',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this allowed churches with pre-existing rules to keep them under supervision.',
+        example: 'Not applicable in UK GDPR — UK religious organisations comply directly with standard UK GDPR.'
+      },
+
+      // CHAPTER X (92–93)
+      {
+        num: 92, chapter: 'X', status: 'omitted',
+        title: 'Exercise of the delegation',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this governed the European Commission’s power to adopt delegated acts.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 93, chapter: 'X', status: 'omitted',
+        title: 'Committee procedure',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this governed EU committee procedures assisting the European Commission.',
+        example: 'Not applicable in UK GDPR.'
+      },
+
+      // CHAPTER XI (94–99)
+      {
+        num: 94, chapter: 'XI', status: 'active',
+        title: 'Repeal of Directive 95/46/EC',
+        summary: 'Records the formal repeal of the old 1995 EU Data Protection Directive, which GDPR replaced.',
+        example: 'Contracts still referencing the old 1995 Directive or 1998 UK Act should be read as referring to the UK GDPR.'
+      },
+      {
+        num: 95, chapter: 'XI', status: 'active',
+        title: 'Relationship with Directive 2002/58/EC (ePrivacy / PECR)',
+        summary: 'Ensures UK GDPR does not add duplicate obligations where specific ePrivacy rules (the UK’s PECR) already apply to cookies and electronic marketing.',
+        example: 'A UK online shop follows PECR rules for SMS marketing and cookie banners alongside UK GDPR for personal data.'
+      },
+      {
+        num: 96, chapter: 'XI', status: 'active',
+        title: 'Relationship with previously concluded Agreements',
+        summary: 'Preserves international agreements involving personal data transfers that were already in force before 24 May 2016.',
+        example: 'Legacy bilateral law-enforcement data sharing treaties signed before May 2016 remain valid until amended.'
+      },
+      {
+        num: 97, chapter: 'XI', status: 'omitted',
+        title: 'Commission reports',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this required the European Commission to submit periodic review reports to the EU Parliament.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 98, chapter: 'XI', status: 'omitted',
+        title: 'Review of other Union legal acts on data protection',
+        summary: 'Omitted / Not used in UK GDPR. In the EU GDPR, this required the Commission to review other EU data protection laws.',
+        example: 'Not applicable in UK GDPR.'
+      },
+      {
+        num: 99, chapter: 'XI', status: 'active',
+        title: 'Entry into force and application',
+        summary: 'Records that the regulation entered into force in May 2016 and became legally applicable across the UK on 25 May 2018 (later retained in UK law post-Brexit).',
+        example: 'UK organisations have been legally required to comply with these principles and rights since 25 May 2018.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'uk_gdpr_99_studied_v1';
+    let studiedSet = new Set();
+    let currentFilter = 'all';
+    let currentPart = 'all';
+    let searchQuery = '';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) studiedSet = new Set(arr);
+        }
+      } catch (err) {
+        studiedSet = new Set();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...studiedSet]));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function updateProgressUI() {
+      const count = studiedSet.size;
+      const total = ARTICLES.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progress-text').textContent = `${count} / ${total} Articles Studied`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // FILTERING & RENDERING
+    // =========================================================================
+    function matchesFilters(article) {
+      // Part toggle filter
+      if (currentPart === 'part1' && article.num > 50) return false;
+      if (currentPart === 'part2' && article.num < 51) return false;
+
+      // Pill filter
+      if (currentFilter === 'status:active' && article.status !== 'active') return false;
+      if (currentFilter === 'status:omitted' && article.status !== 'omitted') return false;
+      if (currentFilter === 'duaa' && !article.duaa) return false;
+      if (currentFilter.startsWith('ch:')) {
+        const chId = currentFilter.split(':')[1];
+        if (article.chapter !== chId) return false;
+      }
+
+      // Live search
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase().trim();
+        const haystack = [
+          `article ${article.num}`,
+          `${article.num}`,
+          article.title,
+          article.summary,
+          article.example,
+          article.duaa || '',
+          article.status === 'omitted' ? 'omitted not used eu' : 'active uk'
+        ].join(' ').toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const container = document.getElementById('articles-container');
+      const emptyState = document.getElementById('empty-state');
+      const filtered = ARTICLES.filter(matchesFilters);
+
+      document.getElementById('showing-count').textContent = `Showing ${filtered.length} of ${ARTICLES.length}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      // Group filtered articles by chapter
+      const grouped = new Map();
+      for (const art of filtered) {
+        if (!grouped.has(art.chapter)) grouped.set(art.chapter, []);
+        grouped.get(art.chapter).push(art);
+      }
+
+      let html = '';
+      for (const ch of CHAPTERS) {
+        if (!grouped.has(ch.id)) continue;
+        const list = grouped.get(ch.id);
+
+        html += `
+          <section class="space-y-4">
+            <div class="chapter-header bg-[#0f172a] border border-[#1e3a5f] rounded-xl p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <h2 class="text-lg sm:text-xl font-bold text-white">${escapeHTML(ch.title)}</h2>
+                <span class="text-xs font-semibold text-sky-400 bg-[#172554] border border-[#1e3a5f] px-2.5 py-0.5 rounded-full w-fit">${escapeHTML(ch.range)}</span>
+              </div>
+              ${ch.note ? `<p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHTML(ch.note)}</p>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${list.map(renderCard).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      // Bind studied checkboxes
+      container.querySelectorAll('.study-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const num = Number(btn.dataset.article);
+          if (studiedSet.has(num)) {
+            studiedSet.delete(num);
+          } else {
+            studiedSet.add(num);
+          }
+          saveProgress();
+          updateProgressUI();
+
+          // Update card UI directly without full rerender flicker
+          const card = btn.closest('.article-card');
+          const isNowStudied = studiedSet.has(num);
+          card.classList.toggle('is-studied', isNowStudied);
+          btn.setAttribute('aria-pressed', String(isNowStudied));
+          btn.className = isNowStudied
+            ? 'study-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition cursor-pointer shrink-0'
+            : 'study-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#0f172a] text-slate-400 border border-[#1e3a5f] hover:border-emerald-400/50 hover:text-emerald-300 transition cursor-pointer shrink-0';
+          btn.innerHTML = isNowStudied
+            ? '<span>✓</span><span>Studied</span>'
+            : '<span class="w-2.5 h-2.5 rounded-full border border-slate-500 inline-block"></span><span>Mark studied</span>';
+        });
+      });
+    }
+
+    function renderCard(art) {
+      const isStudied = studiedSet.has(art.num);
+      const isOmitted = art.status === 'omitted';
+
+      return `
+        <article class="article-card rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${isOmitted ? 'is-omitted' : ''} ${isStudied ? 'is-studied' : ''}">
+          <div class="space-y-2.5">
+            <!-- Top Badges & Studied Toggle -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${isOmitted ? 'bg-slate-800 text-slate-400 border border-slate-700' : 'bg-[#172554] text-sky-400 border border-[#1e3a5f]'}">
+                  Article ${art.num}
+                </span>
+                ${isOmitted ? `
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800/80 text-slate-400 border border-slate-700">
+                    Omitted / Not used in UK GDPR
+                  </span>
+                ` : ''}
+                ${art.duaa ? `
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    ★ DUAA 2025
+                  </span>
+                ` : ''}
+              </div>
+
+              <button
+                type="button"
+                data-article="${art.num}"
+                aria-pressed="${isStudied}"
+                class="${isStudied
+                  ? 'study-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition cursor-pointer shrink-0'
+                  : 'study-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#0f172a] text-slate-400 border border-[#1e3a5f] hover:border-emerald-400/50 hover:text-emerald-300 transition cursor-pointer shrink-0'}"
+              >
+                ${isStudied
+                  ? '<span>✓</span><span>Studied</span>'
+                  : '<span class="w-2.5 h-2.5 rounded-full border border-slate-500 inline-block"></span><span>Mark studied</span>'}
+              </button>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-base font-bold leading-snug ${isOmitted ? 'text-slate-300' : 'text-white'}">
+              ${escapeHTML(art.title)}
+            </h3>
+
+            <!-- What it does -->
+            <p class="text-sm leading-relaxed ${isOmitted ? 'text-slate-400' : 'text-slate-300'}">
+              <span class="font-semibold ${isOmitted ? 'text-slate-400' : 'text-sky-400'}">What it does:</span>
+              ${escapeHTML(art.summary)}
+            </p>
+
+            <!-- Example -->
+            ${!isOmitted ? `
+              <div class="rounded-lg bg-[#0f172a]/80 border border-[#1e3a5f] px-3 py-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-semibold text-emerald-400">Example:</span>
+                ${escapeHTML(art.example)}
+              </div>
+            ` : `
+              <p class="text-xs text-slate-500 italic">${escapeHTML(art.example)}</p>
+            `}
+
+            <!-- DUAA 2025 Note -->
+            ${art.duaa ? `
+              <div class="rounded-lg bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-xs text-amber-200 leading-relaxed">
+                <span class="font-semibold text-amber-300">DUAA 2025 Update:</span>
+                ${escapeHTML(art.duaa.replace(/^DUAA 2025:\s*/i, ''))}
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function init() {
+      loadProgress();
+      updateProgressUI();
+      render();
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        searchInput.focus();
+        render();
+      });
+
+      // Filter pills
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentFilter = pill.dataset.filter;
+          render();
+        });
+      });
+
+      // Part toggle (All 99 / Part 1 / Part 2)
+      document.querySelectorAll('.part-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentPart = btn.dataset.part;
+          render();
+        });
+      });
+
+      // Reset Filters button (empty state)
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        currentFilter = 'all';
+        currentPart = 'all';
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.filter === 'all'));
+        document.querySelectorAll('.part-btn').forEach(b => b.classList.toggle('active', b.dataset.part === 'all'));
+        render();
+      });
+
+      // Reset progress modal
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        studiedSet.clear();
+        saveProgress();
+        updateProgressUI();
+        modal.classList.add('hidden');
+        render();
+      });
+
+      // Back to top button
+      const backBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        backBtn.classList.toggle('hidden', window.scrollY < 450);
+      });
+      backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

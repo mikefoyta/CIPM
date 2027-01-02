@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS Data Protection Practitioner v9.9 — PECR, Codes, AI &amp; History Study Guide</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Dark Navy Study Guide System (Zero Dependencies)
+       ===================================================================== */
+    :root {
+      --bg-page: #0b1120;
+      --bg-header: #0d1527;
+      --bg-card: #111a2e;
+      --bg-card-hover: #16223b;
+      --bg-subtle: #0d1527;
+      --border: #1e2d4a;
+      --border-strong: #2c416b;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.35);
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.42);
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.10);
+      --amber-border: rgba(245, 158, 11, 0.38);
+      --rose: #f43f5e;
+      --rose-light: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --rose-border: rgba(244, 63, 94, 0.40);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 10px 28px -12px rgba(2, 6, 23, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sky); }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding-left: 24px; padding-right: 24px; }
+    }
+
+    /* =====================================================================
+       STICKY COMPACT HEADER
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(13, 21, 39, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .header-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .header-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 6px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Progress Card */
+    .progress-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      min-width: 260px;
+      flex-shrink: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .progress-pct { color: var(--emerald-light); }
+
+    .progress-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .progress-count {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .text-btn:hover { color: var(--rose-light); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--emerald));
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       QUICK REFERENCE STRIP (Key Numbers & Deadlines)
+       ===================================================================== */
+    .quick-ref {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    .quick-ref-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      margin-bottom: 10px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .metrics-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .metric-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .metric-chip.amber { border-color: var(--amber-border); }
+    .metric-chip.rose { border-color: var(--rose-border); }
+
+    .metric-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+
+    .metric-chip.amber .metric-val { color: var(--amber-light); }
+    .metric-chip.rose .metric-val { color: var(--rose-light); }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* =====================================================================
+       SEARCH & FILTER CONTROLS
+       ===================================================================== */
+    .controls {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 34px 10px 38px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .clear-btn.visible { display: inline-block; }
+    .clear-btn:hover { color: #f8fafc; }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .showing-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    .pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--sky);
+      color: var(--text-primary);
+    }
+
+    .pill.active {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #0b1120;
+      font-weight: 700;
+    }
+
+    .pill.pill-amber {
+      border-color: var(--amber-border);
+      color: var(--amber-light);
+      background: var(--amber-bg);
+    }
+
+    .pill.pill-amber.active {
+      background: var(--amber);
+      color: #0b1120;
+      border-color: var(--amber);
+    }
+
+    .pill.pill-rose {
+      border-color: var(--rose-border);
+      color: var(--rose-light);
+      background: var(--rose-bg);
+    }
+
+    .pill.pill-rose.active {
+      background: var(--rose);
+      color: #0b1120;
+      border-color: var(--rose);
+    }
+
+    /* =====================================================================
+       SECTIONS & STUDY CARDS
+       ===================================================================== */
+    main {
+      flex: 1;
+      padding: 18px 0 48px;
+    }
+
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 22px;
+    }
+
+    .section-header {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .section-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .section-header p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--sky-border);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+
+    .card.is-studied {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--bg-card));
+    }
+
+    .card.is-trap {
+      border-color: rgba(244, 63, 94, 0.36);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      line-height: 1.2;
+    }
+
+    .badge-topic {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border: 1px solid var(--sky-border);
+    }
+
+    .badge-duaa {
+      background: var(--amber-bg);
+      color: var(--amber-light);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-trap {
+      background: var(--rose-bg);
+      color: var(--rose-light);
+      border: 1px solid var(--rose-border);
+    }
+
+    .study-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .study-btn:hover {
+      border-color: var(--emerald-border);
+      color: var(--emerald-light);
+    }
+
+    .study-btn.studied {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-light);
+    }
+
+    .study-circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .card-summary {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .card-summary strong {
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .example-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .example-box strong {
+      color: var(--emerald-light);
+      font-weight: 700;
+    }
+
+    .duaa-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .duaa-box strong {
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+
+    /* Timeline layout for Section 7 */
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 20px;
+      border-left: 2px solid var(--border-strong);
+      margin-left: 8px;
+    }
+
+    .timeline-list .card {
+      position: relative;
+    }
+
+    .timeline-list .card::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sky);
+      border: 2px solid var(--bg-page);
+      box-shadow: 0 0 0 2px var(--sky-border);
+    }
+
+    .timeline-list .card.is-duaa::before {
+      background: var(--amber);
+      box-shadow: 0 0 0 2px var(--amber-border);
+    }
+
+    .timeline-list .card.is-studied::before {
+      background: var(--emerald);
+      box-shadow: 0 0 0 2px var(--emerald-border);
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 20px;
+      margin-top: 24px;
+    }
+
+    .empty-state.visible { display: block; }
+    .empty-state h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 6px; }
+    .empty-state p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+    .primary-btn {
+      background: var(--sky);
+      color: #0b1120;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { opacity: 0.9; }
+
+    /* Reset Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.visible { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 8px; }
+    .modal-box p { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 18px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .danger-btn {
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .danger-btn:hover { background: #f43f5e; }
+
+    /* Footer & Back to top */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-header);
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .back-top {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 35;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--sky-border);
+      background: var(--sky);
+      color: #0b1120;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .back-top.visible { display: flex; align-items: center; justify-content: center; }
+
+    /* =====================================================================
+       LIGHT-MODE PRINT STYLES
+       ===================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .top-header {
+        position: static !important;
+        background: #ffffff !important;
+        border-bottom: 2px solid #0f172a !important;
+      }
+      h1, h2, .card-title, .progress-count, .metric-val { color: #0f172a !important; }
+      .subtitle, .section-header p, .card-summary, .example-box, .duaa-box, .metric-label, .metric-sub { color: #1e293b !important; }
+      .controls, .study-btn, .back-top, footer, .text-btn, .progress-track { display: none !important; }
+      .card, .quick-ref, .metric-chip, .section-header, .example-box, .duaa-box {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .badge, .section-tag {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .cards-grid { grid-template-columns: 1fr 1fr !important; }
+      .timeline-list { border-left: 2px solid #94a3b8 !important; }
+      .timeline-list .card::before { background: #0f172a !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Compact Header -->
+  <header class="top-header">
+    <div class="container">
+      <div class="header-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            BCS Practitioner v9.9 • Companion Guide #3
+          </div>
+          <h1>BCS Data Protection Practitioner v9.9 — PECR, Codes, AI &amp; History Study Guide</h1>
+          <p class="subtitle">PECR 2003, FOI/EIR, Children’s Code, ICO Codes, AI, Computer Misuse Act 1990 &amp; UK DP History (incl. DUAA 2025)</p>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Study Progress</span>
+            <span id="progress-pct" class="progress-pct">0%</span>
+          </div>
+          <div class="progress-row">
+            <span id="progress-count" class="progress-count">0 / 0 Studied</span>
+            <button id="reset-progress-btn" type="button" class="text-btn">Reset</button>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Reference Strip -->
+    <section class="quick-ref" aria-label="Quick Reference Strip">
+      <div class="quick-ref-title">⚡ Exam Numbers, Deadlines &amp; DUAA 2025 Key Dates</div>
+      <div class="metrics-grid">
+        <div class="metric-chip rose">
+          <div class="metric-label">PECR Fine Cap</div>
+          <div class="metric-val">£17.5m / 4%</div>
+          <div class="metric-sub">From 5 Feb 2026 (was £500k)</div>
+        </div>
+        <div class="metric-chip rose">
+          <div class="metric-label">Telecom/ISP Breach</div>
+          <div class="metric-val">24 hours</div>
+          <div class="metric-sub">vs 72h UK GDPR Art. 33</div>
+        </div>
+        <div class="metric-chip">
+          <div class="metric-label">TPS / CTPS Window</div>
+          <div class="metric-val">28 days</div>
+          <div class="metric-sub">Screening validity rule</div>
+        </div>
+        <div class="metric-chip">
+          <div class="metric-label">FOI / EIR Deadline</div>
+          <div class="metric-val">20 working days</div>
+          <div class="metric-sub">vs 1 calendar month SAR</div>
+        </div>
+        <div class="metric-chip">
+          <div class="metric-label">Child Digital Consent</div>
+          <div class="metric-val">Age 13 (UK)</div>
+          <div class="metric-sub">DPA s.9 (Code = under 18)</div>
+        </div>
+        <div class="metric-chip amber">
+          <div class="metric-label">DUAA 2025 Dates</div>
+          <div class="metric-val">5 Feb / 19 Jun / 30 Sep</div>
+          <div class="metric-sub">PECR • s.164A • Info. Comm.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls" aria-label="Search and Filters">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="Search PECR, cookies, soft opt-in, FOI, Children’s Code, AI, CMA, or history..."
+          />
+          <button id="clear-search-btn" type="button" class="clear-btn" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="controls-right">
+          <span id="showing-label" class="showing-label">Showing 0 of 0</span>
+          <button type="button" class="action-btn" onclick="window.print()">Print</button>
+        </div>
+      </div>
+
+      <!-- Category / Topic Filter Pills -->
+      <div class="pills-group" id="category-pills">
+        <button type="button" class="pill active" data-cat="all">All 7 Sections</button>
+        <button type="button" class="pill" data-cat="pecr">1. PECR 2003</button>
+        <button type="button" class="pill" data-cat="foi">2. FOI &amp; EIR</button>
+        <button type="button" class="pill" data-cat="children">3. Children’s Code</button>
+        <button type="button" class="pill" data-cat="codes">4. ICO Codes</button>
+        <button type="button" class="pill" data-cat="ai">5. AI &amp; Data</button>
+        <button type="button" class="pill" data-cat="cma">6. CMA 1990</button>
+        <button type="button" class="pill" data-cat="history">7. History Timeline</button>
+      </div>
+
+      <!-- Status Filter Pills -->
+      <div class="pills-group" id="status-pills">
+        <button type="button" class="pill active" data-status="all">All Cards</button>
+        <button type="button" class="pill pill-amber" data-status="duaa">DUAA 2025 Updated</button>
+        <button type="button" class="pill pill-rose" data-status="trap">High Exam Trap</button>
+        <button type="button" class="pill" data-status="unstudied">Unstudied</button>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state">
+      <h3>No matching study cards found</h3>
+      <p>Try clearing your search or switching back to "All 7 Sections" and "All Cards".</p>
+      <button id="reset-filters-btn" type="button" class="primary-btn">Reset All Filters</button>
+    </div>
+
+    <!-- Sections & Cards Rendered Here -->
+    <div id="sections-container" class="sections-stack"></div>
+  </main>
+
+  <!-- Reset Progress Modal -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title">Reset Study Progress?</h3>
+      <p>This will uncheck all studied cards saved in your browser for this BCS v9.9 guide.</p>
+      <div class="modal-actions">
+        <button id="cancel-reset-btn" type="button" class="action-btn">Cancel</button>
+        <button id="confirm-reset-btn" type="button" class="danger-btn">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>BCS Data Protection Practitioner v9.9 — PECR, Codes, AI &amp; History Study Guide (current as of January 2027).</div>
+      <div>Self-contained • Progress saved automatically in localStorage.</div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-top" type="button" class="back-top" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // DATA: 7 Sections Covering PECR, FOI/EIR, Children's Code, Codes, AI,
+      //       Computer Misuse Act 1990 & UK DP History Timeline
+      // =======================================================================
+      const SECTIONS = [
+        {
+          id: 'pecr',
+          title: '1. PECR 2003 — Direct Marketing & Electronic Comms (with DUAA 2025 Updates)',
+          subtitle: 'Electronic marketing, soft opt-in, cookies, TPS/CTPS, 24-hour telecom breach reporting, and aligned £17.5m / 4% fines.',
+          tag: 'PECR 2003',
+          layout: 'grid'
+        },
+        {
+          id: 'foi',
+          title: '2. FOI 2000 & EIR 2004 Interplay',
+          subtitle: 'Public sector transparency laws, 20 working day deadlines, and how s.40 redirects personal data requests to UK GDPR.',
+          tag: 'FOIA / EIR',
+          layout: 'grid'
+        },
+        {
+          id: 'children',
+          title: '3. Children’s Code (Age Appropriate Design Code)',
+          subtitle: 'Statutory code under DPA 2018 s.123 protecting under-18s using online services.',
+          tag: 'DPA s.123',
+          layout: 'grid'
+        },
+        {
+          id: 'codes',
+          title: '4. Key ICO / Information Commission Codes of Practice',
+          subtitle: 'Core practitioner guidance on data sharing, marketing, employment, CCTV, and anonymisation.',
+          tag: 'Codes & Guidance',
+          layout: 'grid'
+        },
+        {
+          id: 'ai',
+          title: '5. AI & Personal Data',
+          subtitle: 'Training data, accuracy/hallucinations, DUAA 2025 Art. 22A–22D automated decision-making, and UK governance.',
+          tag: 'AI & ADM',
+          layout: 'grid'
+        },
+        {
+          id: 'cma',
+          title: '6. Computer Misuse Act 1990 (CMA) & Related Offences',
+          subtitle: 'Cyber-crime offences and how insider threats / breaches trigger both CMA 1990 and DPA 2018 s.170–173.',
+          tag: 'CMA 1990',
+          layout: 'grid'
+        },
+        {
+          id: 'history',
+          title: '7. UK Data Protection History Timeline',
+          subtitle: 'From ECHR 1950 and the first UK Act in 1984 through to the phased DUAA 2025 commencements in 2026.',
+          tag: '1950–2026',
+          layout: 'timeline'
+        }
+      ];
+
+      const CARDS = [
+        // ================= 1. PECR 2003 =================
+        {
+          id: 'pecr-overview', cat: 'pecr', badge: 'PECR 2003',
+          title: 'PECR vs UK GDPR Overview',
+          summary: 'PECR sits alongside UK GDPR and governs electronic communications: direct marketing by phone, email, SMS, or fax; cookies and tracking tech; and telecom/ISP network security. It applies even when no personal data is involved (e.g. corporate emails or non-personal device cookies).',
+          example: 'A UK retailer sending promotional SMS messages must follow PECR for consent/soft opt-in AND UK GDPR for handling the customer’s mobile number.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'pecr-reg22', cat: 'pecr', badge: 'Reg 22',
+          title: 'Electronic Mail & SMS Marketing (B2C vs B2B)',
+          summary: 'For individual subscribers (consumers, sole traders, and unincorporated partnerships), prior consent is required for marketing emails/texts unless the soft opt-in applies. For corporate subscribers (limited companies, LLPs, public bodies), prior consent is not required under PECR—just clear sender ID and an opt-out.',
+          example: 'You may email info@acmeltd.co.uk (corporate) without prior consent (with an opt-out), but emailing joe.plumber@gmail.com (sole trader) requires consent or soft opt-in.',
+          duaa: null, trap: true
+        },
+        {
+          id: 'pecr-soft-opt-in', cat: 'pecr', badge: 'Reg 22(3)',
+          title: 'The Soft Opt-In (Exact 3 Conditions)',
+          summary: 'Lets you email/text existing customers without fresh consent ONLY if: (1) you obtained contact details during a sale or negotiations for a sale; (2) marketing is strictly for your own similar products/services; and (3) you gave a simple opt-out both at collection AND in every subsequent message.',
+          example: 'A London bike shop emails a customer who bought a bicycle about helmets and locks—with an unsubscribe link at the bottom—but cannot sell them life insurance.',
+          duaa: null, trap: true
+        },
+        {
+          id: 'pecr-charity-soft', cat: 'pecr', badge: 'DUAA / Reg 22(3A)',
+          title: 'Charity Soft Opt-In',
+          summary: 'Extends the soft opt-in to charities so they can send electronic mail/SMS marketing to supporters who have previously expressed interest in—or offered support for—their charitable purposes, provided a clear opt-out is offered at collection and in every message.',
+          example: 'A UK wildlife charity emails someone who signed up on its website for a campaign newsletter about donating to a related conservation appeal, with an easy opt-out.',
+          duaa: 'Effective 5 February 2026 under DUAA 2025: charities gain a dedicated soft opt-in route for non-commercial charitable purpose marketing.',
+          trap: false
+        },
+        {
+          id: 'pecr-calls', cat: 'pecr', badge: 'Regs 19 & 21',
+          title: 'Live & Automated Marketing Calls (TPS/CTPS)',
+          summary: 'Live marketing calls (Reg 21) can be made unless the recipient objected OR is registered on the TPS/CTPS—you must screen lists every 28 days (unless you have specific consent overriding TPS/CTPS). Automated recorded calls (Reg 19) ALWAYS require prior explicit consent.',
+          example: 'A call centre screens outbound numbers against TPS/CTPS within the last 28 days before making live calls, and never uses automated robocalls without prior opt-in.',
+          duaa: null, trap: true
+        },
+        {
+          id: 'pecr-fax', cat: 'pecr', badge: 'Reg 20',
+          title: 'Fax Marketing',
+          summary: 'Individual subscribers cannot receive unsolicited marketing faxes without prior consent. Corporate subscribers may receive them unless they have objected or are listed on the Fax Preference Service (FPS).',
+          example: 'A B2B supplier checks the FPS register every 28 days before faxing a product brochure to a limited company’s office.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'pecr-cookies', cat: 'pecr', badge: 'Reg 6',
+          title: 'Cookies & Storage/Access Technologies',
+          summary: 'Storing or accessing information on a user’s terminal equipment (cookies, pixels, SDKs, local storage) requires clear information and prior UK GDPR-standard consent, UNLESS strictly necessary to provide a service requested by the user.',
+          example: 'A shopping basket cookie is strictly necessary (no consent needed), whereas a third-party advertising pixel requires prior opt-in before firing.',
+          duaa: 'DUAA 2025 clarifies that automatically transmitted device info counts as "access" and confirms Schedule A1 extends PECR coverage to mobile apps and similar tech.',
+          trap: false
+        },
+        {
+          id: 'pecr-cookie-exc', cat: 'pecr', badge: 'DUAA / Reg 6',
+          title: 'DUAA 2025 Cookie Exceptions',
+          summary: 'Adds new consent exemptions for: (1) sole-purpose statistical/analytics cookies (no cross-site/individual tracking, clear info + easy objection route); (2) appearance/functionality preferences requested by the user; and (3) emergency geolocation. Advertising and cross-site tracking STILL require consent.',
+          example: 'A UK blog uses a first-party, non-tracking analytics cookie to count total page views without a consent pop-up, while still offering a clear opt-out—diverging from stricter EU ePrivacy rules.',
+          duaa: 'Effective 5 February 2026 under DUAA 2025. Creates notable UK–EU divergence on low-risk analytics and preference cookies.',
+          trap: true
+        },
+        {
+          id: 'pecr-breach', cat: 'pecr', badge: 'Regs 5 & 5A',
+          title: 'PECR Security & 24-Hour Breach Reporting',
+          summary: 'Public electronic communications service providers (telecoms and ISPs) must maintain appropriate security measures (Reg 5) and notify the regulator of a personal data breach within 24 hours (Reg 5A)—far shorter than UK GDPR’s 72-hour rule.',
+          example: 'A UK broadband provider discovers a customer router-credential breach at 10am and submits its initial PECR breach report by 10am the next day.',
+          duaa: null, trap: true
+        },
+        {
+          id: 'pecr-fines', cat: 'pecr', badge: 'DUAA / Enforcement',
+          title: 'PECR Enforcement, Fines & "Messages Not Delivered"',
+          summary: 'PECR enforcement now carries UK GDPR-level penalty caps, and nuisance calls/communications transmitted count as breaches even if never delivered or answered. The regulator also holds enhanced interview and audit powers.',
+          example: 'A rogue dialler blasting 500,000 automated spam calls that fail to connect is still liable for enforcement up to £17.5m or 4% of global turnover.',
+          duaa: 'Effective 5 February 2026: maximum PECR fine raised from £500,000 to £17.5 million or 4% of global annual turnover (whichever is higher).',
+          trap: true
+        },
+        {
+          id: 'pecr-cli', cat: 'pecr', badge: 'Regs 9–14',
+          title: 'Calling Line Identification (CLI) & Itemised Billing',
+          summary: 'Subscribers have the right to receive itemised bills (if requested) and to withhold/prevent Calling Line Identification (CLI) on outgoing calls. Direct marketing callers must NEVER withhold their CLI.',
+          example: 'A UK solar-panel company making live sales calls must display a valid, callable UK phone number—never "No Caller ID".',
+          duaa: null, trap: false
+        },
+
+        // ================= 2. FOI & EIR =================
+        {
+          id: 'foi-overview', cat: 'foi', badge: 'FOIA 2000',
+          title: 'Freedom of Information Act 2000 (FOIA)',
+          summary: 'Gives anyone (anywhere in the world) a public right to request recorded information held by UK public authorities (councils, NHS, police, government departments). Responses are due within 20 working days and are "applicant-blind" and "purpose-blind".',
+          example: 'A journalist asks a London borough council for total spending on external security contractors over the past 3 years; the council must respond within 20 working days.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'foi-eir', cat: 'foi', badge: 'EIR 2004',
+          title: 'Environmental Information Regulations 2004 (EIR)',
+          summary: 'Covers requests for environmental information (air, water, land, planning, emissions, waste) held by public authorities and certain utilities. Response deadline is 20 working days, with a strong statutory presumption in favour of disclosure.',
+          example: 'A residents’ group requests air-quality readings near a proposed warehouse development; the council handles it under EIR rather than FOIA.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'foi-s40', cat: 'foi', badge: 'FOIA s.40',
+          title: 'The s.40 Personal Data Exemption',
+          summary: 'Prevents FOI from undermining privacy: s.40(1) is an ABSOLUTE exemption for the requester’s OWN personal data (must be redirected to a UK GDPR Art. 15 SAR). s.40(2) is an exemption for THIRD-PARTY personal data where disclosure would breach any UK GDPR principle.',
+          example: 'A citizen asks a council via FOI for "all emails about me"—the council refuses under s.40(1) and processes it as a confidential SAR instead of publishing it to the world.',
+          duaa: null, trap: true
+        },
+        {
+          id: 'foi-vs-sar', cat: 'foi', badge: 'Comparison',
+          title: 'FOI vs SAR Quick Comparison',
+          summary: 'FOI: public authorities only • anyone can ask • applicant/purpose-blind • 20 working days • recorded info only • fee limit applies (£450/£600). SAR (Art. 15): all controllers • data subject only • personal data only • 1 calendar month • usually free.',
+          example: 'Publishing a council chief executive’s salary band is suitable for FOI; releasing an employee’s private sickness absence file is strictly a SAR/privacy matter.',
+          duaa: null, trap: true
+        },
+
+        // ================= 3. CHILDREN'S CODE =================
+        {
+          id: 'child-scope', cat: 'children', badge: 'DPA s.123',
+          title: 'Children’s Code — Overview & Scope',
+          summary: 'A statutory Code of Practice (Age Appropriate Design Code) issued under DPA 2018 s.123. It applies to Information Society Services (apps, games, websites, connected toys) likely to be accessed by children under 18 in the UK.',
+          example: 'A popular UK social media or gaming platform used by 16-year-olds must comply with the Children’s Code—even though it is not exclusively aimed at children.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'child-15', cat: 'children', badge: '15 Standards',
+          title: 'The 15 Standards Grouped Clearly',
+          summary: '1. Best interests • 2. DPIAs • 3. Age-appropriate application • 4. Transparency • 5. Detrimental use • 6. Policies & community standards • 7. Default settings (high privacy) • 8. Data minimisation • 9. Data sharing • 10. Geolocation (off by default) • 11. Parental controls • 12. Profiling (off by default) • 13. Nudge techniques (no dark patterns) • 14. Connected toys & devices • 15. Online tools.',
+          example: 'A children’s learning app sets location tracking and ad profiling OFF by default and uses clear icons/audio rather than legal jargon to explain privacy settings.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'child-trap', cat: 'children', badge: 'Age Trap',
+          title: 'Exam Trap: Age 13 vs Under 18',
+          summary: 'Age 13 (UK GDPR Art. 8 / DPA s.9) ONLY governs when a child can give their own online consent to an Information Society Service. Under 18 is the age threshold for the Children’s Code and general child data protection safeguards.',
+          example: 'A 15-year-old can consent to an app’s optional newsletter (over 13), yet the app MUST still apply all 15 Children’s Code standards to their account (under 18).',
+          duaa: null, trap: true
+        },
+
+        // ================= 4. KEY ICO CODES =================
+        {
+          id: 'code-sharing', cat: 'codes', badge: 'DPA s.121',
+          title: 'Data Sharing Code of Practice',
+          summary: 'Statutory code under DPA 2018 s.121 providing practical guidance on sharing personal data between controllers—covering Data Sharing Agreements (DSAs), fairness, transparency, lawful bases, security, and emergency sharing.',
+          example: 'A housing association and local council sign a DSA defining roles, retention, and security before sharing safeguarding records about vulnerable tenants.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'code-marketing', cat: 'codes', badge: 'Marketing Code',
+          title: 'Direct Marketing Code of Practice',
+          summary: 'Combines UK GDPR lawful basis rules (consent vs legitimate interests) with PECR rules (B2B vs B2C, soft opt-in, TPS/CTPS). Highlights transparency around profiling, lookalike audiences, and adtech.',
+          example: 'Before uploading a hashed customer list to a social media ad platform for lookalike targeting, a firm checks both UK GDPR Art. 6 and PECR transparency duties.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'code-emp', cat: 'codes', badge: 'Employment',
+          title: 'Employment Practices Code / Guidance',
+          summary: 'Covers recruitment vetting, worker records, monitoring workers (CCTV, email, keystroke logging—must be necessary and proportionate), and strict handling of employee health data (linking to DPA s.184 ban on enforced subject access).',
+          example: 'An employer cannot secretly install keystroke-monitoring software on remote workers’ laptops unless strictly justified by a documented DPIA and clearly communicated.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'code-cctv', cat: 'codes', badge: 'Surveillance',
+          title: 'Surveillance Cameras & Video Surveillance (CCTV)',
+          summary: 'Requires clear signage (who operates it, purpose, contact), proportionality, DPIAs for high-risk monitoring, short defined retention periods, strict limits on audio recording (rarely justified), and redacting third parties in SAR clips.',
+          example: 'A London office building puts up visible CCTV signage at every entrance, switches off microphone audio, overwrites footage every 30 days, and blurs other visitors on SAR requests.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'code-anon', cat: 'codes', badge: 'Anon & PETs',
+          title: 'Anonymisation, Pseudonymisation & PETs',
+          summary: 'Uses the "motivated intruder" test to assess whether someone could reasonably re-identify data using available sources. Effectively anonymised data falls outside UK GDPR; pseudonymised data (e.g. replaced with a key/code) REMAINS personal data.',
+          example: 'Swapping a patient’s name for "ID-9482" where the hospital keeps the lookup table is pseudonymisation—UK GDPR still applies in full.',
+          duaa: null, trap: true
+        },
+
+        // ================= 5. AI & PERSONAL DATA =================
+        {
+          id: 'ai-training', cat: 'ai', badge: 'AI / Art. 5–6',
+          title: 'Lawfulness & Training Data',
+          summary: 'Personal data scraped from websites or reused to train AI/ML models still requires a valid UK GDPR lawful basis (often carefully documented Legitimate Interests + LIA), fairness, and transparency—data being "publicly available" does NOT exempt it.',
+          example: 'A UK startup scraping public LinkedIn profiles to train a recruiting AI must assess privacy risks, inform data subjects, and honour opt-out requests.',
+          duaa: null, trap: true
+        },
+        {
+          id: 'ai-accuracy', cat: 'ai', badge: 'AI / Art. 5',
+          title: 'Purpose Limitation, Minimisation & Accuracy',
+          summary: 'AI hallucinations create direct accuracy risks under Art. 5(1)(d)—organisations must verify outputs and rectify inaccurate personal data. Staff should also apply data minimisation by avoiding pasting unnecessary personal data into AI prompts.',
+          example: 'An HR team prevents staff from pasting raw employee performance reviews into an unapproved public chatbot and double-checks any AI-generated candidate summaries.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'ai-adm', cat: 'ai', badge: 'DUAA / Art. 22A–D',
+          title: 'Automated Decision-Making & Profiling (Art. 22A–22D)',
+          summary: 'Shifts from a broad prohibition on solely automated decisions with significant effects to permitting non-special-category ADM provided safeguards are met: transparency, ability to make representations, contest the decision, and obtain meaningful human intervention. Special category data remains strictly restricted.',
+          example: 'A UK bank using an AI model to auto-decline a credit card must inform the applicant, let them contest it, and provide a human underwriter review on request.',
+          duaa: 'Amended under DUAA 2025 (effective 5 February 2026): replaces old UK GDPR Art. 22 with flexible Art. 22A–22D while keeping strong safeguards.',
+          trap: true
+        },
+        {
+          id: 'ai-gov', cat: 'ai', badge: 'Governance',
+          title: 'AI Governance, Bias & Explainability',
+          summary: 'High-risk AI requires a mandatory DPIA (Art. 35), ongoing bias/discrimination testing, and clear governance distinguishing "human-in-the-loop" (approves before action) from "human-on-the-loop" (monitors/overrides). The UK uses a context-based regulator approach rather than a single EU-style AI Act.',
+          example: 'A UK insurer auditing its AI pricing model checks for indirect racial/disability bias and documents human-in-the-loop review for flagged claims.',
+          duaa: null, trap: false
+        },
+
+        // ================= 6. COMPUTER MISUSE ACT 1990 =================
+        {
+          id: 'cma-s1', cat: 'cma', badge: 'CMA s.1',
+          title: 'Section 1 — Unauthorised Access (Basic Hacking)',
+          summary: 'Criminalises knowingly causing a computer to perform a function with intent to secure unauthorised access to any program or data (max 2 years imprisonment).',
+          example: 'An employee guesses a colleague’s payroll login password and opens files they have no permission to view.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'cma-s2', cat: 'cma', badge: 'CMA s.2',
+          title: 'Section 2 — Access with Intent to Commit Further Offences',
+          summary: 'Unauthorised access (s.1) carried out with intent to commit or facilitate a further serious offence, such as fraud, blackmail, or theft (max 5 years imprisonment).',
+          example: 'A hacker logs into a company finance system intending to divert supplier payments into their own bank account.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'cma-s3', cat: 'cma', badge: 'CMA s.3',
+          title: 'Section 3 — Unauthorised Acts with Intent to Impair',
+          summary: 'Unauthorised acts intending to impair—or reckless as to impairing—the operation of a computer, prevent access, or hinder reliability (covers malware, DDoS, and ransomware; max 10 years imprisonment).',
+          example: 'An attacker launches a ransomware attack that encrypts an NHS clinic’s appointment servers and takes bookings offline.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'cma-s3za', cat: 'cma', badge: 'CMA s.3ZA',
+          title: 'Section 3ZA — Unauthorised Acts Causing Serious Damage',
+          summary: 'Unauthorised acts creating a significant risk of—or actually causing—serious damage to human welfare, the environment, the economy, or national security (max 14 years, or life imprisonment if endangering life/national security).',
+          example: 'Disabling a UK hospital’s life-support network or regional electricity grid control system.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'cma-s3a', cat: 'cma', badge: 'CMA s.3A',
+          title: 'Section 3A — Making, Supplying or Obtaining Hacking Articles',
+          summary: 'Criminalises making, adapting, supplying, or obtaining tools/articles (like exploit kits or phishing scripts) intending or believing they will be used to commit s.1, s.3, or s.3ZA offences (max 2 years imprisonment).',
+          example: 'Selling a ready-made credential-stealing malware kit on a dark-web forum.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'cma-link', cat: 'cma', badge: 'Exam Link',
+          title: 'CMA 1990 vs DPA 2018 Offences (s.170, s.171, s.173)',
+          summary: 'Insider threats and data breaches often trigger BOTH statutes: CMA 1990 covers unauthorised access/impairment of systems, while DPA 2018 covers unlawfully obtaining/disclosing/selling personal data (s.170), re-identifying de-identified data (s.171), and altering/destroying data to defeat a SAR (s.173).',
+          example: 'An angry departing admin accesses HR folders without permission (CMA s.1), steals the client CSV (DPA s.170), and wipes emails after a SAR arrives (DPA s.173).',
+          duaa: null, trap: true
+        },
+
+        // ================= 7. UK DATA PROTECTION HISTORY TIMELINE =================
+        {
+          id: 'hist-1950', cat: 'history', badge: '1950',
+          title: 'European Convention on Human Rights (Art. 8)',
+          summary: 'Established the fundamental right to respect for private and family life, home, and correspondence—forming the human rights foundation of modern UK privacy law.',
+          example: 'Incorporated into UK domestic law via the Human Rights Act 1998; still cited in balancing privacy against freedom of expression.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-1981', cat: 'history', badge: '1981',
+          title: 'Council of Europe Convention 108',
+          summary: 'The first legally binding international treaty on data protection, setting core principles for fair processing and cross-border data flows (later modernised as Convention 108+).',
+          example: 'Directly prompted the UK to pass its first domestic data protection statute in 1984.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-1984', cat: 'history', badge: '1984',
+          title: 'Data Protection Act 1984',
+          summary: 'The UK’s very first Data Protection Act. Introduced 8 data protection principles and created the Data Protection Registrar—but applied ONLY to automatically processed (computerised) data, NOT paper files.',
+          example: 'Mainframe payroll records were covered in 1984; locked cardboard filing cabinets were not.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-1995', cat: 'history', badge: '1995',
+          title: 'EU Data Protection Directive (95/46/EC)',
+          summary: 'Harmonised data protection laws across EU Member States and introduced stronger individual rights and limits on international transfers to non-adequate countries.',
+          example: 'Required the UK to replace the 1984 Act with the broader Data Protection Act 1998.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-1998', cat: 'history', badge: '1998',
+          title: 'Data Protection Act 1998',
+          summary: 'Implemented Directive 95/46/EC in the UK. Expanded scope to cover structured paper filing systems alongside computerised data, kept 8 principles, and renamed the regulator the Information Commissioner.',
+          example: 'Manually indexed HR personnel folders became legally covered for the first time.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-2000', cat: 'history', badge: '2000',
+          title: 'Freedom of Information Act 2000 (FOIA)',
+          summary: 'Created the public right of access to recorded information held by UK public authorities (20 working days), working alongside data protection via the s.40 personal data exemption.',
+          example: 'Citizens could request council budgets and meeting minutes while personal data stayed protected.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-2003', cat: 'history', badge: '2003',
+          title: 'PECR 2003 (ePrivacy Directive)',
+          summary: 'Implemented the EU ePrivacy Directive (2002/58/EC) in the UK, creating specific rules for electronic direct marketing, cookies, TPS/CTPS, and telecom security.',
+          example: 'Gave rise to cookie banners, unsubscribe links, and nuisance call enforcement.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-2016', cat: 'history', badge: '2016 / 2018',
+          title: 'EU GDPR Adopted (2016) & Enforced (25 May 2018)',
+          summary: 'Adopted in April 2016 and became enforceable across the EU (including the UK pre-Brexit) on 25 May 2018—introducing 7 principles, 72-hour breach reporting, DPIAs, DPOs, and €20m / 4% fines.',
+          example: 'Every UK organisation had to refresh privacy notices, contracts, and SAR workflows by May 2018.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-2018', cat: 'history', badge: '2018',
+          title: 'Data Protection Act 2018',
+          summary: 'Replaced the 1998 Act to supplement GDPR in UK law, setting out exemptions (Sch. 2–4), special category conditions (Sch. 1), age 13 digital consent (s.9), law enforcement (Part 3), intelligence services (Part 4), and criminal offences (s.170–173).',
+          example: 'Introduced the £17.5m / 4% UK GDPR penalty framework alongside DPA enforcement powers.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-2021', cat: 'history', badge: '2020 / 2021',
+          title: 'Brexit, UK GDPR & EU Adequacy Decision',
+          summary: 'Following the end of the Brexit transition period (31 Dec 2020), GDPR was retained in UK law as the "UK GDPR". In June 2021, the EU granted the UK adequacy decisions allowing free EU-to-UK data flows.',
+          example: 'A London SaaS company can receive personal data from Paris without needing EU SCCs, provided UK standards remain essentially equivalent.',
+          duaa: null, trap: false
+        },
+        {
+          id: 'hist-2025', cat: 'history', badge: '2025',
+          title: 'Data (Use and Access) Act 2025 (Royal Assent 19 June 2025)',
+          summary: 'Major UK data reform Act updating UK GDPR, DPA 2018, and PECR—introducing recognised legitimate interests, Art. 22A–22D ADM, cookie exceptions, charity soft opt-in, s.164A complaints duty, and the Information Commission.',
+          example: 'Represents the most significant UK statutory update since the DPA 2018 and Brexit transition.',
+          duaa: 'Royal Assent received 19 June 2025; commenced in phases across 2025–2026.',
+          trap: false
+        },
+        {
+          id: 'hist-2026', cat: 'history', badge: '2026',
+          title: 'Phased DUAA 2025 Commencement Milestones',
+          summary: 'Key 2026 live dates: 5 Feb 2026 (PECR reforms, £17.5m fine cap, charity soft opt-in, cookie exceptions, ADM Art. 22A–22D, research/transfers); 19 Jun 2026 (s.164A controller complaints duty with 30-day ack.); 30 Sep 2026 (Information Commission replaces the Information Commissioner).',
+          example: 'All three dates are current and examinable under the BCS Data Protection Practitioner v9.9 syllabus.',
+          duaa: 'All listed 2026 phases are now in force as of January 2027.',
+          trap: true
+        }
+      ];
+
+      // =======================================================================
+      // STATE & PERSISTENCE
+      // =======================================================================
+      const STORAGE_KEY = 'bcs_v99_pecr_codes_ai_history_v1';
+      let studiedSet = new Set();
+      let activeCat = 'all';
+      let activeStatus = 'all';
+      let searchQuery = '';
+
+      function loadProgress() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) studiedSet = new Set(parsed);
+          }
+        } catch (err) {
+          studiedSet = new Set();
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(studiedSet)));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function updateProgressUI() {
+        const total = CARDS.length;
+        const done = studiedSet.size;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('progress-count').textContent = done + ' / ' + total + ' Studied';
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('progress-fill').style.width = pct + '%';
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =======================================================================
+      // FILTERING & RENDERING
+      // =======================================================================
+      function matchesFilters(card) {
+        if (activeCat !== 'all' && card.cat !== activeCat) return false;
+        if (activeStatus === 'duaa' && !card.duaa) return false;
+        if (activeStatus === 'trap' && !card.trap) return false;
+        if (activeStatus === 'unstudied' && studiedSet.has(card.id)) return false;
+
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.toLowerCase().trim();
+          const haystack = [
+            card.badge,
+            card.title,
+            card.summary,
+            card.example,
+            card.duaa || '',
+            card.trap ? 'exam trap' : ''
+          ].join(' ').toLowerCase();
+          if (haystack.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function render() {
+        const container = document.getElementById('sections-container');
+        const emptyState = document.getElementById('empty-state');
+        const filtered = CARDS.filter(matchesFilters);
+
+        document.getElementById('showing-label').textContent = 'Showing ' + filtered.length + ' of ' + CARDS.length;
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          emptyState.classList.add('visible');
+          return;
+        }
+        emptyState.classList.remove('visible');
+
+        const grouped = new Map();
+        for (let i = 0; i < filtered.length; i++) {
+          const c = filtered[i];
+          if (!grouped.has(c.cat)) grouped.set(c.cat, []);
+          grouped.get(c.cat).push(c);
+        }
+
+        let html = '';
+        for (let s = 0; s < SECTIONS.length; s++) {
+          const sec = SECTIONS[s];
+          if (!grouped.has(sec.id)) continue;
+          const list = grouped.get(sec.id);
+          const layoutClass = sec.layout === 'timeline' ? 'timeline-list' : 'cards-grid';
+
+          html += '<section>';
+          html += '  <div class="section-header">';
+          html += '    <div>';
+          html += '      <h2>' + escapeHTML(sec.title) + '</h2>';
+          html += '      <p>' + escapeHTML(sec.subtitle) + '</p>';
+          html += '    </div>';
+          html += '    <span class="section-tag">' + escapeHTML(sec.tag) + '</span>';
+          html += '  </div>';
+          html += '  <div class="' + layoutClass + '">';
+
+          for (let i = 0; i < list.length; i++) {
+            const card = list[i];
+            const isStudied = studiedSet.has(card.id);
+            const cls = 'card' + (isStudied ? ' is-studied' : '') + (card.trap ? ' is-trap' : '') + (card.duaa ? ' is-duaa' : '');
+
+            html += '<article class="' + cls + '" data-card-id="' + escapeHTML(card.id) + '">';
+            html += '  <div class="card-top">';
+            html += '    <div class="badges">';
+            html += '      <span class="badge badge-topic">' + escapeHTML(card.badge) + '</span>';
+            if (card.trap) {
+              html += '  <span class="badge badge-trap">Exam Trap</span>';
+            }
+            if (card.duaa) {
+              html += '  <span class="badge badge-duaa">★ DUAA 2025</span>';
+            }
+            html += '    </div>';
+            html += '    <button type="button" class="study-btn' + (isStudied ? ' studied' : '') + '" data-study-id="' + escapeHTML(card.id) + '" aria-pressed="' + isStudied + '">';
+            html += isStudied
+              ? '<span>✓</span><span>Studied</span>'
+              : '<span class="study-circle"></span><span>Mark as Studied</span>';
+            html += '    </button>';
+            html += '  </div>';
+
+            html += '  <h3 class="card-title">' + escapeHTML(card.title) + '</h3>';
+            html += '  <p class="card-summary"><strong>Summary:</strong> ' + escapeHTML(card.summary) + '</p>';
+            html += '  <div class="example-box"><strong>UK Example:</strong> ' + escapeHTML(card.example) + '</div>';
+
+            if (card.duaa) {
+              html += '  <div class="duaa-box"><strong>DUAA 2025 Update:</strong> ' + escapeHTML(card.duaa) + '</div>';
+            }
+
+            html += '</article>';
+          }
+
+          html += '  </div>';
+          html += '</section>';
+        }
+
+        container.innerHTML = html;
+
+        // Bind Studied buttons
+        const studyButtons = container.querySelectorAll('[data-study-id]');
+        for (let i = 0; i < studyButtons.length; i++) {
+          studyButtons[i].addEventListener('click', function () {
+            const id = this.getAttribute('data-study-id');
+            const cardEl = this.closest('.card');
+            if (studiedSet.has(id)) {
+              studiedSet.delete(id);
+            } else {
+              studiedSet.add(id);
+            }
+            saveProgress();
+            updateProgressUI();
+
+            const nowStudied = studiedSet.has(id);
+            this.classList.toggle('studied', nowStudied);
+            this.setAttribute('aria-pressed', String(nowStudied));
+            this.innerHTML = nowStudied
+              ? '<span>✓</span><span>Studied</span>'
+              : '<span class="study-circle"></span><span>Mark as Studied</span>';
+            if (cardEl) cardEl.classList.toggle('is-studied', nowStudied);
+
+            if (activeStatus === 'unstudied' && nowStudied) {
+              render();
+            }
+          });
+        }
+      }
+
+      function resetFilters() {
+        activeCat = 'all';
+        activeStatus = 'all';
+        searchQuery = '';
+        const input = document.getElementById('search-input');
+        input.value = '';
+        document.getElementById('clear-search-btn').classList.remove('visible');
+
+        document.querySelectorAll('#category-pills .pill').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-cat') === 'all');
+        });
+        document.querySelectorAll('#status-pills .pill').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-status') === 'all');
+        });
+        render();
+      }
+
+      // =======================================================================
+      // INIT
+      // =======================================================================
+      function init() {
+        loadProgress();
+        updateProgressUI();
+        render();
+
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-search-btn');
+
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = e.target.value;
+          clearBtn.classList.toggle('visible', searchQuery.length > 0);
+          render();
+        });
+
+        clearBtn.addEventListener('click', function () {
+          searchQuery = '';
+          searchInput.value = '';
+          clearBtn.classList.remove('visible');
+          searchInput.focus();
+          render();
+        });
+
+        document.querySelectorAll('#category-pills .pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            document.querySelectorAll('#category-pills .pill').forEach(function (p) {
+              p.classList.remove('active');
+            });
+            this.classList.add('active');
+            activeCat = this.getAttribute('data-cat');
+            render();
+          });
+        });
+
+        document.querySelectorAll('#status-pills .pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            document.querySelectorAll('#status-pills .pill').forEach(function (p) {
+              p.classList.remove('active');
+            });
+            this.classList.add('active');
+            activeStatus = this.getAttribute('data-status');
+            render();
+          });
+        });
+
+        document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+        // Reset modal
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('reset-progress-btn').addEventListener('click', function () {
+          modal.classList.add('visible');
+        });
+        document.getElementById('cancel-reset-btn').addEventListener('click', function () {
+          modal.classList.remove('visible');
+        });
+        document.getElementById('confirm-reset-btn').addEventListener('click', function () {
+          studiedSet.clear();
+          saveProgress();
+          updateProgressUI();
+          modal.classList.remove('visible');
+          render();
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.remove('visible');
+        });
+
+        // Back to top
+        const backTop = document.getElementById('back-top');
+        window.addEventListener('scroll', function () {
+          backTop.classList.toggle('visible', window.scrollY > 400);
+        });
+        backTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
